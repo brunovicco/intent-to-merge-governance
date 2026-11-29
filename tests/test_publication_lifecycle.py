@@ -82,7 +82,7 @@ class PublicationLifecycleTests(unittest.TestCase):
         return work_once(self.journal, self.api, self.policy, f.a, f.key.public_key(),
                          app_id=77, installation_id=42, publish=True, now=NOW,
                          publication_clock=lambda: NOW,
-                         gate_fn=partial(strict_gate, receipt_dir=f.r, control_trust=f.trust))
+                         gate_fn=partial(strict_gate, receipt_dir=f.r, control_trust=f.trust, for_publication=True))
 
     def reconcile(self, app=77, installation=42):
         return reconcile(self.journal, self.api, self.job['id'], app, installation_id=installation)

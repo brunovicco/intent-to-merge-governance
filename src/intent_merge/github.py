@@ -17,6 +17,8 @@ CHECK_STATUSES = {'queued', 'in_progress', 'completed', 'requested', 'waiting', 
 PAGE_SIZE = 100
 PAGE_LIMIT = 30
 CHECK_SUITE_LIMIT = 1000
+SUBSTANTIVE_REVIEWS = ('APPROVED', 'CHANGES_REQUESTED', 'DISMISSED')
+OBSERVATION_DIGEST = re.compile(r'[0-9a-f]{64}')
 CHECK_CONCLUSIONS = {'action_required', 'cancelled', 'failure', 'neutral', 'skipped',
                      'stale', 'startup_failure', 'success', 'timed_out'}
 
@@ -37,6 +39,14 @@ def positive_id(value):
 
 class GitHubObservationError(ValueError):
     """An unavailable or invalid GitHub observation with a redacted message."""
+
+
+class PublicationObservationError(GitHubObservationError):
+    """A known pre-request publication denial with a bounded reason code."""
+
+    def __init__(self, reason, message):
+        super().__init__(message)
+        self.reason = reason
 
 
 def check_observation(row, *, allow_null_app=False):
@@ -254,11 +264,14 @@ def changed_paths(files, count):
     return sorted(paths)
 
 
+def _prerequisite_runs(checks, rule, head):
+    return (row for row in checks
+            if row['name'] == rule['name'] and row['app'] is not None
+            and row['app']['id'] == rule['app_id'] and row['head_sha'] == head)
+
+
 def latest_prerequisite(checks, rule, head):
-    matching = (row for row in checks
-                if row['name'] == rule['name'] and row['app'] is not None
-                and row['app']['id'] == rule['app_id'] and row['head_sha'] == head)
-    return max(matching, key=lambda row: row['id'], default={})
+    return max(_prerequisite_runs(checks, rule, head), key=lambda row: row['id'], default={})
 
 
 def validate_reviews(reviews):
@@ -270,35 +283,88 @@ def validate_reviews(reviews):
         state, user_type, commit = review.get('state'), user.get('type'), review.get('commit_id')
         if (not positive_id(review_id) or review_id in review_ids or not positive_id(user.get('id'))
                 or not isinstance(user_type, str) or not user_type
-                or state not in ('APPROVED', 'CHANGES_REQUESTED', 'DISMISSED', 'COMMENTED', 'PENDING')
+                or state not in (*SUBSTANTIVE_REVIEWS, 'COMMENTED', 'PENDING')
                 or (state != 'PENDING' and 'commit_id' not in review)
                 or (commit is not None and (not isinstance(commit, str) or not SHA.fullmatch(commit)))):
             raise GitHubObservationError('invalid review observation')
         review_ids.add(review_id)
 
 
-def preflight(client, repo, number, policy, *, publish=False):
+def _review_and_check_runs(client, repo, number, head):
+    reviews = list(client.pages(f'/repos/{repo}/pulls/{number}/reviews'))
+    validate_reviews(reviews)
+    return reviews, check_runs(client, repo, head)
+
+
+def _observation_digest(repo, number, pr, policy, reviews, checks):
+    head, *_, author = pr
+    reviewers = {actor for members in policy['required_roles'].values() for actor in members} - {author}
+    relevant_reviews = sorted(
+        (row['id'], row['user']['id'], row['user']['type'], row['state'], row.get('commit_id'))
+        for row in reviews if row['user']['id'] in reviewers and row['state'] in SUBSTANTIVE_REVIEWS
+    )
+    prerequisites = sorted(
+        (row['id'], row['name'], row['app']['id'], row['head_sha'], row['status'], row['conclusion'])
+        for rule in policy['required_checks'] for row in _prerequisite_runs(checks, rule, head)
+    )
+    return digest({'version': 1, 'repository': repo, 'pr': number, 'pr_identity': pr,
+                   'policy_digest': digest(policy), 'reviews': relevant_reviews, 'checks': prerequisites})
+
+
+def _validate_target(repo, number, policy):
     validate_policy(policy)
-    app_id = getattr(client, 'installation_app_id', None)
-    if publish and not positive_id(app_id):
-        raise ValueError('publication requires expected installation App identity')
-    if not REPO.fullmatch(repo) or not positive_id(number) or policy['repository'].lower()!=repo.lower(): raise ValueError('repository/PR does not match policy')
-    scoped_repo = getattr(client, 'installation_repository', None)
-    scoped_installation = getattr(client, 'installation_id', None)
-    if publish and scoped_installation is not None and not positive_id(scoped_installation):
-        raise ValueError('invalid publication installation identity')
-    if publish and scoped_repo is not None and (not isinstance(scoped_repo, str)
-                                               or scoped_repo.lower() != repo.lower()):
-        raise ValueError('installation repository mismatch')
-    prefix='/repos/'+repo; route=prefix+f'/pulls/{number}'
+    if (not isinstance(repo, str) or not REPO.fullmatch(repo) or not positive_id(number)
+            or policy['repository'].lower() != repo.lower()):
+        raise ValueError('repository/PR does not match policy')
+
+
+def publication_observation_identity(report):
+    observed = report.get('observation_digest')
+    if not isinstance(observed, str) or not OBSERVATION_DIGEST.fullmatch(observed):
+        raise PublicationObservationError('publication_observation_identity_invalid',
+                                          'publication observation identity missing or invalid')
+    return observed
+
+
+def unavailable_publication_observation(exc):
+    message = str(exc) if isinstance(exc, GitHubObservationError) else 'GitHub observation unavailable'
+    return PublicationObservationError('publication_observation_unavailable', message)
+
+
+def recheck_publication_observation(client, repo, number, policy, report):
+    """Reobserve decision-relevant inputs and verify their assessed identity."""
+    _validate_target(repo, number, policy)
+    expected = publication_observation_identity(report)
+    if (report.get('repository') != repo or not positive_id(report.get('pr'))
+            or report['pr'] != number or report.get('policy_digest') != digest(policy)):
+        raise PublicationObservationError('publication_observation_identity_invalid',
+                                          'publication observation binding mismatch')
+    route = f'/repos/{repo}/pulls/{number}'
+    changed = PublicationObservationError('publication_observation_changed',
+                                          'PR evidence changed before publication; retry')
+    try:
+        before = identity(client.request(route), number)
+        if before[:3] != (report.get('head'), report.get('base'), report.get('base_ref')):
+            raise changed
+        reviews, checks = _review_and_check_runs(client, repo, number, before[0])
+        actual = _observation_digest(repo, number, before, policy, reviews, checks)
+        after = identity(client.request(route), number)
+    except PublicationObservationError:
+        raise
+    except (GitHubObservationError, OSError) as exc:
+        raise unavailable_publication_observation(exc) from None
+    if before != after or actual != expected:
+        raise changed
+
+
+def _assess_preflight(client, repo, number, policy, bind_observations):
+    route = f'/repos/{repo}/pulls/{number}'
     pr=client.request(route); before=identity(pr, number); head,base,ref,state,draft,head_repo,base_repo,count,author=before
     if base_repo.lower()!=repo.lower(): raise GitHubObservationError('base repository mismatch')
     if head_repo.lower()!=repo.lower(): raise GitHubObservationError('fork PRs unsupported in v0.5')
     if count<=0 or count>=3000: raise GitHubObservationError('unsupported file count')
     paths = changed_paths(list(client.pages(route+'/files')), count)
-    reviews=list(client.pages(route+'/reviews'))
-    validate_reviews(reviews)
-    checks = check_runs(client, repo, head)
+    reviews, checks = _review_and_check_runs(client, repo, number, head)
     reasons=[]; gates=[]
     def gate(name, passed):
         gates.append({'name':name,'passed':bool(passed)})
@@ -312,16 +378,58 @@ def preflight(client, repo, number, policy, *, publish=False):
     latest_reviews={}
     for r in sorted(reviews,key=lambda x:x['id']):
         uid=r['user']['id']; status=r['state']
-        if status in ('APPROVED','CHANGES_REQUESTED','DISMISSED'): latest_reviews[uid]=r
+        if status in SUBSTANTIVE_REVIEWS: latest_reviews[uid]=r
     approved={uid for uid,r in latest_reviews.items() if uid!=author and r['state']=='APPROVED' and r.get('commit_id')==head and r['user'].get('type')=='User'}
     for role, members in policy['required_roles'].items(): gate('approval:'+role,bool(approved.intersection(members)))
-    if identity(client.request(route), number)!=before: raise GitHubObservationError('PR changed during collection; retry')
     report={'schema_version':'1.0','profile':'github-live-preflight','repository':repo,'pr':number,'head':head,'base':base,'base_ref':ref,'policy_digest':digest(policy),'paths':paths,'gates':gates,'reasons':reasons,'decision':'PASS' if not reasons else 'BLOCK','full_itm_authorization':False,'note':'PR preflight only; no verification of agent observations or full evidence bundle. GitHub enforces merge rules.'}
+    if bind_observations and report['decision'] == 'PASS':
+        report['observation_digest'] = _observation_digest(repo, number, before, policy, reviews, checks)
+    if identity(client.request(route), number) != before:
+        raise GitHubObservationError('PR changed during collection; retry')
+    return report, before
+
+
+def preflight(client, repo, number, policy, *, publish=False, for_publication=False):
+    """Assess a PR. For publication-bound assessments include the success observation digest."""
+    _validate_target(repo, number, policy)
+    app_id = getattr(client, 'installation_app_id', None)
+    if publish and not positive_id(app_id):
+        raise ValueError('publication requires expected installation App identity')
+    scoped_repo = getattr(client, 'installation_repository', None)
+    scoped_installation = getattr(client, 'installation_id', None)
+    if publish and scoped_installation is not None and not positive_id(scoped_installation):
+        raise ValueError('invalid publication installation identity')
+    if publish and scoped_repo is not None and (not isinstance(scoped_repo, str)
+                                               or scoped_repo.lower() != repo.lower()):
+        raise ValueError('installation repository mismatch')
+    try:
+        report, before = _assess_preflight(client, repo, number, policy, publish or for_publication)
+    except OSError as exc:
+        if publish:
+            raise unavailable_publication_observation(exc) from None
+        raise
     if publish:
-        if identity(client.request(route), number)!=before: raise GitHubObservationError('PR changed before publication')
-        payload={'name':CHECK_NAME,'head_sha':head,'status':'completed','conclusion':'failure' if reasons else 'success','external_id':digest(report),'output':{'title':'ITM preflight '+report['decision'],'summary':f'{sum(g["passed"] for g in gates)}/{len(gates)} gates passed. Base {base}. This is not full ITM merge authorization.'}}
+        if report['decision'] == 'PASS':
+            recheck_publication_observation(client, repo, number, policy, report)
+        else:
+            try:
+                final = identity(client.request(f'/repos/{repo}/pulls/{number}'), number)
+            except (GitHubObservationError, OSError) as exc:
+                raise unavailable_publication_observation(exc) from None
+            if final != before:
+                raise PublicationObservationError('publication_observation_changed', 'PR changed before publication')
+        gates = report['gates']
+        passed = sum(gate['passed'] for gate in gates)
+        payload = {
+            'name': CHECK_NAME, 'head_sha': report['head'], 'status': 'completed',
+            'conclusion': 'success' if report['decision'] == 'PASS' else 'failure',
+            'external_id': digest(report),
+            'output': {'title': 'ITM preflight ' + report['decision'],
+                       'summary': f'{passed}/{len(gates)} gates passed. Base {report["base"]}. '
+                                  'This is not full ITM merge authorization.'},
+        }
         try:
-            result = client.request(prefix+'/check-runs', payload)
+            result = client.request(f'/repos/{repo}/check-runs', payload)
             check_id = validate_check_response(result, payload, app_id)
         except Exception:
             raise CheckPublicationUnconfirmed(repo, app_id, payload, installation_id=scoped_installation) from None

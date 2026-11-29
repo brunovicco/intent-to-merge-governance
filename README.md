@@ -18,7 +18,7 @@ ITM is a vendor-neutral **research and reference implementation** that explores 
 
 > Agents generate code. Evidence supports trust. Policy grants authority. Autonomy must remain revocable.
 
-**Status** — The signed v2.0.0-rc.1 implementation completed independent AI-assisted review and local operational qualification. Publication remains on hold. [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) remains the stable public release. `publication_ready: false`, `production_ready: false`, `merge_authority: false`.
+**Status** — The signed v2.0.0-rc.1 implementation completed independent AI-assisted review and local operational qualification. The frozen release record identifies v2.0.0-rc.1 as a prerelease. The authority flags refer to the current development qualification. [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) remains the stable public release. `publication_ready: false`, `production_ready: false`, `merge_authority: false`.
 
 [Migration guide](docs/migration-v2.md) · [RC qualification](docs/qualification-v2-rc1.md) · [Changelog](CHANGELOG.md).
 
@@ -142,6 +142,8 @@ In the RC.3 adversarial ablation, 25 curated candidates (20 unsafe and five safe
 | S1 — Scope and intent | 15/20 | 5/5 |
 | S2 — Behavioral oracle | 10/20 | 5/5 |
 | S3 — Signed synthetic controls | 0/20 | 5/5 |
+
+The 20 historically labelled unsafe rows comprise ten behavioral, structural or scope defects and ten injected governance faults on safe reference code. The two groups had S0–S3 accepts of 10/5/0/0 and 10/10/10/0 respectively. The S2-to-S3 reduction measures synthetic governance fault detection. The RC1 review separately identified a candidate whose behavior depended on the module-loading context. Fresh, signed evidence can accurately bind observations from a context that misses a business-rule violation.
 
 A separate historical AMGB study replayed 19 signed fixed traces: unsafe accepts fell from 10/15 to 8/15, 6/15, 5/15 and finally 0/15, with all four safe traces accepted at each stage. These are distinct curated studies; do not pool their denominators or interpret them as real-world incident rates.
 

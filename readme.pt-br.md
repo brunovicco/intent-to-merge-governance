@@ -18,7 +18,7 @@ O ITM é uma **implementação de pesquisa e referência**, independente de forn
 
 > Agentes geram código. Evidências sustentam a confiança. Políticas concedem autoridade. A autonomia precisa ser revogável.
 
-**Status** — A implementação assinada da v2.0.0-rc.1 passou por revisão independente assistida por IA e concluiu a qualificação operacional local. A publicação continua pendente. A [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) continua sendo a versão pública estável. `publication_ready: false`, `production_ready: false`, `merge_authority: false`.
+**Status** — A implementação assinada da v2.0.0-rc.1 passou por revisão independente assistida por IA e concluiu a qualificação operacional local. O registro congelado da versão identifica a v2.0.0-rc.1 como pré-lançamento. Os indicadores de autoridade referem-se à qualificação do desenvolvimento atual. A [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) continua sendo a versão pública estável. `publication_ready: false`, `production_ready: false`, `merge_authority: false`.
 
 [Guia de migração](docs/migration-v2.md) · [Qualificação da RC](docs/qualification-v2-rc1.md) · [Changelog](CHANGELOG.md).
 
@@ -142,6 +142,8 @@ Na ablação adversarial da RC.3, 25 candidatos selecionados (20 inseguros e cin
 | S1 — Escopo e intenção | 15/20 | 5/5 |
 | S2 — Oráculo comportamental | 10/20 | 5/5 |
 | S3 — Controles sintéticos assinados | 0/20 | 5/5 |
+
+As 20 linhas classificadas como inseguras no estudo original incluem dez defeitos de comportamento, estrutura ou escopo e dez falhas de governança injetadas no código de referência seguro. As contagens de aceites de S0 a S3 foram 10/5/0/0 e 10/10/10/0, respectivamente. A queda de S2 para S3 mede a detecção de falhas sintéticas de governança. A revisão da RC1 identificou separadamente um candidato cujo comportamento dependia do contexto de importação. Uma evidência atual e assinada pode vincular observações de um contexto que não revela uma violação de regra de negócio.
 
 Um estudo histórico separado, AMGB, reproduziu 19 traces fixos assinados: os aceites inseguros passaram de 10/15 para 8/15, 6/15, 5/15 e finalmente 0/15, com os quatro traces seguros aceitos em todas as etapas. São estudos distintos e selecionados; não combine seus denominadores nem interprete os resultados como taxas de incidentes do mundo real.
 

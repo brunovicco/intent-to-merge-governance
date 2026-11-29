@@ -1,4 +1,3 @@
-import copy
 import unittest
 from pathlib import Path
 
@@ -6,7 +5,9 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat, PrivateFormat, NoEncryption
 
 from intent_merge.approvals import decision_context, sign_approval, MAX_TTL
-from intent_merge.core import approval, digest, evaluate_policy, load_config
+from intent_merge.core import (
+    approval, digest, evaluate_decision, evaluate_policy, load_config, verified_actors,
+)
 from intent_merge.path_policy import SEGMENT_V2
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,12 +103,56 @@ class ApprovalEnvelopeTests(unittest.TestCase):
     def test_author_key_collision_rejected(self):
         self.assertFalse(self.decision(keys={**self.keys, 'agent': self.keys['reviewer']})['authorized'])
 
-    def test_legacy_ed25519_only_historical(self):
+    def test_legacy_approvals_cannot_fill_current_roles(self):
         private = {actor: 'ed25519-private:'+key.private_bytes(Encoding.Raw, PrivateFormat.Raw, NoEncryption()).hex()
                    for actor, key in self.pairs.items()}
         legacy = [approval(actor, self.binding, private) for actor in ('reviewer', 'security')]
-        self.assertFalse(self.decision(legacy)['authorized'])
-        self.assertTrue(self.decision(legacy, approval_context=None, _historical_semantics=SEGMENT_V2)['authorized'])
+        hmac_keys = {'reviewer': '1'*64, 'security': '2'*64}
+        hmac_approvals = [approval(actor, self.binding, hmac_keys) for actor in hmac_keys]
+        for approvals, keys, roles in (
+            (legacy, self.keys, []),
+            (hmac_approvals, hmac_keys, []),
+            ([self.approvals[0], legacy[1]], self.keys, ['engineering']),
+        ):
+            with self.subTest(roles=roles):
+                result = self.decision(approvals, keys=keys)
+                self.assertFalse(result['authorized'])
+                self.assertEqual(result['verified_roles'], roles)
+                self.assertIn('missing_approval:security', result['reasons'])
+
+    def test_current_interfaces_reject_replay_options(self):
+        for interface in (evaluate_policy, evaluate_decision, verified_actors):
+            with self.subTest(interface=interface.__name__):
+                with self.assertRaisesRegex(TypeError, "unexpected keyword argument"):
+                    interface(_historical_semantics=SEGMENT_V2)
+
+    def test_malformed_current_approval_inputs_return_stable_denials(self):
+        for binding in (None, [], {}, {**self.binding, 'head': 'invalid'}):
+            with self.subTest(binding=binding):
+                result = self.decision(binding=binding)
+                self.assertFalse(result['authorized'])
+                self.assertIn('invalid_approval_binding', result['reasons'])
+        for context in (None, [], {}, {**self.ctx, 'evaluated_at': True}):
+            with self.subTest(context=context):
+                result = self.decision(approval_context=context)
+                self.assertFalse(result['authorized'])
+                self.assertIn('invalid_approval_context', result['reasons'])
+
+    def test_current_policy_and_preverified_rules_agree(self):
+        actors = verified_actors(self.policy, self.binding, self.approvals, self.keys,
+                                 'agent', approval_context=self.ctx)
+        self.assertEqual(actors, {'reviewer', 'security'})
+        self.assertEqual(
+            verified_actors(self.policy, self.binding, self.approvals, self.keys, 'agent'),
+            set(),
+        )
+        result = evaluate_decision(
+            self.spec, self.policy, ['app/payments.py'],
+            {k: True for k in self.policy['required_checks']}, self.binding, actors,
+            termination='passed', current_head=self.binding['head'],
+            current_base=self.binding['base'], eval_binding=self.binding,
+        )
+        self.assertEqual(result, self.decision())
 
     def test_private_key_cannot_verify(self):
         private = 'ed25519-private:'+self.pairs['reviewer'].private_bytes(Encoding.Raw, PrivateFormat.Raw, NoEncryption()).hex()

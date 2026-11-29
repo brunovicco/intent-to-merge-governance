@@ -40,7 +40,7 @@ class HardeningTests(unittest.TestCase):
         s={**self.bind,'schema_version':1,'profile':'live-external-verifier','issued_at':NOW-1,'expires_at':NOW+60,'controls':dict.fromkeys(CONTROLS,True),'evidence_digest':root,**kwargs}
         (self.a/self.filename).write_text(json.dumps({'statement':s,'signature':base64.b64encode(self.key.sign(DOMAIN+canonical(s))).decode()}));(self.r/self.filename).write_text(json.dumps(receipts))
     def gate(self,now=NOW):return strict_gate(self.api,self.job,self.policy,self.a,self.key.public_key(),now,receipt_dir=self.r,control_trust=self.trust)
-    def publish(self):return work_once(self.j,self.api,self.policy,self.a,self.key.public_key(),app_id=APP,now=NOW,publication_clock=lambda: NOW,publish=True,gate_fn=partial(strict_gate,receipt_dir=self.r,control_trust=self.trust))
+    def publish(self):return work_once(self.j,self.api,self.policy,self.a,self.key.public_key(),app_id=APP,now=NOW,publication_clock=lambda: NOW,publish=True,gate_fn=partial(strict_gate,receipt_dir=self.r,control_trust=self.trust,for_publication=True))
     def sweep(self,now=NOW,apply=False):return sweep(self.j,self.api,self.policy,self.a,self.key.public_key(),self.r,self.trust,APP,now=now,apply=apply)
     def test_complete_signed_receipts(self):self.setup_evidence();self.assertEqual(self.publish()['decision'],'PASS');self.assertEqual(self.sweep()[0]['status'],'CURRENT')
     def publish_with_clock(self, clock, *, after_refresh=None, after_journal=None):
@@ -49,7 +49,7 @@ class HardeningTests(unittest.TestCase):
         original_transition = self.j.transition
         def refresh(*args):
             nonlocal calls
-            result = strict_gate(*args, receipt_dir=self.r, control_trust=self.trust)
+            result = strict_gate(*args, receipt_dir=self.r, control_trust=self.trust, for_publication=True)
             calls += 1
             if calls == 2 and after_refresh is not None:
                 clock[0] = after_refresh

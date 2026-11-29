@@ -187,7 +187,7 @@ class SemanticEvidenceTests(unittest.TestCase):
                     verify(self.signed_copy(), self.public)
 
     def test_signed_current_profile_marker_mismatch(self):
-        for field in ('schema_version', 'path_semantics', 'approval_profile', 'challenge_profile'):
+        for field in ('schema_version', 'path_semantics', 'approval_profile', 'challenge_profile', 'application_profile'):
             with self.subTest(field=field):
                 init = self.payload('intent_registered')
                 old = init[field]
@@ -201,6 +201,17 @@ class SemanticEvidenceTests(unittest.TestCase):
         self.events = [e for e in self.events if e['kind'] != 'approval_challenge_claimed']
         with self.assertRaisesRegex(ValueError, 'challenge evidence'):
             verify(self.signed_copy(), self.public)
+
+    def test_signed_malformed_recorded_context(self):
+        self.payload('policy_decision')['inputs']['approval_context']['evaluated_at'] = True
+        with self.assertRaisesRegex(ValueError, 'invalid recorded approval context'):
+            verify(self.signed_copy(), self.public)
+
+    def test_signed_unsupported_replay_profile(self):
+        from intent_merge.replay import replay
+
+        with self.assertRaisesRegex(ValueError, 'unsupported evidence verification profile'):
+            replay([self.bundle], self.public, ROOT/'examples/policy.toml', profile='unknown')
 
     def test_signed_mixed_approval_envelopes(self):
         old = ROOT/'examples/amgb-v1/bundles/happy/evidence/ledger.jsonl'
@@ -226,6 +237,8 @@ class SemanticEvidenceTests(unittest.TestCase):
             if payload.get('iteration') == 1 and event['kind'] in (
                     'checkpoint', 'intent_drift', 'verification', 'evaluation'):
                 payload['binding']['head'] = head
+                if event['kind'] == 'verification':
+                    payload['execution']['identity']['candidate']['head'] = head
                 if event['kind'] == 'checkpoint':
                     payload['universal']['binding']['head'] = head
         self.report['history'][0]['head'] = head

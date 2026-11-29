@@ -10,7 +10,8 @@ flowchart TD
     E[External trusted verifier: signed statement] --> D
     D --> F[Read PR / approvals / CI / scope twice]
     F --> G[Persist publication intent]
-    G --> H[GitHub check run on exact head SHA]
+    G --> K2[Reobserve PR reviews and checks before success]
+    K2 --> H[GitHub check run on exact head SHA]
     H --> I[Reconcile uncertain write by external ID]
     J[Claude Code / Codex developer workspace] --> K[Local observation / metadata-only hook]
     K -. separate trust boundary .-> E
@@ -20,7 +21,7 @@ The verifier in this diagram is an **external responsibility**, not a live imple
 
 ## Configure a GitHub App (operator-owned)
 
-Create a GitHub App with repository permissions Contents: read, Pull requests: read, Checks: read/write; subscribe to Pull request and Pull request review events. Install it only on the intended repository. No contents write, no remote merge endpoint. Set a high-entropy webhook secret. Set the repository, app IDs for trusted checks and reviewer user IDs in a **trusted** copy of `examples/github-policy.toml`, outside the PR workspace. Pin the app as the check producer in GitHub rulesets if experimenting with additional checks; do not use this snapshot gate as a sole merge control. Keep native branch protection, independent required reviews and up-to-date branch requirements. Merge queue, expiry invalidation, check-run refresh on all events, review race handling and full live verifier integration remain future work.
+Create a GitHub App with repository permissions Contents: read, Pull requests: read, Checks: read/write; subscribe to Pull request and Pull request review events. Install it only on the intended repository. No contents write, no remote merge endpoint. Set a high-entropy webhook secret. Set the repository, app IDs for trusted checks and reviewer user IDs in a **trusted** copy of `examples/github-policy.toml`, outside the PR workspace. Pin the app as the check producer in GitHub rulesets if experimenting with additional checks; do not use this snapshot gate as a sole merge control. Keep native branch protection, independent required reviews and up-to-date branch requirements. Merge queue, event-wide invalidation, atomic merge-time enforcement and full live verifier integration remain future work.
 
 Run on POSIX with a service-owned directory (mode 0700), shared between ingress and worker, outside candidate workspaces. Ingress is a reference HTTP server bound to loopback; use a hardened HTTPS reverse proxy with request/connection limits and no exposure of the worker. Give ingress only the webhook secret (at least 32 bytes), not the App private key. Worker gets the private key and trusted policy/public verifier key, not the webhook secret. Provision separate OS identities or services and restrict access to the database. No private keys are included.
 
@@ -33,11 +34,12 @@ uv run itm-ops refresh --db /trusted/jobs.sqlite --repo OWNER/REPO --pr 42
 # one queued job, dry-run by default; use a separate test queue for dry runs
 uv run itm-ops worker --db /trusted/jobs.sqlite --policy /trusted/github-policy.toml \
   --app-id 789 --installation 123 --app-key /trusted/app.pem \
-  --assertions /trusted/assertions --verifier-key /trusted/verifier.pub --trace-console
+  --assertions /trusted/assertions --verifier-key /trusted/verifier.pub \
+  --receipts /trusted/receipts --control-trust /trusted/control-trust.json --trace-console
 # add --publish only after reviewing configuration in a test repository
 ```
 
-The worker mints a short-lived RS256 App JWT, exchanges it for a repository-scoped installation token and never logs either. IDs above are placeholders. `--publish` posts a check; it never merges. The service is not deployed or authenticated by the release tests. A supervisor can invoke the one-shot worker repeatedly. On error before publication the job is queued for retry; avoid a tight retry loop and use operator-managed backoff/dead-letter handling. Dry-run consumes that job; refresh creates a new one.
+The worker mints a short-lived RS256 App JWT, exchanges it for a repository-scoped installation token and never logs either. IDs above are placeholders. `--publish` posts a check; it never merges. The service is not deployed or authenticated by the release tests. A supervisor can invoke the one-shot worker repeatedly. Evaluation errors before durable intent return the job to the queue. Use operator-managed backoff and dead-letter handling for repeated failures. Dry-run consumes that job; refresh creates a new one.
 
 ## External verifier assertion contract
 
@@ -49,13 +51,23 @@ File `/trusted/assertions/42-HEAD_SHA.json`, Ed25519 envelope `{ "statement": {.
 - `controls`: boolean true for `intent`, `provenance`, `verification`, `convergence`, `authorization`, `operational_autonomy`.
 - `evidence_digest`: SHA-256 reference to external evidence.
 
-The worker rejects missing, stale, invalidly signed, mismatched or incomplete statements. It compares two fresh snapshots before publication. The signer is explicitly trusted to check underlying evidence and must not be accessible by coding agents. Do not use fixture keys or sign unverified inputs. The local fixture study uses an ephemeral key and an in-memory fake API solely to exercise this contract.
+The worker rejects missing, stale, invalidly signed, mismatched or incomplete statements. It compares two fresh snapshots before persisting the publication intent. A success also requires a matching observation after that commit and a final scope and expiry check before the request. The signer is explicitly trusted to check underlying evidence and must not be accessible by coding agents. Do not use fixture keys or sign unverified inputs. The local fixture study uses an ephemeral key and an in-memory fake API solely to exercise this contract.
 
 **Important limitation:** check runs are attached to a commit SHA, not a permanent PR/base-specific authorization lease. A successful check can become stale after publication (review dismissal, expiry, base update, another PR sharing the same SHA). This release does not implement automatic revocation on every event or atomic merge-time enforcement. Do not use it as a production authorization service. Maintain independent required controls and revalidate at the actual enforcement boundary.
 
+## Publication observation identity
+
+A publication-bound PASS carries `observation_digest`, a lowercase SHA-256 digest of canonical JSON. Its version-1 input contains the repository, PR number, policy digest, existing PR identity tuple, substantive reviews for configured non-author reviewers, and all exposed runs matching a configured prerequisite name, App and head. Review identity tuples contain review ID, actor ID and type, state and reviewed commit. Run tuples contain run ID, name, App ID, head, status and conclusion. Both lists are sorted by identity. A later successful run or replacement review can therefore change the digest even when every gate still passes. Raw API responses, review text and unrelated runs are excluded from the identity. Validation still covers the entire exposed collection. [ADR 0004](adr/0004-publication-observation-freshness.md)
+
+Direct `github-preflight --publish` reobserves PR identity, reviews and checks before a diagnostic success. The journaled worker compares the two assessed snapshots, saves the matched report and intent, then reobserves the same inputs before success. Both final reads bracket collection with the PR identity and reuse the assessed path inventory. The final worker scope and clock checks follow those reads. A valid policy BLOCK can still produce its usual failure check. Dry-run and read-only reports keep their existing shape.
+
+A trusted custom worker gate must return the digest of each snapshot it evaluates. Adapters can request it using `gate(..., for_publication=True)` or `strict_gate(..., for_publication=True)` as appropriate. Publication-bound PASS without a valid digest raises an observation error before intent and requeues the delivery. Repeated external worker invocations can reclaim the same oldest queued delivery if the adapter or observation fault persists. This can delay later deliveries. The worker command processes one delivery per invocation. [02B qualification and limits](rc2-increment-02b-review-remediation/residual-limitations.md)
+
+The design assumes trusted policy stays stable during a call and GitHub exposes the relevant reads to the configured installation. Review pagination has no stable count and the existing exact-head check collection has service and page limits. Concurrent changes can escape detection between reads, after the comparison, or before GitHub processes a request. The digest records identity for local comparison and correlation in the report. GitHub's native rules govern merges and maintainers retain release authorization.
+
 ## Persistent recovery
 
-`QUEUED → RUNNING → PUBLISHING → DONE`. A dry run ends in `DRY_RUN`. On process restart `RUNNING → QUEUED` and `PUBLISHING → UNCERTAIN`. The SQLite transaction commits publication intent before making the network call. An uncertain write is never automatically reissued; reconcile by exact external ID, app, head, name and conclusion. A zero/multiple match result stays uncertain.
+`QUEUED → RUNNING → PUBLISHING → DONE`. A dry run ends in `DRY_RUN`. On process restart `RUNNING → QUEUED` and `PUBLISHING → UNCERTAIN`. The SQLite transaction commits publication intent before making the network call. A known observation failure or change before intent leaves the worker job queued, with a retry error and `publication_attempted: false`. After intent, a known observation failure or change records `BLOCKED_BEFORE_PUBLICATION`, clears the active external ID and returns BLOCK with `publication_attempted: false`. The assessed digest remains in the record of the denied success. The operator submits a fresh delivery for another evaluation. These branches issue no creation request. An unconfirmed attempted write remains uncertain and is never automatically reissued. Reconcile by exact external ID, App, head, name and conclusion. A zero or multiple match result stays uncertain. A crash from `PUBLISHING` is conservatively uncertain until observed.
 
 ```bash
 uv run itm-ops journal --db /trusted/jobs.sqlite

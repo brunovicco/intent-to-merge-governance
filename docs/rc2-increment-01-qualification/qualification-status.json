@@ -1,0 +1,53 @@
+{
+  "profile": "itm-rc2-increment-01-post-renewal-status-v1",
+  "local_qualification": "REVIEW_REQUIRED",
+  "candidate": "RC2 Increment 01 Candidate 02",
+  "candidate_inventory_sha256": "a7e9adacdffb422df61c1413229dbf971b45f3b16654eead774084be1eff9ce5",
+  "gates": {
+    "authorized_candidate_identity_verified": "PASS",
+    "maintainer_decision_recorded": "PASS",
+    "source_review_renewal_completed": "PASS",
+    "exact_source_assertion": "PASS",
+    "minimal_regressions": "PASS",
+    "telemetry_regressions": "PASS",
+    "functional_regressions": "PASS",
+    "historical_replay_compatibility": "PASS",
+    "functional_replication_in_documented_scope": "PASS",
+    "static_analysis_exact_match": "REVIEW_REQUIRED",
+    "development_inventory_consistency": "PASS",
+    "residual_limitations_documented": "PASS"
+  },
+  "notice": "Scoped to local development qualification and the documented experimental limitations.",
+  "maintainer_decision": "maintainer-decision.json",
+  "inventory_verification": "results/rc2-increment-01-post-renewal/development-inventory-verification-final.log",
+  "findings": {
+    "F-01": "PARTIALLY_REMEDIATED",
+    "F-02": "REMEDIATED_WITHIN_TESTED_SCOPE"
+  },
+  "not_run": {
+    "Formal Docker qualification": "NOT_RUN",
+    "Compose control-plane qualification": "NOT_RUN",
+    "Candidate 02 Docker parity": "NOT_RUN",
+    "Live agents": "NOT_RUN",
+    "Remote operations": "NOT_RUN",
+    "CI qualification": "NOT_RUN",
+    "CI security workflow": "NOT_RUN",
+    "Gitleaks history": "NOT_RUN",
+    "Network dependency advisory audit": "NOT_RUN",
+    "Full public-security release gate": "NOT_RUN",
+    "AV-90": "NOT_RUN",
+    "AV-91": "NOT_RUN",
+    "Both AV-92 cases": "NOT_RUN",
+    "Independent Candidate 02 ZIP verification": "NOT_RUN"
+  },
+  "integration_authorized": false,
+  "publication_ready": false,
+  "production_ready": false,
+  "merge_authority": false,
+  "static_analysis": {
+    "bandit": "PASS",
+    "gitleaks_directory": "REVIEW_REQUIRED",
+    "gitleaks_remaining": 1,
+    "triage": "verified source SHA-256 with explicit disposition pending"
+  }
+}

@@ -1,5 +1,16 @@
 # Changelog
 
+## RC2 Increment 02 — Unreleased
+
+- Current `evaluate_policy`, `evaluate_decision`, and `verified_actors` no longer accept the private `_historical_semantics` keyword. Supplying it raises `TypeError`. Historical reproduction selects an explicit evidence profile at the audit, bundle, or replay boundary and uses the recorded approval and path semantics for that profile.
+- With valid configuration, current `evaluate_policy` denies authorization with `invalid_approval_binding` when required binding keys are missing. The rule evaluator reports missing `head` or `base` as `stale_head` or `stale_base`, respectively. A missing `spec` or `policy` digest produces `configuration_mismatch`. `evaluate_decision` takes preverified actors and applies those rule-level checks.
+- Recorded policy reproduction removes the redundant inner spec/policy configuration check. Audit still validates configuration for the selected profile and checks configuration provenance before recomputing the decision. Current evaluation still validates configuration and reports `INVALID_CONFIGURATION` for invalid inputs. See the [decision contracts](docs/rc2-decision-contracts.md).
+
+## RC2 Increment 01 — Unreleased
+
+- Correct the fixture classification for a missing declared function. Both adapters classify the missing target as `INADMISSIBLE` when collection otherwise succeeds.
+- The integrated replay CLI and `check_receipt` default to the current v2 profile. Archived v1 CLI replay requires `--profile integrated-candidate-lab-v1`. Omitting it prints the required option and exits with status 2. Library callers replaying v1 must pass `profile=HISTORICAL_PROFILE`. See the [replay command](docs/rc5-runbook.md#evidence-and-lifecycle).
+
 ## 2.0.0-rc.1 — Security hardening (candidate, unpublished)
 
 - Versioned segment-based paths and configuration validation in the local policy engine, GitHub preflight and new changesets.

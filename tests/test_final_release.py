@@ -16,14 +16,17 @@ def load(name):
 class FinalReleaseTests(unittest.TestCase):
     def setUp(self):
         self.mod = load('review_bandit')
-        self.baseline = json.loads((ROOT / 'docs/bandit-review.json').read_text())
+        self.baseline = json.loads((ROOT / self.mod.CURRENT_BASELINE).read_text())
         self.expected = [f for f in self.baseline['findings'] if f['disposition'] != 'remediated_pending_rescan']
         self.report = {'errors': [], 'results': [dict(filename=f['file'], line_number=f['line'], test_id=f['rule'], issue_severity=f['severity'], issue_confidence=f['confidence']) for f in self.expected]}
 
     def test_exact_baseline(self):
         r = self.mod.classify(ROOT, self.report, self.baseline)
         self.assertEqual(r['status'], 'REVIEWED_LAB_BASELINE')
-        self.assertEqual(len(r['reviewed']), 58)
+        self.assertEqual(len(r['reviewed']), 59)
+        self.assertEqual(r['unresolved'], [])
+        self.assertEqual(r['missing_reviewed_findings'], [])
+        self.assertEqual(r['changed_source_paths'], [])
         self.assertFalse(r['publication_ready'])
 
     def test_new_duplicate_and_missing_findings(self):
@@ -35,6 +38,15 @@ class FinalReleaseTests(unittest.TestCase):
         baseline = copy.deepcopy(self.baseline)
         baseline['findings'][0]['source_sha256'] = '0' * 64
         self.assertEqual(self.mod.classify(ROOT, self.report, baseline)['status'], 'REVIEW_REQUIRED')
+
+    def test_source_without_diagnostic_requires_review(self):
+        name = 'src/intent_merge/application.py'
+        self.assertFalse(any(f['file'] == name for f in self.expected))
+        baseline = copy.deepcopy(self.baseline)
+        baseline['source_inventory'][name] = '0' * 64
+        result = self.mod.classify(ROOT, self.report, baseline)
+        self.assertEqual(result['status'], 'REVIEW_REQUIRED')
+        self.assertEqual(result['changed_source_paths'], [name])
 
     def test_scanner_error(self):
         with self.assertRaises(ValueError):

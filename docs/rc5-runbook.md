@@ -30,11 +30,13 @@ Each attempt begins on the prior committed tree. Trusted code checks status/scop
 - `report.json`: `candidate_verified` may be true but gate remains `BLOCK` because human approval and complete external control inventory are absent. Actual strict receipt validator rejects the lab profile. No call to GitHub or conversion to external-control-v1.
 - `lifecycle.sqlite`: local readiness (not authorization) with HMAC event deduplication, permanent revocation of the same decision ID, reconciliation by trusted current head/base/clock. Demo emits a local synthetic review-withdrawal event; it is not a real webhook. Tests cover expiry, binding drift, conflicting delivery and restart. This single-candidate journal does not enforce global event ordering, prevent a fresh decision from being registered after old revocation, or authenticate snapshots from a remote API.
 
-Historical replay (does not assert current authorization or replay revocations):
+Historical replay of an archived v1 receipt uses the pinned verifier and an explicit profile. Current qualification and journal revocations are outside this offline replay.
 
 ```
-uv run python scripts/integrated_runtime.py replay --out results/rc5-repair --expected-verifier-key <independently-pinned-public-key-hex>
+uv run python scripts/integrated_runtime.py replay --out results/rc5-repair --profile integrated-candidate-lab-v1 --expected-verifier-key <independently-pinned-public-key-hex>
 ```
+
+RC1 used the v1 profile by default. RC2's replay CLI and `intent_merge.integrated.check_receipt` default to `integrated-candidate-lab-v2`. If an invocation omits the profile for a v1 receipt and report, the CLI exits with status 2 and prints the required `--profile` option. Library callers verifying an archived v1 receipt must pass `profile=HISTORICAL_PROFILE` explicitly. The current gate requires v2 evidence.
 
 ## Boundaries
 

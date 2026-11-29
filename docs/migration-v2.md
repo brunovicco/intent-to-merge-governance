@@ -59,24 +59,42 @@ entries.
 
 The journaled worker uses the signed assertion expiry by default. The strict
 worker also requires independently signed receipts and takes the earliest
-expiry. Success requires an ordered clock sample after the journal commit and
-before the request, with time strictly earlier than expiry. In Python, `now`
-sets the evaluation time. Offline tests can inject an independent
-`publication_clock` callable returning integer epoch seconds. A trusted custom
-gate must return a supported profile with verified evidence and expiry to
-publish success. The CLI uses the wall clock for publication.
+expiry. Success requires matching initial and refreshed observation
+identities. After committing intent, the worker reobserves PR identity,
+reviews and required check runs. It verifies scope and samples the clock
+after those reads, with time strictly earlier than expiry.
 
-A known pre-request denial records `BLOCKED_BEFORE_PUBLICATION`. Before any
-creation request, the worker saves the original App and installation IDs,
-repository, head, check name, status, conclusion and external ID in its
-publication intent. The journal upgrades its schema in place on open. Older
-published or in-flight rows lack the original identity needed for automatic
-reconciliation or revocation. They retain their correlation and report
-`RECONCILIATION_REQUIRED`. Verify these rows against independently established
-remote state. A new delivery is appropriate only after the original uncertain
-operation has been investigated. Python publication transports must declare
-`installation_app_id`, `installation_id` and `installation_repository`.
-Authenticated webhook deliveries also pin the installation used by the worker.
+In Python, `now` sets the evaluation time. Offline tests can inject an
+independent `publication_clock` callable returning integer epoch seconds.
+The CLI uses the wall clock for publication. A trusted custom gate must
+return a supported profile with verified evidence, expiry and the
+observation digest from the evaluated snapshot to publish success. Gate
+adapters can request the digest through `gate(..., for_publication=True)`
+or `strict_gate(..., for_publication=True)`. The built-in worker and strict
+CLI use that option for publication.
+
+An observation error before intent leaves the job queued. Repeated worker
+invocations can reclaim the same oldest delivery while the error persists,
+including when a custom gate repeatedly omits the digest. A known
+observation denial after intent records `BLOCKED_BEFORE_PUBLICATION`,
+clears the active external ID and requires a fresh delivery. Both report
+`publication_attempted: false` and issue no creation POST.
+
+Before any creation request, the worker saves the original App and
+installation IDs, repository, head, check name, status, conclusion and
+external ID in its publication intent. The journal upgrades its schema
+in place on open. Published or in-flight rows that predate recorded
+intent retain their correlation and report `RECONCILIATION_REQUIRED`.
+Verify these rows against independently established remote state before
+submitting a new delivery.
+
+Existing intent-backed rows remain recoverable from their stored reports.
+New publication-bound success reports add an observation digest to the
+input of the external ID. Historical correlation, report bytes and profile
+readers retain their original interpretation. Python publication transports
+must declare `installation_app_id`, `installation_id` and
+`installation_repository`. Authenticated webhook deliveries also pin the
+installation used by the worker.
 
 An unconfirmed POST records `UNCERTAIN`. Sweep recovers interrupted
 `PUBLISHING` rows and checks the original publication intent for a single valid
@@ -100,9 +118,14 @@ original publication identity for a later observation. See the
 [check collection limits](operational-integration.md#github-check-collection-limits).
 
 Direct `github-preflight --publish` writes the distinct diagnostic
-`ITM / PR preflight` check. The evidence-gate expiry contract applies to
-`ITM / evidence gate` produced by the journaled worker. Keep diagnostic and
-lab transport checks out of required merge controls.
+`ITM / PR preflight` check. Before success it reobserves the PR, review
+and prerequisite evidence. Detected drift or unavailable observations
+emit a redacted exit-1 BLOCK with `publication_attempted: false` and
+`remote_state: NOT_ASSESSED`. An attempted creation with an unconfirmed
+response retains `NOT_CONFIRMED` and its original correlation. The
+evidence-gate expiry contract applies to `ITM / evidence gate` produced
+by the journaled worker. Keep diagnostic and lab transport checks out
+of required merge controls.
 
 Invalid user TOML and local spec or policy validation return structured
 `INVALID_CONFIGURATION`, with `authorized` and `merged` false, and exit 2.

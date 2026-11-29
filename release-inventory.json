@@ -23,8 +23,8 @@
       "sha256": "67774a002a6bbcea0d079e0b6a5963bcbee7acd229677e4d62137164e649f146"
     },
     "CHANGELOG.md": {
-      "bytes": 12554,
-      "sha256": "9c0ab826ace22731a2e26a297e5becd47e5155690148f7fe9ada45c51e0f608c"
+      "bytes": 14278,
+      "sha256": "81373528e8f65adf39703acf06cd31831170063b39a6865c18aee93de129f950"
     },
     "CITATION.cff": {
       "bytes": 427,
@@ -51,8 +51,8 @@
       "sha256": "a99c4c5e7bf0d3307362a8c7d83d733d1af54cf5177347d33b41be84d9832576"
     },
     "README.md": {
-      "bytes": 16250,
-      "sha256": "b5d53371e08326c9df99dd0061c0eb79dc387f1b1098b91eec2fd155f30259b7"
+      "bytes": 16869,
+      "sha256": "74789470edd6d932370051aecb195536987f61de70e3ee07b40d089fc2364d9f"
     },
     "SECURITY.md": {
       "bytes": 1249,
@@ -66,21 +66,37 @@
       "bytes": 5822,
       "sha256": "30ed5697833f50f2cb1e1090006b9e150252ebf134dacee326db4b5f2aab9b76"
     },
+    "docs/adr/0001-behavioral-evidence-admissibility.md": {
+      "bytes": 5804,
+      "sha256": "f3752ee0a2cc3bca5953e176a1f8081ec034e71a9bd7d2fa94c71de9d1f72cc2"
+    },
+    "docs/adr/0002-finding-disposition-governance.md": {
+      "bytes": 8097,
+      "sha256": "16fa3ca5dcfaf0d2a798620a4fd6f3cd6b826705502321d774b7357d3c6d2abc"
+    },
+    "docs/adr/0003-decision-authority-boundary.md": {
+      "bytes": 5452,
+      "sha256": "df265a00d8e5f778a548508a6782d73c6f669713b9c0ed700befbf57f09dbb8b"
+    },
+    "docs/adr/0004-publication-observation-freshness.md": {
+      "bytes": 25099,
+      "sha256": "701e7cb43d41a1a1f31f2336361874f46f0ea70f533d0c8eb7bf50ad1d482eb2"
+    },
     "docs/amgb-results.svg": {
       "bytes": 2720,
       "sha256": "47c48ae607dccebdbe8bc3d05fb0d16697ad443696cb8a08e2148bb287fd1ae7"
     },
     "docs/approval-challenge-registry-draft.md": {
-      "bytes": 2292,
-      "sha256": "948050a0825e14f654bd84f08f98566367bb9df1e71081c415626eaab1b0b690"
+      "bytes": 2248,
+      "sha256": "4cdb599a7357f76c89a8191c9531e08e67fb9dc55c8270a61e4f1e92c9cd88b2"
     },
     "docs/approval-envelope-v2-draft.md": {
-      "bytes": 2677,
-      "sha256": "f620b5873b602632e9ddf29c28d1415f0c10de0a4002fe6ae4784647991e5ce7"
+      "bytes": 2542,
+      "sha256": "6ec6de2ca6c8a0a28c30600bd0897ec0baec76dfabad64273d9725d15ba51eff"
     },
     "docs/architecture.md": {
-      "bytes": 1828,
-      "sha256": "e73ac34eecf93c736320a2e30407ae6aaa15a3f8e94005b5005f167f6bdb6828"
+      "bytes": 3001,
+      "sha256": "f218479431f8ad9c87df441ba81243a1edd0387d15859f4c30bf08834bbbf2f3"
     },
     "docs/autonomy-results.svg": {
       "bytes": 2701,
@@ -91,8 +107,8 @@
       "sha256": "6bc0e9a6c047adf5d9c3bfec6a2ae7d9b876e7afd8d8abe19b68862fb4dec973"
     },
     "docs/benchmark-methodology.md": {
-      "bytes": 1590,
-      "sha256": "9db143fde90df1fa1b2e464dce1a6b25bf9ad5882939d1a6f8d0956fe62b23a5"
+      "bytes": 2024,
+      "sha256": "0b88365b328e8212edbad22ccac8764e0ec522a7c9a78724295b75a890f5396e"
     },
     "docs/benchmark.md": {
       "bytes": 4787,
@@ -107,20 +123,20 @@
       "sha256": "361e0c9ad75f76301d07d9b3be76c70e7adb0e2cf8007f72647ffa4cb649cf53"
     },
     "docs/experimental-results.md": {
-      "bytes": 3464,
-      "sha256": "d45cee5a9476f36f150aa0c9500cd9327a527c55c699346d33132449872a033d"
+      "bytes": 3766,
+      "sha256": "a2b36b2b52b4372710f594fddc6d7ae78811c5a861f121aeb6d8b413442694bd"
     },
     "docs/final-qualification.md": {
       "bytes": 4315,
       "sha256": "ef80b4bccb92951444b72a09c2c76e9af6286f5615b28383b9468f537c87aad5"
     },
     "docs/hardening.md": {
-      "bytes": 7431,
-      "sha256": "856529c7de0d3f9456866a471b37760181070bba70c9c1ef824e227feed39982"
+      "bytes": 7697,
+      "sha256": "f1d738b5a0277c390285e02acd9e59f305aa9f1e6842ff9328e6c8cc11b27aeb"
     },
     "docs/migration-v2.md": {
-      "bytes": 9976,
-      "sha256": "a260fba7175d00fe2423d3d5a0c8550983ddc78e01e9ee50bb9e15368fecdea1"
+      "bytes": 11169,
+      "sha256": "cd261c20779a982b3f3ad00164094a3dab68edae3a6ad06ef79653aed65c7039"
     },
     "docs/multi-repository.md": {
       "bytes": 5241,
@@ -131,8 +147,8 @@
       "sha256": "67dba421b8aa8af69a15be4fb82838847d0e6abfa827472fb4e1e04cda12c659"
     },
     "docs/operational-integration.md": {
-      "bytes": 10445,
-      "sha256": "1699e7db6f9df8a5daad74e55c683f2f8a635b67001bfb2135c3de9a9a9d5c36"
+      "bytes": 13858,
+      "sha256": "84836a9d07946f0dad21e2c329ead212ae9e859a0a9dda439d803143b1051cd8"
     },
     "docs/policy-hardening-draft.md": {
       "bytes": 3859,
@@ -166,6 +182,266 @@
       "bytes": 1351,
       "sha256": "f7912af832e6c8ac7f537acb23c1a85507f7660734939fa828a0178a5d25d5bd"
     },
+    "docs/rc2-application-fixture-contract.md": {
+      "bytes": 4432,
+      "sha256": "b80aa51605de2456fab3e4eaa2e81246d5a1cfb5aa5c3cc0bb32020f99a9514c"
+    },
+    "docs/rc2-decision-contracts.md": {
+      "bytes": 4481,
+      "sha256": "8bf0c1a2b53e7cbdaed5659c93a6e8684f1e65d2b9ee062e283cacc74c9b339f"
+    },
+    "docs/rc2-distribution/evidence-index.json": {
+      "bytes": 776554,
+      "sha256": "fc77b7a6621c6a05b797386c6e554c75ccdc75380bff4ea6c76d70b911cd6a15"
+    },
+    "docs/rc2-distribution/provenance.md": {
+      "bytes": 16403,
+      "sha256": "e210c95a62b91ba6fd508c726287a786a36be001c3dee22dc64b213cc4dfebd1"
+    },
+    "docs/rc2-distribution/qualification-status.json": {
+      "bytes": 15211,
+      "sha256": "deb1625d925569a480f09713876884bf4b6246b11ec65e2cd480e769589e1bf2"
+    },
+    "docs/rc2-distribution/qualification.md": {
+      "bytes": 8858,
+      "sha256": "60306bfbe61c437da96ff2ec18b6e69fda2bb2aa0c79d78448a9014864a6429e"
+    },
+    "docs/rc2-increment-01-bandit-review.json": {
+      "bytes": 46623,
+      "sha256": "da39c3236a437040aa16efae3055d47e978afad58c72c51cdd4a32a1b04f8c39"
+    },
+    "docs/rc2-increment-01-final-consolidation.md": {
+      "bytes": 12012,
+      "sha256": "498ccea40941c392ad62ec8441938fe674518585b2e27a693ce449417abb8fac"
+    },
+    "docs/rc2-increment-01-proposed-source-review.json": {
+      "bytes": 47455,
+      "sha256": "913018edc931d7ed7e8eb8762b532d9fceeb0caef369bb4c26828376901042e2"
+    },
+    "docs/rc2-increment-01-qualification/MAINTAINER-DECISION.md": {
+      "bytes": 1906,
+      "sha256": "8c6e6b699284528b8d165b46e4393e005cbd1d8d8f868c6275c17865dce7ebf7"
+    },
+    "docs/rc2-increment-01-qualification/applied-source-review-amendment.json": {
+      "bytes": 66739,
+      "sha256": "545b56eda6a72df6e244e6e06e804fd54be540162aca2326fd00efe4f203ee1f"
+    },
+    "docs/rc2-increment-01-qualification/completion-recommendation.md": {
+      "bytes": 2583,
+      "sha256": "8f541165437196157cd216285b11a2909314be2851d5579cc9db656498779eb3"
+    },
+    "docs/rc2-increment-01-qualification/development-inventory.md": {
+      "bytes": 2202,
+      "sha256": "4f83ebfe55239d3ea9235233db8e03d91de5fc6957899229ac0cc5e13b900384"
+    },
+    "docs/rc2-increment-01-qualification/finding-to-remediation.md": {
+      "bytes": 3298,
+      "sha256": "9ded40482405d29731ce7451971ee5e08332e32e268a685b74a2495b7a677da4"
+    },
+    "docs/rc2-increment-01-qualification/maintainer-decision.json": {
+      "bytes": 3701,
+      "sha256": "e0dbc090190d8a2e0ff19e64223dcc7c81fed2b66e6bc04acc6140b9a4a79dde"
+    },
+    "docs/rc2-increment-01-qualification/post-renewal-regression.md": {
+      "bytes": 4483,
+      "sha256": "8e923c6fdce82c468e63056168f508b899005c6eaa7ff3a8b0c8a0be07eb8915"
+    },
+    "docs/rc2-increment-01-qualification/qualification-status.json": {
+      "bytes": 2097,
+      "sha256": "2fecafa02be4b79de57ff03ec4a02efc0492fc2d6798ded3e80fa9dde3fce3b9"
+    },
+    "docs/rc2-increment-01-qualification/residual-limitations.md": {
+      "bytes": 3405,
+      "sha256": "daf9aa7a0433512caff87be4fadcbe11543e65e7b1bda5fc3c8a2019e4827334"
+    },
+    "docs/rc2-increment-01-qualification/source-qualification.md": {
+      "bytes": 2974,
+      "sha256": "a9551bf07d27dd4809508c80f55291ec7a80cdbed12d9d248923349749c9b4c8"
+    },
+    "docs/rc2-increment-01-qualification/static-analysis-reconciliation.md": {
+      "bytes": 3994,
+      "sha256": "99bfe723f6b5a1fcfc915cbafbdb9b732ccdd455d330207a44f78704e75ac0fa"
+    },
+    "docs/rc2-increment-01-study-v2.md": {
+      "bytes": 5367,
+      "sha256": "92f48ebe7ea18d114face749b15497bba13ba40f74ff6f09b2f7c0a3d113f16f"
+    },
+    "docs/rc2-increment-01-study.md": {
+      "bytes": 8447,
+      "sha256": "06b2c6700c21d904b406bbf4c2276f7d7eae986b5ebd146986071dfcc8b73361"
+    },
+    "docs/rc2-increment-01.md": {
+      "bytes": 7874,
+      "sha256": "f7d4f8eafe44addae8fc1478394e0ccf97e2516330b743b5e38bee20bbeb29cf"
+    },
+    "docs/rc2-increment-01b1-finding-disposition.md": {
+      "bytes": 8841,
+      "sha256": "dbec4d3ed4e7f973084bd5c69ae0966b09246de867a781f9fc9dcaec01d558f8"
+    },
+    "docs/rc2-increment-01b1-local-qualification/MAINTAINER-DECISION.md": {
+      "bytes": 1607,
+      "sha256": "cfe5a645344064e555ea916bca44204a95e74ef135ee68d9a47fb2e5f17faba9"
+    },
+    "docs/rc2-increment-01b1-local-qualification/applied-source-review-amendment.json": {
+      "bytes": 3176,
+      "sha256": "71f5980cafcfbc3d46db9655c111b6018ac1ab291eb92a5a1170d79ef398d742"
+    },
+    "docs/rc2-increment-01b1-local-qualification/completion-recommendation.md": {
+      "bytes": 704,
+      "sha256": "bb6538ad73c11cb4c4b93126b04aac1cc8b77f9208303b808fbb2aad50727dfe"
+    },
+    "docs/rc2-increment-01b1-local-qualification/local-qualification-report.md": {
+      "bytes": 9182,
+      "sha256": "68835160a04b3a7fedfd7138539eb6f40957b34b7f29e6469e0404f410c169de"
+    },
+    "docs/rc2-increment-01b1-local-qualification/qualification-status.json": {
+      "bytes": 1834,
+      "sha256": "4000d52cb534ae662b8096a47e11372d77232189f9ffaa254204b77713ff8fa6"
+    },
+    "docs/rc2-increment-01b1-local-qualification/residual-limitations.md": {
+      "bytes": 1444,
+      "sha256": "c38d554960429e8b2bbe6ea1828409accea0c3881e0f0e1d5e3b7e0ee6ffc1c2"
+    },
+    "docs/rc2-increment-01b1-proposed-source-review.json": {
+      "bytes": 2385,
+      "sha256": "742a8c12ce5c22554cc3e915551f9329d1b255dc41d82727b0d9859327d5a5d1"
+    },
+    "docs/rc2-increment-01b1-qualification-report.md": {
+      "bytes": 6285,
+      "sha256": "9d7cfeae18b86d4e4e5152c3d47560fa1547d1102e6598cd9fe23db7477cc5ff"
+    },
+    "docs/rc2-increment-02-authority-boundary.md": {
+      "bytes": 20105,
+      "sha256": "6a74efba9519376abb329d150da3be2f78be294164aa9273e88f2dadfd53bba2"
+    },
+    "docs/rc2-increment-02-final-qualification/MAINTAINER-DECISION.md": {
+      "bytes": 2490,
+      "sha256": "7b29386f5e626b7500b60116965e1a44664338b69fc40dc4121a9141569d6bcd"
+    },
+    "docs/rc2-increment-02-final-qualification/applied-source-review-amendment.json": {
+      "bytes": 7813,
+      "sha256": "3d09cc64c81635292c3eb10e86ea247e2e28fe39a7399cc0cb9ba848a7eca7f5"
+    },
+    "docs/rc2-increment-02-final-qualification/completion-recommendation.md": {
+      "bytes": 934,
+      "sha256": "6bc1e5e776a847ae44c3d865125697150157735051546dd9a7993beedc870d82"
+    },
+    "docs/rc2-increment-02-final-qualification/finding-to-remediation.md": {
+      "bytes": 2282,
+      "sha256": "ac6c28d2775f4bb4af0c647221634bc709a629a4c3207fca8704fd56671ddc86"
+    },
+    "docs/rc2-increment-02-final-qualification/local-qualification-report.md": {
+      "bytes": 9165,
+      "sha256": "97c1ceab49ef10a80f4e97d9debdb0848b1b9d03da788e8300904da43e00518d"
+    },
+    "docs/rc2-increment-02-final-qualification/qualification-status.json": {
+      "bytes": 2862,
+      "sha256": "8efb57bf6a35c9fd9a55ab482d43c07518c83a13edfef0759712b2f6bbb9fc8c"
+    },
+    "docs/rc2-increment-02-final-qualification/residual-limitations.md": {
+      "bytes": 2393,
+      "sha256": "ccc58ac85eac4dab8bd9641814180b6fd3b93ee87771839e49bb157b8f631a26"
+    },
+    "docs/rc2-increment-02/historical-compatibility.md": {
+      "bytes": 2112,
+      "sha256": "53a05e388a51e2b0f9c78ee9ef3b48068671e01600b0c23d5552c44d98936dfb"
+    },
+    "docs/rc2-increment-02/proposed-source-review.json": {
+      "bytes": 6244,
+      "sha256": "6748d826f47940fe22541fb2b3225fde6aa57dd1d933d460326bb07067454cf8"
+    },
+    "docs/rc2-increment-02/qualification-status.json": {
+      "bytes": 1549,
+      "sha256": "d0217d5440ed312458582d4dc406095dc39358303cf262fffa61e14f168986a7"
+    },
+    "docs/rc2-increment-02/qualification.md": {
+      "bytes": 6183,
+      "sha256": "d6efa662775ac905b9bc2760a09994c74e5eea2a5fd153685a9bf5670d1cbc8f"
+    },
+    "docs/rc2-increment-02/traceability.md": {
+      "bytes": 2469,
+      "sha256": "e9f8b52e4695f6dc27e853d0f347c98dde9bf5e01dfd9e30de8af363d9a5ee36"
+    },
+    "docs/rc2-increment-02b-final-qualification/MAINTAINER-DECISION.md": {
+      "bytes": 1521,
+      "sha256": "ca74aedfd9c12588f470ce304e2255e83453d1c0855368f8902685bb0a657841"
+    },
+    "docs/rc2-increment-02b-final-qualification/applied-source-review-amendment.json": {
+      "bytes": 7212,
+      "sha256": "5c84760b897b9b57b22964035829775eb9b6646e9134422706762fe25f98b67b"
+    },
+    "docs/rc2-increment-02b-final-qualification/completion-recommendation.md": {
+      "bytes": 999,
+      "sha256": "3152f70f7554fa5c743d99d49c11d001320dc872286a01f72c4b39b5c6f4954f"
+    },
+    "docs/rc2-increment-02b-final-qualification/evidence-repository-assessment.md": {
+      "bytes": 4798,
+      "sha256": "af3116d024458e3c090ad08aa9e42ec5fa93c0185d442a1fc44798b7fa61eb55"
+    },
+    "docs/rc2-increment-02b-final-qualification/execution-index.json": {
+      "bytes": 23680,
+      "sha256": "b8d6dffd42102eb7fbc0f615eb06ca410abe4d7446847c6cc117d872fb3faa21"
+    },
+    "docs/rc2-increment-02b-final-qualification/fresh-bandit.json": {
+      "bytes": 75350,
+      "sha256": "906f3127eae5147e64aba95985a97e228b55fbd6b5668576dbc1d90a5283a763"
+    },
+    "docs/rc2-increment-02b-final-qualification/local-qualification-report.md": {
+      "bytes": 5080,
+      "sha256": "91cca5801e110c0299716fd1800cd329a6fde34c4ade73fdb3fe3a200549e0c9"
+    },
+    "docs/rc2-increment-02b-final-qualification/qualification-status.json": {
+      "bytes": 3179,
+      "sha256": "154118ed3c45e215e1434769a817e43247f6dac9eb8014de881ee53c99e6a0fc"
+    },
+    "docs/rc2-increment-02b-final-qualification/residual-limitations.md": {
+      "bytes": 2504,
+      "sha256": "fdb7cb6c341bfe773de95d72fec3a5384e069d94a12231e2cbbc030fb854d048"
+    },
+    "docs/rc2-increment-02b-local-validation.md": {
+      "bytes": 6102,
+      "sha256": "6a556d4ab87124d4158164c3321e2d4ed664acf517ec6085af9483852c42c7d2"
+    },
+    "docs/rc2-increment-02b-review-remediation/REVIEW-PROVENANCE.md": {
+      "bytes": 1172,
+      "sha256": "35ad08dd86adcf4f8bbd51f95c2267810aba449978fb33e191582c6fc0d2cef9"
+    },
+    "docs/rc2-increment-02b-review-remediation/evidence/fresh-bandit.json": {
+      "bytes": 75350,
+      "sha256": "bb9466f42efb677458928548f488e4077d42416a5267402c2b216d3c89cf2444"
+    },
+    "docs/rc2-increment-02b-review-remediation/finding-to-remediation.md": {
+      "bytes": 2366,
+      "sha256": "84d66c95353d546e667e59ae9f66685c0ae030d87b120964f8de428bfc76d7fb"
+    },
+    "docs/rc2-increment-02b-review-remediation/proposed-source-review.json": {
+      "bytes": 7530,
+      "sha256": "3f876f37b062d50371c392c167efeb4c381da2c8394ad153bb82f6cf4dc485ae"
+    },
+    "docs/rc2-increment-02b-review-remediation/qualification-report.md": {
+      "bytes": 8355,
+      "sha256": "f498a7afe735a70fbc1f8ccc52518297e48a3a84add09d1c10d5af6f771cf6fe"
+    },
+    "docs/rc2-increment-02b-review-remediation/qualification-status.json": {
+      "bytes": 2119,
+      "sha256": "28dda709917a459d47b34103017651058c8825d95fa8322987840504973937ce"
+    },
+    "docs/rc2-increment-02b-review-remediation/requirement-to-test.md": {
+      "bytes": 8531,
+      "sha256": "e826604ef33470b90207ea0fd918a355dcdcc2ca08b9b5ba3e07daffc5708a18"
+    },
+    "docs/rc2-increment-02b-review-remediation/residual-limitations.md": {
+      "bytes": 3813,
+      "sha256": "34a7acfb7ff7f29b972ba97fce0ec56095291461fdee21e50f4051f96b5b6f8d"
+    },
+    "docs/rc2-increment-02b-review-remediation/supplied-review.txt": {
+      "bytes": 495,
+      "sha256": "d591296b2d9c26bd54a72b2e974ef7583fc1c0a2d9e4da8c7fe3d140191fa3bd"
+    },
+    "docs/rc2-increment-02b-review-remediation/verification-methods.md": {
+      "bytes": 2504,
+      "sha256": "7f6dc1084b3687237673c6ba9dadefb1ecde5a9a1e6d3c06b6764c3e15ef431b"
+    },
     "docs/rc2-runbook.md": {
       "bytes": 6117,
       "sha256": "be0968db6dbe92bce876b2a286bfc7ae4924ee3a511de0f20ddabf8bf7b6f44c"
@@ -179,8 +455,8 @@
       "sha256": "5ca9a363781c546ff634552d3ec708f4798b2ce5565a03be554520c902e0c166"
     },
     "docs/rc5-runbook.md": {
-      "bytes": 4866,
-      "sha256": "f4b5eb35633cb299166513f2c424a21087fac63beb0bf44b9238f094a70ea016"
+      "bytes": 5411,
+      "sha256": "3010d0192302c9a086025ea9b37490d48106b944a6f3811e637612c7a2d5771c"
     },
     "docs/rc6-runbook.md": {
       "bytes": 2575,
@@ -2523,8 +2799,8 @@
       "sha256": "365e5b811701a186ba2fa0f6c353d6d9970bf43b69cac918570adcf54ee6a792"
     },
     "readme.pt-br.md": {
-      "bytes": 18250,
-      "sha256": "ac8094351314c20f64ad2e776941cc0f581698165aaa4bb4963168f42fdcdc90"
+      "bytes": 18974,
+      "sha256": "a235eb7b978335979a62eace8fd7409a72a976c74f9eb93adc42a278011099b1"
     },
     "scripts/adversarial_benchmark.py": {
       "bytes": 634,
@@ -2543,8 +2819,8 @@
       "sha256": "c411a898b7f407d7d4ee95e65c9364ff1424a2a726e435360c057ee86bbeb50c"
     },
     "scripts/integrated_runtime.py": {
-      "bytes": 5741,
-      "sha256": "d5591ede2ca699583d1c9920298fe6ab3f354e87eff1c1cb929803c604d6c8e9"
+      "bytes": 6796,
+      "sha256": "3035f8753206ab8e2e39268b93a219668d5456de3f02c4c5e4524ccc0cdc78ac"
     },
     "scripts/journal_checkpoint.py": {
       "bytes": 1342,
@@ -2571,16 +2847,20 @@
       "sha256": "b8677ef126143a4b2d0cf425bc525a399ccef982c874d7b51f37202610e83c4f"
     },
     "scripts/rc1_validate.py": {
-      "bytes": 14807,
-      "sha256": "2075c4cfd441352391b5da2c2de674b3b160368e301a95d97457bceb1a8fe574"
+      "bytes": 14828,
+      "sha256": "8daab729ee919cc755af3a288de0ddb3dfa3fc6c944aabdcb709e101c657f528"
+    },
+    "scripts/rc2_functional_study.py": {
+      "bytes": 13655,
+      "sha256": "38c402b3a61f43210d778eb87c032663b1c1c7a3824d5b8eabb158a1315b705b"
     },
     "scripts/release_inventory.py": {
       "bytes": 3882,
       "sha256": "93f817461ea0fe1c291cbf4df7eee623cef6856c19b034ab30f77d0eafb6494d"
     },
     "scripts/review_bandit.py": {
-      "bytes": 2551,
-      "sha256": "a54f3daa8a4dda24ebd257444b2e735d609e0ab35e4442b25b9e19ca3dff2244"
+      "bytes": 4370,
+      "sha256": "f9f2adda072ab093cf8b1ae51913347d622d5ff73186ff2cb7dff778f01551b3"
     },
     "scripts/review_gitleaks.py": {
       "bytes": 2127,
@@ -2594,6 +2874,10 @@
       "bytes": 41,
       "sha256": "a53d198344217311e3deac3cb6357541019fe999a3a55b548ecb2a2c5036c06d"
     },
+    "src/intent_merge/_recorded_policy.py": {
+      "bytes": 2493,
+      "sha256": "d562bd4be1137c1d20bfc96e6dcd28456f76c95cb435b09206d2c3fca73de039"
+    },
     "src/intent_merge/adversarial.py": {
       "bytes": 12191,
       "sha256": "b93905d8f8cf9988036299c35375655768dfdc78b7b9876c953d2c64bdb0beea"
@@ -2605,6 +2889,14 @@
     "src/intent_merge/agent_telemetry.py": {
       "bytes": 1772,
       "sha256": "7a9e075bc1f99ec1135c3192d901c7ede0bebe006433c19791a77067051f93b1"
+    },
+    "src/intent_merge/application.py": {
+      "bytes": 10395,
+      "sha256": "24fa1eb7616708e2b468fca6c98c3fa0afe084e114c9d7c0ba31c350b1800cbd"
+    },
+    "src/intent_merge/application_worker.py": {
+      "bytes": 4115,
+      "sha256": "6beb38b882865654d70ba28a1b173ac798ea9e9272f6aad9665eb318544fb9f6"
     },
     "src/intent_merge/approval_registry.py": {
       "bytes": 9514,
@@ -2655,8 +2947,8 @@
       "sha256": "3be04b54ade68f39e3c41f937484b70ce29649b1cea02910be22ecdf69209c8b"
     },
     "src/intent_merge/cli_errors.py": {
-      "bytes": 2244,
-      "sha256": "faf91f503064181abe70186256da39f766e9ab3aa6bd79f4dc24875c23f88a92"
+      "bytes": 2709,
+      "sha256": "bf73dd5c04b0d89f29e9ecd95b0e323389e587661dcab8560d838ffba8f87899"
     },
     "src/intent_merge/control_plane.py": {
       "bytes": 14919,
@@ -2667,8 +2959,8 @@
       "sha256": "f2d9f9fbdfae21af2389e329f245c3ad28044d947093b2110d0bc15d7355eb3b"
     },
     "src/intent_merge/core.py": {
-      "bytes": 8839,
-      "sha256": "a2842c80e82f67608a95ac9ccdc0286ae662eab0a63ebb205e4586047e2b29f9"
+      "bytes": 8101,
+      "sha256": "e8a1b46716425b6de523eeadded47365bd283092c59023bcacd17b928b25f9c6"
     },
     "src/intent_merge/evidence_inventory.py": {
       "bytes": 602,
@@ -2679,52 +2971,56 @@
       "sha256": "c487dcde8846423d1229cad7eacf5355388a6e77afa601501c62416358f0f8a4"
     },
     "src/intent_merge/evidence_profile.py": {
-      "bytes": 2708,
-      "sha256": "8ea0fd9565c18db6492ddfdfd362efdc6429cb28e0ca0d37fa15ef769b492fe8"
+      "bytes": 3101,
+      "sha256": "c3f28a6a3ac878b3ea909f79be92aa4c32de8f026f2d15210955fc3f7c6c7904"
     },
     "src/intent_merge/explorer.py": {
       "bytes": 4866,
       "sha256": "ccbe3c930e98e340d5793a8f23e8207548295ef0af4d411293cc1ad49a96265f"
+    },
+    "src/intent_merge/finding_disposition.py": {
+      "bytes": 10685,
+      "sha256": "f1d120345f6d888eb6a4e474b54653213ccc2bf7d2dc46af516bb41b43ba13fc"
     },
     "src/intent_merge/fixtures.py": {
       "bytes": 2094,
       "sha256": "6494499658185c5e9a6e74d0f5a93efb8035bbcf7302848393feebdcc568cae0"
     },
     "src/intent_merge/github.py": {
-      "bytes": 18812,
-      "sha256": "946eeb6376a90bcf5b79e1ef788952c71973f0376233965b346931133fab64e9"
+      "bytes": 23701,
+      "sha256": "086a4c614097057e9c31884345b267160bcdee78b31719614036d847c906e183"
     },
     "src/intent_merge/hardening.py": {
-      "bytes": 24332,
-      "sha256": "9654a8cd5753bd69dd26d819796b8f67415da62610598ea7dc898dffaff0fb5f"
+      "bytes": 25794,
+      "sha256": "cf3aa61a6b4e92ec97ea916dd14adf039f488767c2ce3d284bfe6e0ca9840f54"
     },
     "src/intent_merge/integrated.py": {
-      "bytes": 17069,
-      "sha256": "322976b231496c115853159fcf1f8e777121e0dafe14d273b7ffc8f4649b4d7f"
+      "bytes": 18548,
+      "sha256": "8c6de595e9a9e6580babdb9be932196239871ab9b07f07c64f9293e6dafeb2e9"
     },
     "src/intent_merge/intent.py": {
       "bytes": 9158,
       "sha256": "2d145ef891c46acdf53c0336952414cc7103237b86712f2fcaa8bcf1a1d15563"
     },
     "src/intent_merge/live_benchmark.py": {
-      "bytes": 13219,
-      "sha256": "91e77f74e9f52bdadd316948b820a70bb6bd2e9d8daad042086aebb256bafa81"
+      "bytes": 15326,
+      "sha256": "8f2a28770f463386136c20349956b8ce2cb080d1bb53e69f880734ee45f4975f"
     },
     "src/intent_merge/merge_group.py": {
       "bytes": 1817,
       "sha256": "49d713eedd52fc82d9d65adb49a909599f7d9889d6f0e468f58d874d88e11050"
     },
     "src/intent_merge/operational.py": {
-      "bytes": 22183,
-      "sha256": "a109ccbe93549e2b995aac61d0ed517160390a2c51ef793efc4c6761d191cb26"
+      "bytes": 23710,
+      "sha256": "90be4ed0b66b6dbeb80f4467c89bbc8a6b20cd6f9135b49776a0211428499466"
     },
     "src/intent_merge/operations_demo.py": {
       "bytes": 8492,
       "sha256": "cbbbdc87c49f937d32000c325fa55cd0fa44a3ca4eabd14ab9911f6985fab617"
     },
     "src/intent_merge/ops_cli.py": {
-      "bytes": 8969,
-      "sha256": "7ba62ec1edf6157999ead7e32dfadfd3f5f5affd1db8ff51f435ae4d75f16c5d"
+      "bytes": 8998,
+      "sha256": "852f0fed792b009965991d14acbdf09bfab1e7bb6805b7195584405b991f3a0e"
     },
     "src/intent_merge/path_policy.py": {
       "bytes": 2439,
@@ -2735,16 +3031,16 @@
       "sha256": "af1d1926045c85fe05c118529e1bd56c00dd80cb8a6b70758398dc612fafdac2"
     },
     "src/intent_merge/replay.py": {
-      "bytes": 5413,
-      "sha256": "bce5ad5e81568eee98a112e207ab01e52a1cf47226e62c0aabd0437bbacbe244"
+      "bytes": 5784,
+      "sha256": "451eca1b119ef95b9232d0c9d69ddd5b56499ae98ca3aa2b01b02a8fb974c7ff"
     },
     "src/intent_merge/runner.py": {
-      "bytes": 26795,
-      "sha256": "6f92028ab06909445fc29f8a0b5d93a85aa31f7fb9c1f685abdfeb1221933a6f"
+      "bytes": 31002,
+      "sha256": "6596db9cb0fb9bf7f9a5c42e936e8d4d0f3d724a75d3fa281d350e9c77f9c227"
     },
     "src/intent_merge/secure_executor.py": {
-      "bytes": 3924,
-      "sha256": "a9f18a4fe050de3e034dc61f24ef31f6a2fede9840aea33bc92bb88a694a55dd"
+      "bytes": 6027,
+      "sha256": "8b4cc522eda1d38c7918e086818ef33781328e8110b5870c33ea6bbe5db8893e"
     },
     "src/intent_merge/trust.py": {
       "bytes": 5501,
@@ -2754,17 +3050,21 @@
       "bytes": 7872,
       "sha256": "74c96cca7a8ee1a209451ce0ee5a25d2226233a099d36cd66d582030170da4e1"
     },
+    "tests/test_application_evidence.py": {
+      "bytes": 19561,
+      "sha256": "9b640155464f4fbba9d0409d1049479746776f8a0a49c54cbefec8737742fc1d"
+    },
     "tests/test_approval_registry.py": {
       "bytes": 7476,
       "sha256": "e4eed44b2876fef39ef1013677c55ad96252bf8be529102be72be544e9f9cddc"
     },
     "tests/test_approval_v2.py": {
-      "bytes": 6645,
-      "sha256": "bbbf822806885d25bac02a0e072e55292cf37757a8a86e70e41275a431521e45"
+      "bytes": 9043,
+      "sha256": "42add1150095fdd7324291f0725adadf035af6c95f1f7ad9afb91116a4585fb6"
     },
     "tests/test_audit_consistency.py": {
-      "bytes": 14546,
-      "sha256": "248e7d1b5603761b90c7e382d914c354131524dcebbc5ac679e4f0a7777ad747"
+      "bytes": 15280,
+      "sha256": "5a8941c9644e55558aed7be820b0ab23cc97571c7a9380832a3621423806d154"
     },
     "tests/test_autonomy.py": {
       "bytes": 6208,
@@ -2803,20 +3103,24 @@
       "sha256": "ec8c6188f4b77e0bc61a6183de6c27e0b8a0bb49eb07cada8f70a7398a338028"
     },
     "tests/test_exact_payment_candidate.py": {
-      "bytes": 6387,
-      "sha256": "8153223bb4e38b68fd157b7297d9b250f1c25ed09bf15b9ee24d2f901365f6b8"
+      "bytes": 7750,
+      "sha256": "75959e13bdb38c99a7a410b7fd8e43f93019605d3c86ed4f6e286c523c42fad5"
     },
     "tests/test_final_release.py": {
-      "bytes": 2873,
-      "sha256": "fad5ca074bf7d6802247b73f8460ab1275d15d85e7ca089580f8af6c40fd259e"
+      "bytes": 3513,
+      "sha256": "d28b534949b1a9997900175e458fffab748231f5295e4e53e35915c2bab3ed89"
+    },
+    "tests/test_finding_disposition.py": {
+      "bytes": 12977,
+      "sha256": "e1a87db33497d753f3b1ceaf5b061068facae5b352ebf124cba4d8668790ede6"
     },
     "tests/test_governance.py": {
       "bytes": 4615,
       "sha256": "93162502249042b59df2645bc9bab33d417c456bc78e06bda2505980266ade96"
     },
     "tests/test_hardening.py": {
-      "bytes": 11989,
-      "sha256": "3a8fe1c058c645981c6f2ada946ae7e940af14ea0b7e0a32089ecac3d889b4ae"
+      "bytes": 12032,
+      "sha256": "9074a5a6d27907801dfa83a9540f276eff9c5c9d9a70187b5be2be16852fa54c"
     },
     "tests/test_integration_v05.py": {
       "bytes": 5762,
@@ -2827,8 +3131,8 @@
       "sha256": "d5e309e2cd1d7779d9afc43bc48685a1d58952b33915bf0836f306d85e15ba44"
     },
     "tests/test_operational.py": {
-      "bytes": 16553,
-      "sha256": "a629c1958be56120b533f6858d12c325cf3e2c7e30f9272dfe1385bbd12ae3cc"
+      "bytes": 16575,
+      "sha256": "0ce51fc657c32a6a7443633ad1d6329e71c945b8455dc4dc3ae7cca281266100"
     },
     "tests/test_policy_hardening.py": {
       "bytes": 7315,
@@ -2843,8 +3147,12 @@
       "sha256": "66e29102e40cc9697a45b86bd38c8112b6a6625cea3d72e2168bc0d54251cfd9"
     },
     "tests/test_publication_lifecycle.py": {
-      "bytes": 28596,
-      "sha256": "a03a0695ff94f47960293837b06bbed3a782f8126e940184dd8b91c76b0a702a"
+      "bytes": 28618,
+      "sha256": "f5de0381b98444f7cd9e658df582b2eebbdfb986edfd053532e911e56cd84b68"
+    },
+    "tests/test_publication_observation.py": {
+      "bytes": 16735,
+      "sha256": "3241e4f3bc4a832a5fcd2069b09c067a455b27bc5e601ab7e844a3253573f872"
     },
     "tests/test_qualification_metadata.py": {
       "bytes": 1036,
@@ -2887,7 +3195,7 @@
       "sha256": "b11e45b22e76a6f6f2ac058f62762a6d4777bb76bf835279910d735afdae7709"
     }
   },
-  "lockfile_status": "PRESENT_UV_CHECK_PASSED_REVIEWER_OFFLINE",
+  "lockfile_status": "PRESENT_UV_CHECK_PASSED",
   "merge_authority": false,
   "optional_dependencies": {
     "telemetry": [

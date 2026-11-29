@@ -8,12 +8,13 @@ from .core import canonical, digest
 from .operational import require
 from .budget import BudgetController, Limits
 from .capture import run_agent
-from .live_benchmark import SCENARIOS, structural, evaluate
+from .live_benchmark import SCENARIOS, structural, evaluate_application, function_application
 from .secure_executor import Executor
 from .control_plane import sign, verify_sig, public, read_key
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
-PROFILE='integrated-candidate-lab-v1'
+HISTORICAL_PROFILE='integrated-candidate-lab-v1'
+PROFILE='integrated-candidate-lab-v2'
 DOMAIN=b'ITM-integrated-candidate-lab-v1\0'
 TARGET='app/solution.py'
 SCENARIO=SCENARIOS['AUTH-201']
@@ -59,7 +60,7 @@ def scope(repo,previous,observation):
 def verify_candidate(repo,base,head,executor):
     source,tree=candidate(repo,base,head)
     require(structural(source,SCENARIO),'intent mismatch')
-    return {'base':base,'head':head,'tree':tree,'source_digest':hashlib.sha256(source.encode()).hexdigest(),'scenario_digest':digest(SCENARIO),'verification':evaluate(source,SCENARIO,executor)}
+    return {'base':base,'head':head,'tree':tree,'source_digest':hashlib.sha256(source.encode()).hexdigest(),'scenario_digest':digest(SCENARIO),'verification':evaluate_application(source.encode(),SCENARIO,executor,head=head,tree=tree)}
 
 def run(out,provider,limits,*,fixture=None,image='python:3.11-slim',agent=run_agent):
     """Agents run before signing keys are generated. No key or GitHub calls here."""
@@ -113,13 +114,41 @@ def attest(repo,report,executor,key,now=None):
     if executor.backend=='local':require(git(repo,'show',f"{report['head']}:{TARGET}").decode()==SCENARIO['fixed'],'local execution restricted to exact trusted reference')
     observed=verify_candidate(repo,report['base'],report['head'],executor)
     last=report['attempts'][-1]; prior=last['verification']
-    require(last['state']=='PASSED' and last['scope_valid'] is True and all(prior[k]==observed[k] for k in ('base','head','tree','source_digest','scenario_digest')) and last['tree']==observed['tree'],'convergence candidate mismatch')
+    require(last['state']=='PASSED' and last['scope_valid'] is True and all(prior[k]==observed[k] for k in ('base','head','tree','source_digest','scenario_digest')) and last['tree']==observed['tree'] and prior['verification']==observed['verification'],'convergence candidate mismatch')
     now=int(time.time()) if now is None else now
     s={'profile':PROFILE,'control':'verification','base':observed['base'],'head':observed['head'],'tree':observed['tree'],'artifact_digest':digest(observed),'convergence_digest':digest(report),'issued_at':now,'expires_at':now+60,'passed':observed['verification']['passed'],'merge_authority':False}
     return {'statement':s,'artifact':observed,'signature':sign(key,DOMAIN,s)}
 
-def check_receipt(receipt,pub,report,now):
-    s=receipt['statement'];a=receipt['artifact'];verify_sig(pub,DOMAIN,s,receipt['signature']);require(s['profile']==PROFILE and s['control']=='verification' and s['merge_authority'] is False and s['convergence_digest']==digest(report),'wrong profile or report');require(s['head']==report['head']==a['head'] and s['base']==report['base']==a['base'] and s['tree']==a['tree'] and s['artifact_digest']==digest(a),'candidate binding');require(type(s['issued_at']) is int and type(s['expires_at']) is int and s['issued_at']<=now<s['expires_at']<=s['issued_at']+60,'expired receipt');require(s['passed'] is True and a['verification']['passed'] is True,'failed verification');return True
+def check_receipt(receipt,pub,report,now,*,profile=PROFILE):
+    s = receipt['statement']
+    a = receipt['artifact']
+    verify_sig(pub, DOMAIN, s, receipt['signature'])
+    require(profile in (PROFILE, HISTORICAL_PROFILE)
+            and s['profile'] == report['profile'] == profile
+            and s['control'] == 'verification' and s['merge_authority'] is False
+            and s['convergence_digest'] == digest(report), 'wrong profile or report')
+    require(s['head'] == report['head'] == a['head'] and s['base'] == report['base'] == a['base']
+            and s['tree'] == a['tree'] and s['artifact_digest'] == digest(a), 'candidate binding')
+    require(type(s['issued_at']) is int and type(s['expires_at']) is int
+            and s['issued_at'] <= now < s['expires_at'] <= s['issued_at'] + 60, 'expired receipt')
+    require(s['passed'] is True and a['verification']['passed'] is True, 'failed verification')
+    if profile == PROFILE:
+        verification = a['verification']
+        identity = verification['evidence']['identity']
+        candidate = identity['candidate']
+        application = function_application(SCENARIO)
+        contract = application.contract(report['executor'])
+        require(set(identity) == {*contract, 'candidate'}
+                and all(identity[key] == value for key, value in contract.items())
+                and candidate == {'kind': 'exact-git', 'head': a['head'], 'tree': a['tree'],
+                                  'path': TARGET, 'source_sha256': a['source_digest'],
+                                  'files': {TARGET: a['source_digest']}}
+                and verification['executor'] == report['executor']
+                and identity['spec_digest'] == a['scenario_digest']
+                and verification['assessment'] == application.assess(verification['evidence'], identity)
+                and verification['assessment']['classification'] == 'ADMISSIBLE'
+                and report['attempts'][-1]['verification'] == a, 'incomplete application evidence')
+    return True
 
 def decision(receipt,pub,report,now):
     try:check_receipt(receipt,pub,report,now);verified=True

@@ -124,7 +124,7 @@ def simulate_gate(temp, local_report, verified, exact, operational, mode):
     raw=canonical({'action':'opened','repository':{'full_name':REPO},'installation':{'id':1},'pull_request':{'number':1}})
     secret=b'rc1-test-secret-not-for-deployment!!'; signature='sha256='+hmac.new(secret,raw,hashlib.sha256).hexdigest()
     job=delivery(raw,signature,'pull_request','rc1-test',secret,REPO,1)
-    gate=partial(strict_gate,receipt_dir=r,control_trust=trust)
+    gate=partial(strict_gate,receipt_dir=r,control_trust=trust,for_publication=True)
     j=Journal(temp/'jobs.sqlite')
     try:
         j.enqueue(job); j.enqueue(job); require(len(j.list())==1,'dedup failed')

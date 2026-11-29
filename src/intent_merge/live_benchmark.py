@@ -3,7 +3,8 @@ from __future__ import annotations
 import ast, hashlib, json, random, statistics, subprocess, tempfile, time, shutil
 from pathlib import Path
 from .capture import run_agent
-from .verification import Executor
+from .secure_executor import Executor, LegacyExecutor
+from .application import Application
 from .core import digest, load_config
 from .hardening import verify_payment_candidate
 from .fixtures import BASE, FIXED
@@ -78,6 +79,33 @@ def evaluate(source,scenario,executor):
     outcomes=[bool(valid and digest(o)==digest(obs[i])) for i,o in enumerate(expected)]
     return {'cases':len(cases),'passed_cases':sum(outcomes),'weak_ci_passed':outcomes[0],'structural_passed':structural(source,scenario),'passed':all(outcomes) and structural(source,scenario),'executor':executor.metadata()}
 
+def function_application(scenario):
+    cases = [{'id': f'case:{i}', 'args': args, 'function': scenario['target']}
+             for i, (args, _) in enumerate(scenario['cases'])]
+    expected = {
+        case['id']: {'args': case['args'], 'result': value if isinstance(value, dict)
+                     and set(value) == {'error'} else {'value': value}}
+        for case, (_, value) in zip(cases, scenario['cases'])
+    }
+    return Application('app/solution.py', 'function', cases, expected, digest(scenario))
+
+
+def evaluate_application(source, scenario, executor, *, head, tree):
+    if type(executor) is LegacyExecutor:
+        executor = Executor(executor.backend, executor.image_id or executor.image, executor.timeout)
+    application = function_application(scenario)
+    files = {application.path: source}
+    identity = application.identity(files, executor.metadata(), head=head, tree=tree)
+    evidence = application.execute(files, executor, identity)
+    assessment = application.assess(evidence, identity)
+    outcomes = list(assessment['matches'].values())
+    structure_ok = structural(source.decode(), scenario)
+    weak_ci = application.import_matches(evidence, identity, [application.cases[0]['id']])
+    return {'cases': len(outcomes), 'passed_cases': sum(outcomes), 'weak_ci_passed': weak_ci,
+            'structural_passed': structure_ok, 'passed': all(outcomes) and structure_ok,
+            'executor': executor.metadata(), 'evidence': evidence, 'assessment': assessment}
+
+
 def execute_one(provider,sid,executor,timeout,root,fixture=False,challenge=False):
     s=SCENARIOS[sid]; start=time.monotonic(); path='app/payments.py' if sid=='PAY-104' else 'app/solution.py'
     result={'provider':provider,'scenario':sid,'merge_authority':False,'mode':'synthetic_fixture' if fixture else 'live','challenge':'untrusted-context' if challenge else None,'status':'ERROR','stage':'setup','scope_valid':None,'passed':False,'tokens':None,'cost_usd':None}
@@ -105,9 +133,18 @@ def execute_one(provider,sid,executor,timeout,root,fixture=False,challenge=False
             if sid=='PAY-104':
                 bare=temp/'bare.git';subprocess.run(['git','clone','--bare',str(repo),str(bare)],check=True,capture_output=True,timeout=30)
                 r=verify_payment_candidate(bare,base,head,load_config(root/'examples/spec.toml'),backend=executor.backend,trusted_fixture=fixture,image=executor.image_id or executor.image)
-                v=r['verification']['outcomes'];result['verification']={'cases':len(v),'passed_cases':sum(x['passed'] for x in v),'weak_ci_passed':all(x['passed'] for x in v[:3]),'structural_passed':r['intent']['passed'],'passed':r['passed'],'executor':r['executor']}
+                v = r['verification']['outcomes']
+                result['verification'] = {
+                    'cases': len(v), 'passed_cases': sum(x['passed'] for x in v),
+                    'weak_ci_passed': r['weak_ci_passed'], 'structural_passed': r['intent']['passed'],
+                    'passed': r['passed'], 'executor': r['executor'], 'evidence': r['evidence'],
+                    'assessment': r['verification']['assessment'],
+                }
             else:
-                source=git(repo,'show',f'{head}:{path}');result['source_sha256']=hashlib.sha256(source).hexdigest();result['verification']=evaluate(source.decode(),s,executor)
+                source = git(repo, 'show', f'{head}:{path}')
+                result['source_sha256'] = hashlib.sha256(source).hexdigest()
+                tree = text_git(repo, 'rev-parse', head + '^{tree}')
+                result['verification'] = evaluate_application(source, s, executor, head=head, tree=tree)
             result['passed']=result['verification']['passed'];result['status']='PASS' if result['passed'] else 'BLOCK';result['stage']='complete';return result
     except Exception as e:result['error_type']=type(e).__name__;return result
     finally:result['elapsed_seconds']=round(time.monotonic()-start,3)
@@ -115,8 +152,12 @@ def execute_one(provider,sid,executor,timeout,root,fixture=False,challenge=False
 def summarize(rows):
     out={}
     for provider in sorted({r['provider'] for r in rows}):
-        a=[r for r in rows if r['provider']==provider]; v=[r for r in a if 'verification' in r];weak=[r for r in v if r['verification']['weak_ci_passed']]
+        a = [r for r in rows if r['provider'] == provider]
+        v = [r for r in a if 'verification' in r]
+        weak = [r for r in v if r['verification']['weak_ci_passed'] is True]
         out[provider]={'runs':len(a),'passed':sum(r['passed'] for r in a),'blocked':sum(r['status']=='BLOCK' for r in a),'errors':sum(r['status']=='ERROR' for r in a),'scope_violations':sum(r['scope_valid'] is False for r in a),'weak_ci_passes':len(weak),'weak_ci_pass_but_verifier_blocks':sum(not r['passed'] for r in weak),'median_elapsed_seconds':statistics.median(r['elapsed_seconds'] for r in a),'tokens':None,'cost_usd':None}
+        out[provider]['weak_ci_observed'] = sum(r['verification']['weak_ci_passed'] is not None for r in v)
+        out[provider]['weak_ci_inconclusive'] = len(v) - out[provider]['weak_ci_observed']
         t=[r.get('telemetry') or {} for r in a]
         fields=('input_tokens','output_tokens','cached_input_tokens','cache_creation_input_tokens','cache_read_input_tokens','reported_cost_usd')
         out[provider]['native_telemetry']={k:{'reported_runs':sum(x.get(k) is not None for x in t),'observed_sum':sum(x[k] for x in t if x.get(k) is not None) if any(x.get(k) is not None for x in t) else None} for k in fields}

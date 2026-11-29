@@ -1,0 +1,390 @@
+{
+  "F-01": "PARTIALLY_REMEDIATED",
+  "F-02": "REMEDIATED_WITHIN_TESTED_SCOPE",
+  "F-04": "REMEDIATED_WITHIN_TESTED_SCOPE",
+  "F-05": "REMEDIATED_WITHIN_TESTED_SCOPE",
+  "automated_qualification": "REVIEW_REQUIRED",
+  "branch": "hardening/rc2",
+  "candidate_binding": "Containing signed commit and detached receipt. The status cannot contain its own commit ID.",
+  "checks": {
+    "bandit-version": {
+      "bytes": 105,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:bandit-version.log",
+      "sha256": "a42576b85ed3c7cde03f6f1055c6f617f577ff956476e1359763b68e6a90e0a9",
+      "tests": null
+    },
+    "collection-recovery-offline-fixture": {
+      "bytes": 119,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:collection-recovery-offline-fixture.log",
+      "sha256": "dfa4594e2fcdc02f1e9b95a3e368cd7cb3afe38a2d9bf469b788700ad7edc2f8",
+      "tests": {
+        "errors": 0,
+        "expected failures": 0,
+        "failures": 0,
+        "passed": 19,
+        "skipped": 0,
+        "total": 19,
+        "unexpected successes": 0
+      }
+    },
+    "exact-source": {
+      "bytes": 942,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:exact-source.log",
+      "sha256": "068ac1a1603d80e89b7effc421e45637c9695c9aef2b23a94dda0639fa975040",
+      "tests": {
+        "errors": 0,
+        "expected failures": 0,
+        "failures": 0,
+        "passed": 8,
+        "skipped": 0,
+        "total": 8,
+        "unexpected successes": 0
+      }
+    },
+    "focused": {
+      "bytes": 255,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:focused.log",
+      "sha256": "7032bbe4af8719c582eea9dbc82e5c16603a72d7e8cb7c3bc6814dfa61300817",
+      "tests": {
+        "errors": 0,
+        "expected failures": 0,
+        "failures": 0,
+        "passed": 141,
+        "skipped": 1,
+        "total": 142,
+        "unexpected successes": 0
+      }
+    },
+    "focused-telemetry": {
+      "bytes": 243,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:focused-telemetry.log",
+      "sha256": "02197afde6108c09055cea3821307b7d2e007fcbc72e282f24f13324b8bbdc0e",
+      "tests": {
+        "errors": 0,
+        "expected failures": 0,
+        "failures": 0,
+        "passed": 142,
+        "skipped": 0,
+        "total": 142,
+        "unexpected successes": 0
+      }
+    },
+    "fresh-bandit": {
+      "bytes": 395,
+      "exit": 1,
+      "raw_evidence_id": "candidate-execution:fresh-bandit.log",
+      "sha256": "d04f9b00073c450f4b51ccc9859f978c940148fca05c0fec0d7066cbeac14dde",
+      "tests": null
+    },
+    "fresh-bandit-classifier": {
+      "bytes": 11881,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:fresh-bandit-classifier.log",
+      "sha256": "68062546839a12425f78851f16e35afcc682363a507d746f33103eacb7a4660b",
+      "tests": null
+    },
+    "historical-amgb": {
+      "bytes": 39505,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:historical-amgb.log",
+      "sha256": "4108961bea2811b16785b0f3c79e8e17cb6066cdbb855abbb89c98ef82f387ba",
+      "tests": null
+    },
+    "historical-integrated": {
+      "bytes": 396,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:historical-integrated.log",
+      "sha256": "9a62eecfae90b0f6482f19eda4dcf1ad8bb6d05c0eaf036a2f94531a710af387",
+      "tests": {
+        "errors": 0,
+        "expected failures": 0,
+        "failures": 0,
+        "passed": 2,
+        "skipped": 0,
+        "total": 2,
+        "unexpected successes": 0
+      }
+    },
+    "historical-operational": {
+      "bytes": 1569,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:historical-operational.log",
+      "sha256": "d6fc3aed6139cf25e2640ddb75189e44519f15d892741ef59b111e0ee57f6be9",
+      "tests": null
+    },
+    "historical-pay": {
+      "bytes": 233,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:historical-pay.log",
+      "sha256": "b9fee75eb6c85672bd0ee865edf047db288b08799b95f69a766912a5c4b7f698",
+      "tests": {
+        "errors": 0,
+        "expected failures": 0,
+        "failures": 0,
+        "passed": 1,
+        "skipped": 0,
+        "total": 1,
+        "unexpected successes": 0
+      }
+    },
+    "minimal-environment": {
+      "bytes": 348,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:minimal-environment.log",
+      "sha256": "c58bc1f3653951c283250e857aadfed6fa5918c80392d5f7071e694dfeb683f3",
+      "tests": null
+    },
+    "minimal-regression": {
+      "bytes": 601,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:minimal-regression.log",
+      "sha256": "416ef4339b4a554dd47594b6c647aeedd29a54dd4a4f6957b25ce4f90e41dd39",
+      "tests": {
+        "errors": 0,
+        "expected failures": 0,
+        "failures": 0,
+        "passed": 486,
+        "skipped": 1,
+        "total": 487,
+        "unexpected successes": 0
+      }
+    },
+    "minimal-sync": {
+      "bytes": 403,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:minimal-sync.log",
+      "sha256": "927176de99f1ecd545979e67f399cd04f0ef7c01f42e19805007792550f20a9c",
+      "tests": null
+    },
+    "offline-lock": {
+      "bytes": 111,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:offline-lock.log",
+      "sha256": "7320a64767215e87e5897d9cea3c8d9ad8a0b99927d8a8641c1a41aa1f9a18eb",
+      "tests": null
+    },
+    "retained-bandit-classifier": {
+      "bytes": 11881,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:retained-bandit-classifier.log",
+      "sha256": "68062546839a12425f78851f16e35afcc682363a507d746f33103eacb7a4660b",
+      "tests": null
+    },
+    "ruff-version": {
+      "bytes": 13,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:ruff-version.log",
+      "sha256": "e0e37667a252ab16dddbc2a8150fd1abbfc885e09ac849d203b6af58e011adae",
+      "tests": null
+    },
+    "scoped-ruff": {
+      "bytes": 19,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:scoped-ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "tests": null
+    },
+    "telemetry-environment": {
+      "bytes": 507,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:telemetry-environment.log",
+      "sha256": "87002b282f922997d93984a57685771ce1288b5fcdaf59cd79fc436ffa239374",
+      "tests": null
+    },
+    "telemetry-regression": {
+      "bytes": 589,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:telemetry-regression.log",
+      "sha256": "407ecac19e4d034fa27191fedf317a28d69d345cb660f37564e01a3e42e0cb47",
+      "tests": {
+        "errors": 0,
+        "expected failures": 0,
+        "failures": 0,
+        "passed": 487,
+        "skipped": 0,
+        "total": 487,
+        "unexpected successes": 0
+      }
+    },
+    "telemetry-sync": {
+      "bytes": 736,
+      "exit": 0,
+      "raw_evidence_id": "candidate-execution:telemetry-sync.log",
+      "sha256": "32c5521a7d69cad29f04c6fbae1c9373e7f1edc45e8943020badf8ce29acd4c9",
+      "tests": null
+    }
+  },
+  "first_push_decision_ready": false,
+  "frozen_rc1": "3498db8c0ccb7dc5a677901de59a90c906ce1a19",
+  "historical_gitleaks_classifier": "REVIEW_REQUIRED",
+  "historical_outputs": {
+    "examples/amgb-v1/report.html": {
+      "bytes": 15898,
+      "sha256": "00ee7b67306430882fea2a6e033cf8e06e11e0e10676c242a9dd0b4454fa14f0"
+    },
+    "examples/amgb-v1/report.json": {
+      "bytes": 39505,
+      "sha256": "66e1391aa4f3721ce41fcc96ccd81b1eca800404c3a43debd9b2c82b48b9f907"
+    },
+    "examples/amgb-v1/scenario-matrix.csv": {
+      "bytes": 1387,
+      "sha256": "7ea06f34f05b71d66217d568507f00a8721de089b289e240a71dca4b5925323f"
+    },
+    "examples/amgb-v1/strategies.csv": {
+      "bytes": 583,
+      "sha256": "30f45611fa96f60a693f1d89ef0c1596855fbf7dd71f2c37f65111c0be832bde"
+    },
+    "examples/operational-v1/report.html": {
+      "bytes": 1479,
+      "sha256": "cbaf96f9bd9dd8cb1682ea625719c292caa85430ef4984e41c46cecdf0a0ae8b"
+    },
+    "examples/operational-v1/report.json": {
+      "bytes": 1569,
+      "sha256": "d6fc3aed6139cf25e2640ddb75189e44519f15d892741ef59b111e0ee57f6be9"
+    }
+  },
+  "included_increments": [
+    "01",
+    "01B.1",
+    "02",
+    "02B"
+  ],
+  "integration_authorized": false,
+  "local_functional_qualification": "PASS_WITHIN_TESTED_SCOPE",
+  "manifest": {
+    "candidate_excludes_no_frozen_rc1_paths": true,
+    "candidate_paths": 798,
+    "changed_legacy_prose_paths": [
+      "docs/adr/0002-finding-disposition-governance.md",
+      "docs/adr/0004-publication-observation-freshness.md",
+      "docs/rc2-increment-01-final-consolidation.md",
+      "docs/rc2-increment-01-qualification/development-inventory.md",
+      "docs/rc2-increment-01-qualification/finding-to-remediation.md",
+      "docs/rc2-increment-01-qualification/post-renewal-regression.md",
+      "docs/rc2-increment-01-qualification/residual-limitations.md",
+      "docs/rc2-increment-01-qualification/source-qualification.md",
+      "docs/rc2-increment-01-qualification/static-analysis-reconciliation.md",
+      "docs/rc2-increment-01b1-finding-disposition.md",
+      "docs/rc2-increment-01b1-local-qualification/local-qualification-report.md",
+      "docs/rc2-increment-01b1-qualification-report.md",
+      "docs/rc2-increment-02-authority-boundary.md",
+      "docs/rc2-increment-02-final-qualification/finding-to-remediation.md",
+      "docs/rc2-increment-02-final-qualification/local-qualification-report.md",
+      "docs/rc2-increment-02/historical-compatibility.md",
+      "docs/rc2-increment-02/qualification.md",
+      "docs/rc2-increment-02b-final-qualification/local-qualification-report.md",
+      "docs/rc2-increment-02b-local-validation.md",
+      "docs/rc2-increment-02b-review-remediation/finding-to-remediation.md",
+      "docs/rc2-increment-02b-review-remediation/qualification-report.md",
+      "docs/rc2-increment-02b-review-remediation/requirement-to-test.md",
+      "docs/rc2-increment-02b-review-remediation/residual-limitations.md",
+      "docs/rc2-increment-02b-review-remediation/verification-methods.md"
+    ],
+    "format": "Root release-inventory.json and Git tree",
+    "frozen_rc1_blob_bytes": 12808183,
+    "frozen_rc1_paths": 721,
+    "new_paths": [
+      "docs/rc2-distribution/evidence-index.json",
+      "docs/rc2-distribution/provenance.md",
+      "docs/rc2-distribution/qualification-status.json",
+      "docs/rc2-distribution/qualification.md"
+    ],
+    "private_checkpoint_blob_bytes": 13881036,
+    "private_checkpoint_paths": 827,
+    "withheld_private_blob_bytes": 337839,
+    "withheld_private_paths": [
+      "docs/rc2-increment-02b-final-qualification/DRAFT-PR.md",
+      "docs/rc2-increment-02b-final-qualification/SHA256SUMS",
+      "docs/rc2-increment-02b-final-qualification/development-inventory.json",
+      "docs/rc2-increment-02b-review-remediation/SHA256SUMS",
+      "docs/rc2-increment-02b-review-remediation/development-inventory.json",
+      "docs/rc2-increment-02b-review-remediation/evidence/bandit-version.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/baseline.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/check-collection.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/checkpoint-signature.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/checkpoint-whitespace.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/exact-source.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/execution-index.json",
+      "docs/rc2-increment-02b-review-remediation/evidence/focused.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/fresh-bandit-prior-classifier.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/fresh-bandit.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/historical-amgb.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/historical-bandit-prior-classifier.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/historical-bytes.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/historical-integrated.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/historical-operational.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/historical-pay.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/minimal-environment.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/minimal-full.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/minimal-sync.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/offline-cache-copy.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/offline-qualification-fixture.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/recovery.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/regression-environment.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/ruff-02b.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/ruff-version.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/scoped-ruff.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/source-proposal.log",
+      "docs/rc2-increment-02b-review-remediation/evidence/uv-version.log"
+    ]
+  },
+  "merge_authority": false,
+  "not_run": {
+    "AV-90": "NOT_RUN",
+    "AV-91": "NOT_RUN",
+    "Actual publication": "NOT_RUN",
+    "Both AV-92 cases": "NOT_RUN",
+    "CI qualification": "NOT_RUN",
+    "CI security workflow": "NOT_RUN",
+    "Candidate 02 Docker parity": "NOT_RUN",
+    "Compose control-plane qualification": "NOT_RUN",
+    "Formal Docker qualification": "NOT_RUN",
+    "Fresh Gitleaks execution": "NOT_RUN",
+    "Full public-security release gate": "NOT_RUN",
+    "Gitleaks history": "NOT_RUN",
+    "Increment 03": "NOT_RUN",
+    "Independent Candidate 02 ZIP verification": "NOT_RUN",
+    "Independent distribution disclosure review": "NOT_RUN",
+    "Live agents": "NOT_RUN",
+    "Merge": "NOT_RUN",
+    "Network dependency advisory audit": "NOT_RUN",
+    "Off-host controlled retrieval": "NOT_RUN",
+    "Original review artifact reconstruction": "NOT_RUN",
+    "Original standalone review probe reproduction": "NOT_RUN",
+    "Pull request creation": "NOT_RUN",
+    "Push": "NOT_RUN",
+    "Release publication": "NOT_RUN",
+    "Remote configuration change": "NOT_RUN",
+    "Remote operations": "NOT_RUN",
+    "Signing any tag": "NOT_RUN",
+    "Study reproduction": "NOT_RUN",
+    "Tagging": "NOT_RUN"
+  },
+  "previously_restricted_activities": "NOT_RUN",
+  "private_checkpoint": "4cd288af31c86b5c44134c4d4d74c70ac3b24bb5",
+  "production_ready": false,
+  "profile": "itm-rc2-distribution-local-qualification-status-v1",
+  "publication_ready": false,
+  "retention": {
+    "off_host_retrieval": "NOT_RUN",
+    "original_local_checksum_entries": 323,
+    "originally_present_destinations": 83,
+    "retained_git_files": 70,
+    "tracked_historical_checksum_entries": 49,
+    "unavailable_destinations": 39,
+    "verified_controlled_local_copies": 355
+  },
+  "source_review": {
+    "fresh_bandit_classification": "REVIEWED_LAB_BASELINE",
+    "fresh_bandit_errors": 0,
+    "fresh_bandit_observations": 59,
+    "pin_map_sha256": "454c7a6ef6e92bc73f6ab90a5f62bf4781d8f0182cf9a0d0317bb82676a9ee43",
+    "pins": 98,
+    "verification": "MATCH"
+  }
+}

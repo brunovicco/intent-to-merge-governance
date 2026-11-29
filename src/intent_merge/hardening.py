@@ -54,10 +54,10 @@ def verify_control_receipts(receipts, trust, report, now):
     return {'controls':sorted(seen),'evidence_digest':digest(roots),'expires_at':min(r['statement']['expires_at'] for r in receipts),'merge_authority':False}
 
 
-def strict_gate(client,job,policy,assertion_dir,verifier_key,now=None,*,receipt_dir,control_trust):
+def strict_gate(client,job,policy,assertion_dir,verifier_key,now=None,*,receipt_dir,control_trust,for_publication=False):
     """A fresh preflight + legacy assertion + matching independent artifact receipts."""
     now=int(time.time() if now is None else now)
-    report=gate(client,job,policy,assertion_dir,verifier_key,now)
+    report=gate(client,job,policy,assertion_dir,verifier_key,now,for_publication=for_publication)
     report['profile']='github-strict-snapshot'; report['control_receipts']=None
     try:
         filename=f"{job['pr']}-{report['head']}.json"
@@ -73,6 +73,8 @@ def strict_gate(client,job,policy,assertion_dir,verifier_key,now=None,*,receipt_
     except (ValueError,KeyError,TypeError,OSError,AttributeError):
         report['reasons'].append('independent_control_evidence_missing_or_invalid')
     report['decision']='PASS' if not report['reasons'] else 'BLOCK'
+    if report['decision'] == 'BLOCK':
+        report.pop('observation_digest', None)
     report['merge_authority']=False
     return report
 
@@ -370,18 +372,26 @@ def _payment_candidate_sources(repo, base, head, target):
                       '--name-only', '-z', base_tree, head_tree, '--')
     require(changed == target.encode() + b'\0', 'candidate outside demo scope')
 
-    def source(tree):
-        entry = observe('ls-tree', '--full-tree', '-z', tree, '--', target)
-        metadata, _, name = entry.partition(b'\t')
-        match = re.fullmatch(rb'100(?:644|755) blob ([0-9a-f]{40})', metadata)
-        require(match is not None and name == target.encode() + b'\0',
-                'candidate path must be a regular-file blob')
-        oid = match[1].decode()
-        require(observe('cat-file', '-t', oid).strip() == b'blob', 'candidate blob type mismatch')
-        require(int(observe('cat-file', '-s', oid)) <= 131072, 'candidate source too large')
-        return observe('cat-file', 'blob', oid).decode()
+    from .application import APPLICATION_PATH, MAX_FILES, MAX_SOURCE_BYTES, supported_files
 
-    return source(base_tree), source(head_tree)
+    def sources(tree):
+        entries = observe('ls-tree', '-r', '--full-tree', '-z', tree, '--', 'app').split(b'\0')[:-1]
+        require(len(entries) <= MAX_FILES, 'unsupported application tree size')
+        files = {}
+        for entry in entries:
+            metadata, _, name = entry.partition(b'\t')
+            match = re.fullmatch(rb'100(?:644|755) blob ([0-9a-f]{40})', metadata)
+            path = name.decode('ascii')
+            require(match is not None and APPLICATION_PATH.fullmatch(path),
+                    'application path must be a regular-file Python blob')
+            oid = match[1].decode()
+            require(observe('cat-file', '-t', oid).strip() == b'blob', 'candidate blob type mismatch')
+            require(int(observe('cat-file', '-s', oid)) <= MAX_SOURCE_BYTES, 'candidate source too large')
+            files[path] = observe('cat-file', 'blob', oid)
+        require(supported_files(files, target), 'unsupported application tree')
+        return files
+
+    return base_tree, head_tree, sources(base_tree), sources(head_tree)
 
 
 def verify_payment_candidate(repo,base,head,spec,*,backend='docker',trusted_fixture=False,image='python:3.11-slim'):
@@ -392,7 +402,9 @@ def verify_payment_candidate(repo,base,head,spec,*,backend='docker',trusted_fixt
     security boundary or an independent proof of worker observations.
     """
     from .changeset import hexstr
-    from .verification import Executor, WORKER, plan as verification_plan, evaluate, mutation_report
+    from .application import payment_application, payment_checks, payment_mutations
+    from .secure_executor import Executor
+    from .verification import plan as verification_plan
     from .fixtures import FIXED
     from .intent import validate_spec, drift, requirement_coverage
     require(hexstr(base,40) and hexstr(head,40) and base!=head,'invalid commit binding')
@@ -404,11 +416,26 @@ def verify_payment_candidate(repo,base,head,spec,*,backend='docker',trusted_fixt
     if spec['id'] != 'PAY-104' or spec['allowed_paths'] != ['app/payments.py']:
         raise InvalidConfiguration('unsupported_demo_spec')
     target = spec['allowed_paths'][0]
-    b, h = _payment_candidate_sources(Path(repo).resolve(strict=True), base, head, target)
+    base_tree, head_tree, base_files, head_files = _payment_candidate_sources(
+        Path(repo).resolve(strict=True), base, head, target)
+    b, h = base_files[target].decode(), head_files[target].decode()
     paths = [target]
-    d=drift(spec,{'app/payments.py':b},{'app/payments.py':h},paths)
-    ex=Executor(backend,image);vp=verification_plan(); baseline=ex.execute(b,WORKER,vp); candidate=ex.execute(h,WORKER,vp)
-    result=evaluate(vp,candidate,baseline); mutations=mutation_report(vp,ex,WORKER,FIXED,baseline)
-    coverage=requirement_coverage(spec,result['checks'],paths)
-    passed=d['passed'] and all(result['checks'].values()) and all(m['killed'] for m in mutations) and all(r['verified'] for r in coverage)
-    return {'profile':'exact-git-payment-verification','merge_authority':False,'base':base,'head':head,'spec_digest':digest(spec),'source_digest':digest(h),'paths':paths,'executor':ex.metadata(),'intent':d,'coverage':coverage,'verification':result,'mutation_adequacy':all(m['killed'] for m in mutations),'passed':passed}
+    d = drift(spec, {target: b}, {target: h}, paths)
+    ex = Executor(backend, image)
+    application = payment_application(spec, verification_plan())
+    baseline_identity = application.identity(base_files, ex.metadata(), head=base, tree=base_tree)
+    identity = application.identity(head_files, ex.metadata(), head=head, tree=head_tree)
+    baseline = application.execute(base_files, ex, baseline_identity)
+    evidence = application.execute(head_files, ex, identity)
+    result = payment_checks(application, evidence, identity, baseline, baseline_identity)
+    mutations = payment_mutations(application, ex, FIXED, baseline, baseline_identity)
+    coverage = requirement_coverage(spec, result['checks'], paths)
+    mutations_ok = all(m['killed'] for m in mutations)
+    passed = d['passed'] and all(result['checks'].values()) and mutations_ok and all(r['verified'] for r in coverage)
+    return {'profile': 'exact-git-payment-verification', 'merge_authority': False, 'base': base,
+            'head': head, 'tree': head_tree, 'spec_digest': digest(spec), 'source_digest': digest(h),
+            'paths': paths, 'executor': ex.metadata(), 'intent': d, 'coverage': coverage,
+            'verification': result, 'evidence': evidence, 'baseline_evidence': baseline,
+            'weak_ci_passed': application.import_matches(
+                evidence, identity, [case['id'] for case in application.cases[:3]]),
+            'mutation_adequacy': mutations_ok, 'passed': passed}
