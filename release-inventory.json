@@ -86,6 +86,10 @@
       "bytes": 20542,
       "sha256": "16ff3eee30b77cfe83dd9640f18ddc4c352f4a7016f991c5cd9d31772af3d4b0"
     },
+    "docs/adr/0006-registry-continuity.md": {
+      "bytes": 24942,
+      "sha256": "92b90361154bc290ebd2a6e7ef2c6e8ee13b1f49f27a741399a3a28e560a6ff9"
+    },
     "docs/amgb-results.svg": {
       "bytes": 2720,
       "sha256": "47c48ae607dccebdbe8bc3d05fb0d16697ad443696cb8a08e2148bb287fd1ae7"
@@ -211,8 +215,8 @@
       "sha256": "60306bfbe61c437da96ff2ec18b6e69fda2bb2aa0c79d78448a9014864a6429e"
     },
     "docs/rc2-increment-01-bandit-review.json": {
-      "bytes": 47045,
-      "sha256": "f21e8a67bfa21c4bb51cd11695bb30a3c973899bad4b1b4e1d60e979f52d2ffc"
+      "bytes": 47479,
+      "sha256": "ee58c0723f3b4067e87b42eea60ee4f4a210bd5927ccd65c64037d9347c67cce"
     },
     "docs/rc2-increment-01-final-consolidation.md": {
       "bytes": 12012,
@@ -477,6 +481,42 @@
     "docs/rc2-increment-03-final-qualification/qualification-status.json": {
       "bytes": 6055,
       "sha256": "240c7b696279d3082382010123c7db5aa4418f67a287ebbe98f06e9ec00bb6e5"
+    },
+    "docs/rc2-increment-04a-candidate-report.md": {
+      "bytes": 7756,
+      "sha256": "a7aeab6ab2ad16009c3f0a6d0671be9ed95e65919a7072f26f8ffde5fb6bd5ba"
+    },
+    "docs/rc2-increment-04a-final-qualification/MAINTAINER-DECISION.md": {
+      "bytes": 3072,
+      "sha256": "1018224d608eca366e5e128fa3babdeae05b6be40d2e700572ee912c1adafe67"
+    },
+    "docs/rc2-increment-04a-final-qualification/applied-source-review-amendment.json": {
+      "bytes": 2697,
+      "sha256": "7d038e93544391ffe8fa1268750041d35d902392a72a25c92b9da37c71742924"
+    },
+    "docs/rc2-increment-04a-final-qualification/evidence-index.json": {
+      "bytes": 118907,
+      "sha256": "f846deee6c20b935653bf3d81132b1f39fb56b2106964c66187e9e224a954f39"
+    },
+    "docs/rc2-increment-04a-final-qualification/execution-index.json": {
+      "bytes": 16436,
+      "sha256": "84734dc01a696f64dcf2ddf991e9ec2cfca8e94b8c7aa7ededbc91a8c117abac"
+    },
+    "docs/rc2-increment-04a-final-qualification/fresh-bandit.json": {
+      "bytes": 76034,
+      "sha256": "028ed0a11c1859868c20fcd74631f353e81e93486ec0935dd3c0fe910eafcb7a"
+    },
+    "docs/rc2-increment-04a-final-qualification/local-qualification-report.md": {
+      "bytes": 7030,
+      "sha256": "dcb07bfad43027a0b07c31b4e17bdb78f8296e42b5b6362f7dc875d9681db814"
+    },
+    "docs/rc2-increment-04a-final-qualification/provenance.md": {
+      "bytes": 2783,
+      "sha256": "3f5d588ebabb33fcdd6b42259be9509df8bc86a8e44bf291327dbfffa6f34520"
+    },
+    "docs/rc2-increment-04a-final-qualification/qualification-status.json": {
+      "bytes": 8501,
+      "sha256": "9394036841b5fdab008153c3676eac6e314a44ce45e0754fd4db0752b5396810"
     },
     "docs/rc2-runbook.md": {
       "bytes": 6117,
@@ -3070,6 +3110,10 @@
       "bytes": 3023,
       "sha256": "af1d1926045c85fe05c118529e1bd56c00dd80cb8a6b70758398dc612fafdac2"
     },
+    "src/intent_merge/registry_continuity.py": {
+      "bytes": 24568,
+      "sha256": "4b171fc8d7796e91879ef6b9b15a4224be71d3e918f3cb27d2573b25b3d61cd0"
+    },
     "src/intent_merge/replay.py": {
       "bytes": 5784,
       "sha256": "451eca1b119ef95b9232d0c9d69ddd5b56499ae98ca3aa2b01b02a8fb974c7ff"
@@ -3221,6 +3265,10 @@
     "tests/test_rc6.py": {
       "bytes": 6306,
       "sha256": "489e6ba18e65996730d2464cd66842971c563d8b1d1c16bc7ca2f5bb1cb49ba4"
+    },
+    "tests/test_registry_continuity.py": {
+      "bytes": 26797,
+      "sha256": "519eb239a9353e7d14c881b969bbc0e730e3e40f82acba5841ad7f652f6a7558"
     },
     "tests/test_security_remediation.py": {
       "bytes": 3005,

@@ -729,6 +729,10 @@
     "path": "docs/rc2-increment-03-final-qualification/applied-source-review-amendment.json",
     "sha256": "0e27cc119a1dbfe123216ca437af9bad81cc202dcb4af63673599fa9bf716fef"
   },
+  "increment_04a_renewal": {
+    "path": "docs/rc2-increment-04a-final-qualification/applied-source-review-amendment.json",
+    "sha256": "7d038e93544391ffe8fa1268750041d35d902392a72a25c92b9da37c71742924"
+  },
   "integration_authorized": false,
   "maintainer_decision": "docs/rc2-increment-01-qualification/maintainer-decision.json",
   "merge_authority": false,
@@ -794,6 +798,7 @@
     "src/intent_merge/ops_cli.py": "852f0fed792b009965991d14acbdf09bfab1e7bb6805b7195584405b991f3a0e",
     "src/intent_merge/path_policy.py": "3700ffad3cb49b27466e062dfa151fb19ef66e8b9fce4bc811a320455755544a",
     "src/intent_merge/policy_schema.py": "af1d1926045c85fe05c118529e1bd56c00dd80cb8a6b70758398dc612fafdac2",
+    "src/intent_merge/registry_continuity.py": "4b171fc8d7796e91879ef6b9b15a4224be71d3e918f3cb27d2573b25b3d61cd0",
     "src/intent_merge/replay.py": "451eca1b119ef95b9232d0c9d69ddd5b56499ae98ca3aa2b01b02a8fb974c7ff",
     "src/intent_merge/runner.py": "6596db9cb0fb9bf7f9a5c42e936e8d4d0f3d724a75d3fa281d350e9c77f9c227",
     "src/intent_merge/secure_executor.py": "8b4cc522eda1d38c7918e086818ef33781328e8110b5870c33ea6bbe5db8893e",
@@ -832,6 +837,7 @@
     "tests/test_rc4.py": "5119b7f6dbd9bb681874afeda9fab65e003e1963093e0ab5538f9560b09c3b12",
     "tests/test_rc5.py": "f0b7309baaa27298e507c3c748c2ca5a43af16e6c690699909b5879976d730d4",
     "tests/test_rc6.py": "489e6ba18e65996730d2464cd66842971c563d8b1d1c16bc7ca2f5bb1cb49ba4",
+    "tests/test_registry_continuity.py": "519eb239a9353e7d14c881b969bbc0e730e3e40f82acba5841ad7f652f6a7558",
     "tests/test_security_remediation.py": "1c08d1315121b7006a25d564d1eb13a5e5eddfde17644be7b7da40626c125db6",
     "tests/test_trust_profiles.py": "c614a5dc6787abf8b3f93fc7badd5e380fc422c03190ee06ae77f2587a1d1cf4",
     "tests/test_verification.py": "9cc0acc086d5ff2ef854f1bc79031f3d7cb4562f766ae1ff3956a6d6725ef3e4",
