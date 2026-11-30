@@ -1,0 +1,656 @@
+{
+  "artifact_fields": [
+    "category",
+    "sha256",
+    "bytes",
+    "availability",
+    "locator"
+  ],
+  "artifacts": {
+    "results/rc2-increment-03/candidate/adr-proposal-transfer/0005-independent-approval-custody.md": {
+      "availability": "controlled_access",
+      "bytes": 19671,
+      "category": "candidate",
+      "locator": {
+        "key": "increment-03-qualification/candidate/adr-proposal-transfer/0005-independent-approval-custody.md",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "cfae440a8f1a196a05a99cdcae3e86d187f58cf3fcee3ee7b2ac932e275a5679"
+    },
+    "results/rc2-increment-03/candidate/adr-proposal-transfer/private-original.md": {
+      "availability": "controlled_access",
+      "bytes": 19671,
+      "category": "candidate",
+      "locator": {
+        "key": "increment-03-qualification/candidate/adr-proposal-transfer/private-original.md",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "cfae440a8f1a196a05a99cdcae3e86d187f58cf3fcee3ee7b2ac932e275a5679"
+    },
+    "results/rc2-increment-03/candidate/corrected-candidate.json": {
+      "availability": "controlled_access",
+      "bytes": 748,
+      "category": "candidate",
+      "locator": {
+        "key": "increment-03-qualification/candidate/corrected-candidate.json",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "0f61f5f0445e2d06cbfa8298461f0fc66591f8d53b1bf0a70da93d76e50b03ca"
+    },
+    "results/rc2-increment-03/candidate/corrected-focused.log": {
+      "availability": "controlled_access",
+      "bytes": 14037,
+      "category": "candidate",
+      "locator": {
+        "key": "increment-03-qualification/candidate/corrected-focused.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "f4371bbeccab182595a52a7962f81b8782675045c1c79ed9558e07225e5fe050"
+    },
+    "results/rc2-increment-03/candidate/focused.log": {
+      "availability": "controlled_access",
+      "bytes": 14037,
+      "category": "candidate",
+      "locator": {
+        "key": "increment-03-qualification/candidate/focused.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "c1d22127c7cff881d7f7ee7ead7123e0a282dd9b0cc29e0bb2cc74564c6cdce6"
+    },
+    "results/rc2-increment-03/candidate/follow-up.patch": {
+      "availability": "controlled_access",
+      "bytes": 31706,
+      "category": "candidate",
+      "locator": {
+        "key": "increment-03-qualification/candidate/follow-up.patch",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "f3ec723a637bb5d36374e0f4bcf941dea9aeba6f8e337b4e87996d1d7fd19526"
+    },
+    "results/rc2-increment-03/candidate/pre-remediation/docs/adr/0005-independent-approval-custody.md": {
+      "availability": "controlled_access",
+      "bytes": 20310,
+      "category": "candidate",
+      "locator": {
+        "key": "increment-03-qualification/candidate/pre-remediation/docs/adr/0005-independent-approval-custody.md",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "49a98de5f09db3d9542c2f7bba5409a0ab9159831b15f735b8f3b2bb1231a8a9"
+    },
+    "results/rc2-increment-03/candidate/pre-remediation/docs/rc2-decision-contracts.md": {
+      "availability": "controlled_access",
+      "bytes": 6425,
+      "category": "candidate",
+      "locator": {
+        "key": "increment-03-qualification/candidate/pre-remediation/docs/rc2-decision-contracts.md",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "7e754439ac57a79c82f3bb107c3441b4536f9138bdcfbc87b7c3f0b42118be5c"
+    },
+    "results/rc2-increment-03/candidate/pre-remediation/src/intent_merge/local_approval.py": {
+      "availability": "controlled_access",
+      "bytes": 2782,
+      "category": "candidate",
+      "locator": {
+        "key": "increment-03-qualification/candidate/pre-remediation/src/intent_merge/local_approval.py",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "75ff07b2f4cfee84930cd0a9e7b41890922f2b593b886645a091af6ccf283ca2"
+    },
+    "results/rc2-increment-03/candidate/pre-remediation/tests/test_local_approval.py": {
+      "availability": "controlled_access",
+      "bytes": 10861,
+      "category": "candidate",
+      "locator": {
+        "key": "increment-03-qualification/candidate/pre-remediation/tests/test_local_approval.py",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "3917e8fd0f01d0db96e2c02ced7f2656c138d82e8a61e640b55a9f6434f316a6"
+    },
+    "results/rc2-increment-03/environment/minimal-sync.log": {
+      "availability": "controlled_access",
+      "bytes": 1354,
+      "category": "environment",
+      "locator": {
+        "key": "increment-03-qualification/environment/minimal-sync.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "f96789b8e1e60b40f16c6f01e085eb2b7c7995852b20dc3c72472e44c8979892"
+    },
+    "results/rc2-increment-03/environment/telemetry-sync.log": {
+      "availability": "controlled_access",
+      "bytes": 1083,
+      "category": "environment",
+      "locator": {
+        "key": "increment-03-qualification/environment/telemetry-sync.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "5a6efc957cd276eea22b1420d034c93e86744e7e29e058aa4b500117108a39ea"
+    },
+    "results/rc2-increment-03/environment/tool-versions.txt": {
+      "availability": "controlled_access",
+      "bytes": 123,
+      "category": "environment",
+      "locator": {
+        "key": "increment-03-qualification/environment/tool-versions.txt",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "1a0e55c25c944439b1aec67816285193535a016ec2089d8241ae25dd0006e293"
+    },
+    "results/rc2-increment-03/execution/amgb-replay/report.html": {
+      "availability": "controlled_access",
+      "bytes": 15898,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/amgb-replay/report.html",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "00ee7b67306430882fea2a6e033cf8e06e11e0e10676c242a9dd0b4454fa14f0"
+    },
+    "results/rc2-increment-03/execution/amgb-replay/report.json": {
+      "availability": "controlled_access",
+      "bytes": 39505,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/amgb-replay/report.json",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "66e1391aa4f3721ce41fcc96ccd81b1eca800404c3a43debd9b2c82b48b9f907"
+    },
+    "results/rc2-increment-03/execution/amgb-replay/scenario-matrix.csv": {
+      "availability": "controlled_access",
+      "bytes": 1387,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/amgb-replay/scenario-matrix.csv",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "7ea06f34f05b71d66217d568507f00a8721de089b289e240a71dca4b5925323f"
+    },
+    "results/rc2-increment-03/execution/amgb-replay/strategies.csv": {
+      "availability": "controlled_access",
+      "bytes": 583,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/amgb-replay/strategies.csv",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "30f45611fa96f60a693f1d89ef0c1596855fbf7dd71f2c37f65111c0be832bde"
+    },
+    "results/rc2-increment-03/execution/bandit.stderr": {
+      "availability": "controlled_access",
+      "bytes": 214,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/bandit.stderr",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "07a2ad4244785fc7f0e6a322bd0c28c225d275b60f70d3bce828bbc42b116f28"
+    },
+    "results/rc2-increment-03/execution/bandit.stdout": {
+      "availability": "controlled_access",
+      "bytes": 145,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/bandit.stdout",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "f39296ad7ca79a89811924a4e34f3781dee3fff04ccfb1e4245bb690ddc404a3"
+    },
+    "results/rc2-increment-03/execution/classifier.json": {
+      "availability": "controlled_access",
+      "bytes": 683,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/classifier.json",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "490e967428890847b491bc792660b70329fe115a040f3dad9146ae52129b8652"
+    },
+    "results/rc2-increment-03/execution/classifier.log": {
+      "availability": "controlled_access",
+      "bytes": 11881,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/classifier.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "68062546839a12425f78851f16e35afcc682363a507d746f33103eacb7a4660b"
+    },
+    "results/rc2-increment-03/execution/collection-metadata.json": {
+      "availability": "controlled_access",
+      "bytes": 687,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/collection-metadata.json",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "25c9ac056d58ace809b7f302492fe870618af053536fc50189f80ed3384c8932"
+    },
+    "results/rc2-increment-03/execution/collection-metadata.log": {
+      "availability": "controlled_access",
+      "bytes": 119,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/collection-metadata.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "b4fc328f60a98025669383e5f10c2f9a3ec54d7dc2cc768d312cdcf0d24cc561"
+    },
+    "results/rc2-increment-03/execution/exact-source.json": {
+      "availability": "controlled_access",
+      "bytes": 628,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/exact-source.json",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "9ef029e4f23c1941abb31e19f67af73746908129d487d51af1fa8c8c0dea5ee0"
+    },
+    "results/rc2-increment-03/execution/exact-source.log": {
+      "availability": "controlled_access",
+      "bytes": 942,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/exact-source.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "d601664f0a0a52be71f350f6e4c18b03aab6bccb346ded151cec53ebba03e3a0"
+    },
+    "results/rc2-increment-03/execution/focused.json": {
+      "availability": "controlled_access",
+      "bytes": 799,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/focused.json",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "54f9f9c82635224c204ecc66476a4724df8ac7c2b341bc0405429e3ff32e8a02"
+    },
+    "results/rc2-increment-03/execution/focused.log": {
+      "availability": "controlled_access",
+      "bytes": 14037,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/focused.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "9d4217a20b0abb87a3658f938efca44b26dc5a2ee5810664764809987eea50d3"
+    },
+    "results/rc2-increment-03/execution/fresh-bandit.json": {
+      "availability": "controlled_access",
+      "bytes": 75689,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/fresh-bandit.json",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "c9ba0d98eb3ecc0a5c56e406276ded83d3afa2049ef9bc524b9789a3d850e556"
+    },
+    "results/rc2-increment-03/execution/frozen-pay-current.log": {
+      "availability": "controlled_access",
+      "bytes": 223,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/frozen-pay-current.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "328ccf3af8dce1c9c2e8c7dd8f3274543e3a8ac3116c65199763b5c01cfdd45f"
+    },
+    "results/rc2-increment-03/execution/frozen-pay-historical-rc1.log": {
+      "availability": "controlled_access",
+      "bytes": 608,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/frozen-pay-historical-rc1.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "baf4591d3026a730ec2cca0298ad7b0eee6a2e9d1f11c0c2adc8e3e119f5e33e"
+    },
+    "results/rc2-increment-03/execution/handoff.json": {
+      "availability": "controlled_access",
+      "bytes": 630,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/handoff.json",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "8642ec644448250bae86861b7509c03dafda35152d8c16d2b7ffca97ac857d5b"
+    },
+    "results/rc2-increment-03/execution/handoff.log": {
+      "availability": "controlled_access",
+      "bytes": 2233,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/handoff.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "9546515c75ef2a5e1bee2f9962bc37b205fff6a1df3133b962b92f1c8593667d"
+    },
+    "results/rc2-increment-03/execution/historical-amgb.json": {
+      "availability": "controlled_access",
+      "bytes": 939,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/historical-amgb.json",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "c514900d1871e02c00a67a752a25b46c981c59ad76bd70a79592ad8a926ea506"
+    },
+    "results/rc2-increment-03/execution/historical-amgb.log": {
+      "availability": "controlled_access",
+      "bytes": 39505,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/historical-amgb.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "4108961bea2811b16785b0f3c79e8e17cb6066cdbb855abbb89c98ef82f387ba"
+    },
+    "results/rc2-increment-03/execution/historical-integrated.json": {
+      "availability": "controlled_access",
+      "bytes": 797,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/historical-integrated.json",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "f6410d602b6593ed967b2c821aec4460926b8c0463ddffb6a21c07514e9eb486"
+    },
+    "results/rc2-increment-03/execution/historical-integrated.log": {
+      "availability": "controlled_access",
+      "bytes": 100,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/historical-integrated.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "856d3e6c19c3d64ab4c6110f552a1143c242519bf5df515a412cf547eb32ce44"
+    },
+    "results/rc2-increment-03/execution/historical-operational.json": {
+      "availability": "controlled_access",
+      "bytes": 777,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/historical-operational.json",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "2412cff207991c9a456de35d6ed91ac485cc922724bf4a875c8ae367af958684"
+    },
+    "results/rc2-increment-03/execution/historical-operational.log": {
+      "availability": "controlled_access",
+      "bytes": 1569,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/historical-operational.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "d6fc3aed6139cf25e2640ddb75189e44519f15d892741ef59b111e0ee57f6be9"
+    },
+    "results/rc2-increment-03/execution/historical-pay.json": {
+      "availability": "controlled_access",
+      "bytes": 684,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/historical-pay.json",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "06151a5bc99651f7bf61fc82de8e80feacdd3ade74235c8785e206bb7e76b30c"
+    },
+    "results/rc2-increment-03/execution/historical-pay.log": {
+      "availability": "controlled_access",
+      "bytes": 98,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/historical-pay.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "939b20d5d7f31c9bcefb03159cfa2d1b954d82eaf098e72df96526184b12b5f6"
+    },
+    "results/rc2-increment-03/execution/operational-replay/report.html": {
+      "availability": "controlled_access",
+      "bytes": 1479,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/operational-replay/report.html",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "cbaf96f9bd9dd8cb1682ea625719c292caa85430ef4984e41c46cecdf0a0ae8b"
+    },
+    "results/rc2-increment-03/execution/operational-replay/report.json": {
+      "availability": "controlled_access",
+      "bytes": 1569,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/operational-replay/report.json",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "d6fc3aed6139cf25e2640ddb75189e44519f15d892741ef59b111e0ee57f6be9"
+    },
+    "results/rc2-increment-03/execution/ruff-paths.txt": {
+      "availability": "controlled_access",
+      "bytes": 1006,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/ruff-paths.txt",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "f2efc7648a71f5e1452e62e18dee416c05dcfcb89a26e721a848983be5e6c08e"
+    },
+    "results/rc2-increment-03/execution/run_checks.py": {
+      "availability": "controlled_access",
+      "bytes": 2452,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/run_checks.py",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "a7b14f924c946847362c78b47457aa6fdfccefa114b4509527b388668626250a"
+    },
+    "results/rc2-increment-03/execution/scoped-ruff.log": {
+      "availability": "controlled_access",
+      "bytes": 19,
+      "category": "execution",
+      "locator": {
+        "key": "increment-03-qualification/execution/scoped-ruff.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "results/rc2-increment-03/regression/minimal-full.end": {
+      "availability": "controlled_access",
+      "bytes": 21,
+      "category": "regression",
+      "locator": {
+        "key": "increment-03-qualification/regression/minimal-full.end",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "69c9f3ec973e693cbf541254c89628e65bb979814be90834a585af35e01027cd"
+    },
+    "results/rc2-increment-03/regression/minimal-full.log": {
+      "availability": "controlled_access",
+      "bytes": 614,
+      "category": "regression",
+      "locator": {
+        "key": "increment-03-qualification/regression/minimal-full.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "043fbbd72006b52b98ca794d9b97b1c6caaf8b0726b4b107872dc6f5f1a8c14c"
+    },
+    "results/rc2-increment-03/regression/minimal-full.rc": {
+      "availability": "controlled_access",
+      "bytes": 2,
+      "category": "regression",
+      "locator": {
+        "key": "increment-03-qualification/regression/minimal-full.rc",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "results/rc2-increment-03/regression/minimal-full.start": {
+      "availability": "controlled_access",
+      "bytes": 21,
+      "category": "regression",
+      "locator": {
+        "key": "increment-03-qualification/regression/minimal-full.start",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "95b75bffc1015b4149b58b3dcd4637afb3affe27f3e289c1e85ca27bf906196e"
+    },
+    "results/rc2-increment-03/regression/parallel-first-attempt-minimal.log": {
+      "availability": "controlled_access",
+      "bytes": 614,
+      "category": "regression",
+      "locator": {
+        "key": "increment-03-qualification/regression/parallel-first-attempt-minimal.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "80cd4f749e2dd4e6d5360731238227df42ddf8386d89f9aa05a6d83da53dcb6a"
+    },
+    "results/rc2-increment-03/regression/parallel-first-attempt-telemetry.log": {
+      "availability": "controlled_access",
+      "bytes": 602,
+      "category": "regression",
+      "locator": {
+        "key": "increment-03-qualification/regression/parallel-first-attempt-telemetry.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "612666e5cc47cc872742cc31174f7ed15af75def1ff128d93e0d54fc9beb1ddb"
+    },
+    "results/rc2-increment-03/regression/telemetry-full.end": {
+      "availability": "controlled_access",
+      "bytes": 21,
+      "category": "regression",
+      "locator": {
+        "key": "increment-03-qualification/regression/telemetry-full.end",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "c25d3483319789237bfb8757fa7cda98102e28815b68d166c5a39f424b254b9d"
+    },
+    "results/rc2-increment-03/regression/telemetry-full.log": {
+      "availability": "controlled_access",
+      "bytes": 602,
+      "category": "regression",
+      "locator": {
+        "key": "increment-03-qualification/regression/telemetry-full.log",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "df54178e91722c62c011034d4ae395173a6cdb1988162d004bce61276abdb1e0"
+    },
+    "results/rc2-increment-03/regression/telemetry-full.rc": {
+      "availability": "controlled_access",
+      "bytes": 2,
+      "category": "regression",
+      "locator": {
+        "key": "increment-03-qualification/regression/telemetry-full.rc",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "results/rc2-increment-03/regression/telemetry-full.start": {
+      "availability": "controlled_access",
+      "bytes": 21,
+      "category": "regression",
+      "locator": {
+        "key": "increment-03-qualification/regression/telemetry-full.start",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "69c9f3ec973e693cbf541254c89628e65bb979814be90834a585af35e01027cd"
+    },
+    "results/rc2-increment-03/reviews/initial-independent-review.md": {
+      "availability": "controlled_access",
+      "bytes": 13546,
+      "category": "review",
+      "locator": {
+        "key": "increment-03-qualification/reviews/initial-independent-review.md",
+        "kind": "maintainer_local_store",
+        "store": "rc2-private-retention"
+      },
+      "sha256": "be17cda909bf97462d97ef7462bc401675ab412070de0fcba5f795cc9a27da52"
+    }
+  },
+  "availability_values": {
+    "controlled_access": "SHA-256 and size verified by local readback through the maintainer-only local store after assembly. Off-host retrieval and access by other roles are unverified.",
+    "unavailable": "Exact bytes are unavailable in assessed locations. A prior digest may be recorded without validating it."
+  },
+  "identity": {
+    "baseline_commit": "b18218e5a3dea911d2f62a029b647736a82502b3",
+    "candidate_binding": "The committed index is bound by its containing Git tree and the detached local commit receipt.",
+    "frozen_rc1": "3498db8c0ccb7dc5a677901de59a90c906ce1a19",
+    "private_checkpoint": "4cd288af31c86b5c44134c4d4d74c70ac3b24bb5"
+  },
+  "profile": "itm-rc2-increment-03-evidence-index-v1",
+  "retention_scope": {
+    "checksum_set": {
+      "bytes": 5619,
+      "entries": 56,
+      "key": "increment-03-qualification/SHA256SUMS",
+      "sha256": "319079e194249560b9a2861e6cd0f4eaa20859386d049bdbd3bcb6517c7cdeb1"
+    },
+    "custodian": "repository maintainer, verified local account owner",
+    "off_host_retrieval": "NOT_VERIFIED",
+    "off_host_upload": "NOT_PERFORMED",
+    "package": "increment-03-qualification",
+    "proof": "Owner-only filesystem permissions and digest-checked local readback. Backups, retention period and third-party access are unverified.",
+    "service": "rc2-private-retention"
+  },
+  "unretained_records": {
+    "focused_follow_up_review": "Delivered in the review session only. No file exists. Its disposition is recorded in the maintainer decision.",
+    "original_standalone_review_package_and_raw_probes": "unavailable"
+  }
+}

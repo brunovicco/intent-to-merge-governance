@@ -725,6 +725,10 @@
     "path": "docs/rc2-increment-02b-final-qualification/applied-source-review-amendment.json",
     "sha256": "5c84760b897b9b57b22964035829775eb9b6646e9134422706762fe25f98b67b"
   },
+  "increment_03_renewal": {
+    "path": "docs/rc2-increment-03-final-qualification/applied-source-review-amendment.json",
+    "sha256": "0e27cc119a1dbfe123216ca437af9bad81cc202dcb4af63673599fa9bf716fef"
+  },
   "integration_authorized": false,
   "maintainer_decision": "docs/rc2-increment-01-qualification/maintainer-decision.json",
   "merge_authority": false,
@@ -783,6 +787,7 @@
     "src/intent_merge/integrated.py": "8c6de595e9a9e6580babdb9be932196239871ab9b07f07c64f9293e6dafeb2e9",
     "src/intent_merge/intent.py": "2d145ef891c46acdf53c0336952414cc7103237b86712f2fcaa8bcf1a1d15563",
     "src/intent_merge/live_benchmark.py": "8f2a28770f463386136c20349956b8ce2cb080d1bb53e69f880734ee45f4975f",
+    "src/intent_merge/local_approval.py": "2e61bd07315ce22a810f92d99de0e0ce2d664390441db249093adfc22aca7ffb",
     "src/intent_merge/merge_group.py": "49d713eedd52fc82d9d65adb49a909599f7d9889d6f0e468f58d874d88e11050",
     "src/intent_merge/operational.py": "90be4ed0b66b6dbeb80f4467c89bbc8a6b20cd6f9135b49776a0211428499466",
     "src/intent_merge/operations_demo.py": "cbbbdc87c49f937d32000c325fa55cd0fa44a3ca4eabd14ab9911f6985fab617",
@@ -814,6 +819,7 @@
     "tests/test_hardening.py": "9074a5a6d27907801dfa83a9540f276eff9c5c9d9a70187b5be2be16852fa54c",
     "tests/test_integration_v05.py": "d7d517cf2a6c4b60d03daf729660ae73507f029bd2c26bdd130ba52847ec5a8f",
     "tests/test_intent.py": "d5e309e2cd1d7779d9afc43bc48685a1d58952b33915bf0836f306d85e15ba44",
+    "tests/test_local_approval.py": "37efd73d63ef928e12cafcb160162746a9dee3aba45ae748cec2b609bf0bafbe",
     "tests/test_operational.py": "0ce51fc657c32a6a7443633ad1d6329e71c945b8455dc4dc3ae7cca281266100",
     "tests/test_policy_hardening.py": "288e183dab29ce6fe5d6787d92d5ba7319f432cea26715255dea482a5ff0c3ae",
     "tests/test_public_release.py": "61579b4b20ccbd6da414c308b6a795052a9facba3378eac2775fe8d2433d465c",
