@@ -1,5 +1,9 @@
 # Changelog
 
+## RC2 technical qualification — Unreleased
+
+- Feature freeze and local qualification of the reconciled RC2 baseline. The [qualification record](docs/rc2-final-technical-qualification.md) describes the tested scope, deferred work, remaining findings, and publication gates.
+
 ## RC2 Increment 02 — Unreleased
 
 - Current `evaluate_policy`, `evaluate_decision`, and `verified_actors` no longer accept the private `_historical_semantics` keyword. Supplying it raises `TypeError`. Historical reproduction selects an explicit evidence profile at the audit, bundle, or replay boundary and uses the recorded approval and path semantics for that profile.

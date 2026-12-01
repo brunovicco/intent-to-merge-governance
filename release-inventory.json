@@ -23,8 +23,8 @@
       "sha256": "67774a002a6bbcea0d079e0b6a5963bcbee7acd229677e4d62137164e649f146"
     },
     "CHANGELOG.md": {
-      "bytes": 14278,
-      "sha256": "81373528e8f65adf39703acf06cd31831170063b39a6865c18aee93de129f950"
+      "bytes": 14555,
+      "sha256": "a80b7e2109dd18a6803f50341070d24fe6f62d6e928bfdf434c5c5ab265d99a3"
     },
     "CITATION.cff": {
       "bytes": 427,
@@ -51,8 +51,8 @@
       "sha256": "a99c4c5e7bf0d3307362a8c7d83d733d1af54cf5177347d33b41be84d9832576"
     },
     "README.md": {
-      "bytes": 16869,
-      "sha256": "74789470edd6d932370051aecb195536987f61de70e3ee07b40d089fc2364d9f"
+      "bytes": 16951,
+      "sha256": "ce98f4632e0ab2641bf3d8baba8c3df93a995f4e806e8a09be14c55dec84bddf"
     },
     "SECURITY.md": {
       "bytes": 1249,
@@ -217,6 +217,10 @@
     "docs/rc2-distribution/qualification.md": {
       "bytes": 8858,
       "sha256": "60306bfbe61c437da96ff2ec18b6e69fda2bb2aa0c79d78448a9014864a6429e"
+    },
+    "docs/rc2-final-technical-qualification.md": {
+      "bytes": 11294,
+      "sha256": "78e5e6b29875e06c54e45df9f7d6c4b6bb320cd754b7e80ab3aba7c808714bc9"
     },
     "docs/rc2-increment-01-bandit-review.json": {
       "bytes": 51507,
@@ -2931,8 +2935,8 @@
       "sha256": "365e5b811701a186ba2fa0f6c353d6d9970bf43b69cac918570adcf54ee6a792"
     },
     "readme.pt-br.md": {
-      "bytes": 18974,
-      "sha256": "a235eb7b978335979a62eace8fd7409a72a976c74f9eb93adc42a278011099b1"
+      "bytes": 19059,
+      "sha256": "abcbccdf57dba7462e8777e84244ff057f8868a6550f4ed839544e3f029599ba"
     },
     "scripts/adversarial_benchmark.py": {
       "bytes": 634,

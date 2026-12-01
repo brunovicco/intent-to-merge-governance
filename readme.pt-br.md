@@ -20,7 +20,7 @@ O ITM é uma **implementação de pesquisa e referência**, independente de forn
 
 **Status** — A implementação assinada da v2.0.0-rc.1 passou por revisão independente assistida por IA e concluiu a qualificação operacional local. O registro congelado da versão identifica a v2.0.0-rc.1 como pré-lançamento. Os indicadores de autoridade referem-se à qualificação do desenvolvimento atual. A [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) continua sendo a versão pública estável. `publication_ready: false`, `production_ready: false`, `merge_authority: false`.
 
-[Guia de migração](docs/migration-v2.md) · [Qualificação da RC](docs/qualification-v2-rc1.md) · [Changelog](CHANGELOG.md).
+[Guia de migração](docs/migration-v2.md) · [Qualificação da RC](docs/qualification-v2-rc1.md) · [Changelog](CHANGELOG.md) · [Qualificação técnica final da RC2](docs/rc2-final-technical-qualification.md).
 
 O ITM governa alterações a partir de uma especificação e de um oráculo previamente definidos e confiáveis. Os verificadores atuais são específicos dos cenários experimentais; a neutralidade de fornecedor não implica generalidade de domínio.
 

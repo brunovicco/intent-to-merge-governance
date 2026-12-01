@@ -20,7 +20,7 @@ ITM is a vendor-neutral **research and reference implementation** that explores 
 
 **Status** — The signed v2.0.0-rc.1 implementation completed independent AI-assisted review and local operational qualification. The frozen release record identifies v2.0.0-rc.1 as a prerelease. The authority flags refer to the current development qualification. [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) remains the stable public release. `publication_ready: false`, `production_ready: false`, `merge_authority: false`.
 
-[Migration guide](docs/migration-v2.md) · [RC qualification](docs/qualification-v2-rc1.md) · [Changelog](CHANGELOG.md).
+[Migration guide](docs/migration-v2.md) · [RC qualification](docs/qualification-v2-rc1.md) · [Changelog](CHANGELOG.md) · [Final RC2 technical qualification](docs/rc2-final-technical-qualification.md).
 
 ITM governs changes against a previously established trusted specification and verification oracle. Current verification adapters are scenario-specific; vendor neutrality does not imply domain independence.
 
