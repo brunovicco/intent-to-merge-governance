@@ -1,0 +1,292 @@
+{
+  "F-01": "PARTIALLY_REMEDIATED",
+  "F-02": "REMEDIATED_WITHIN_TESTED_SCOPE",
+  "F-03": "OPEN",
+  "F-04": "REMEDIATED_WITHIN_TESTED_SCOPE",
+  "F-05": "REMEDIATED_WITHIN_TESTED_SCOPE",
+  "F-06": "OPEN",
+  "F-07": "OPEN",
+  "accepted_scope": "Increment 06A, 06B and 06C maintenance: supported validation interfaces, duplicate-key characterization, isolated exact-source diagnostics and portable documentation",
+  "automated_qualification": "REVIEW_REQUIRED",
+  "baseline_commit": "c9e6dac11cb224f10b8865cdbbc7c8e3ff5a63f4",
+  "baseline_tree": "6098b24a796354ccb229d0ed61991f0988e2339a",
+  "branch": "hardening/rc2-maintenance",
+  "discovery": {
+    "complete_discovery_run": false,
+    "discovered": 542,
+    "excluded": 1,
+    "excluded_test": "test_changeset_path_policy.ChangeSetPathPolicyTests.test_nested_change_rejected_before_any_ref_update",
+    "executed_per_environment": 541,
+    "note": "The excluded test was removed before execution. The minimal and telemetry results are reduced-selection results and are not complete-suite results."
+  },
+  "draft_pr": "NOT_CREATED",
+  "exact_source_review": "REVIEWED_LAB_BASELINE",
+  "first_push": "BLOCKED",
+  "frozen_rc1": "3498db8c0ccb7dc5a677901de59a90c906ce1a19",
+  "historical_compatibility": {
+    "frozen_rc1_pay_audit": "PASS",
+    "frozen_rc1_pay_current_profile": "REFUSED_AS_EXPECTED_EXIT_1",
+    "historical_byte_matches": 6,
+    "integrated_replay": "PASS"
+  },
+  "increment_05": {
+    "05A": "CLOSED",
+    "05B": "BLOCKED",
+    "candidate_files_preserved": {
+      "docs/adr/0007-release-authenticity.md": "923aed620dcb301d4a132e7917d2e6c935b7e8de63e21b5110e8604e139d47c9",
+      "docs/rc2-increment-05-candidate-report.md": "8c908b864ef437eb40c1f2135bef53662d20f930792f958df26d81fc91f5d375",
+      "scripts/verify_release.py": "a4b075d96473e27d6ffb5a00496cc9b00b21bb849811cf93f991fb7112706bb8",
+      "tests/test_verify_release.py": "059066bbdd12d92f49343b63abc2be767f258a7431c9e8f5bc0a3d2454164bd5"
+    },
+    "completion": "INCOMPLETE",
+    "maintenance_changes_to_release_verifier": "NONE"
+  },
+  "integration_authorized": false,
+  "inventory": {
+    "added_record_paths": 8,
+    "entries": 828,
+    "modified_inventoried_paths": 7,
+    "note": "The inventory digest is recorded in the detached receipt because the inventory cannot contain its own digest.",
+    "prior_entries": 820,
+    "prior_tracked_paths": 821,
+    "tracked_paths": 829
+  },
+  "local_functional_qualification": "PASS_WITHIN_TESTED_SCOPE",
+  "merge_authority": false,
+  "not_run": {
+    "Branch reconciliation": "NOT_RUN",
+    "CI security workflow": "NOT_RUN",
+    "Cherry-pick": "NOT_RUN",
+    "Compose control-plane qualification": "NOT_RUN",
+    "Execution of test_nested_change_rejected_before_any_ref_update": "NOT_RUN",
+    "Formal Docker qualification": "NOT_RUN",
+    "Fresh Gitleaks execution": "NOT_RUN",
+    "Genuine OpenPGP release integration": "NOT_RUN",
+    "Increment 05 qualification": "NOT_RUN",
+    "Increment 05B": "NOT_RUN",
+    "Increment 07": "NOT_RUN",
+    "Merge": "NOT_RUN",
+    "Network dependency advisory audit": "NOT_RUN",
+    "New mutation campaign": "NOT_RUN",
+    "Off-host evidence upload": "NOT_RUN",
+    "Pull request creation": "NOT_RUN",
+    "Push": "NOT_RUN",
+    "Rebase": "NOT_RUN",
+    "Remote CI": "NOT_RUN",
+    "Tagging": "NOT_RUN",
+    "Trusted-time witness (04-3 and T3)": "NOT_RUN"
+  },
+  "offline_lock_check": "PASS",
+  "optional_maintenance_dispositions": {
+    "line_hash_only_diagnostic_assertion": "DEFERRED_POST_RC2_BACKLOG",
+    "mutation_observation": "14 of 16 selected mutants detected. Not a repository-wide mutation score.",
+    "new_mutation_campaign": "NOT_RUN",
+    "symlink_mutation_near_equivalent": "DEFERRED_POST_RC2_BACKLOG"
+  },
+  "preserved_private_checkpoint": "4cd288af31c86b5c44134c4d4d74c70ac3b24bb5",
+  "previously_restricted_activities": "NOT_RUN",
+  "production_ready": false,
+  "profile": "itm-rc2-increment-06-final-local-qualification-status-v1",
+  "publication_ready": false,
+  "residual_limitations": [
+    "Reviewer identity and independence are unverified.",
+    "The excluded fixture test was reviewed by inspection and by the reviewer run, not by this qualification.",
+    "The line-hash-only diagnostic assertion and two mutation cases remain deferred.",
+    "Results cover macOS arm64 and CPython 3.11.11 only.",
+    "The maintenance candidate and the Increment 05 candidate are separately reviewed. They do not constitute a qualified combined candidate."
+  ],
+  "result_provenance": {
+    "executed_for_this_qualification": "all results in test_results, listed in execution-index.json",
+    "independently_reproduced_by_reviewer": [
+      "six-path candidate identity",
+      "542-test full ordinary suite with one expected exact-source failure",
+      "six byte-identical historical reports",
+      "frozen RC1 PAY audit",
+      "integrated replay"
+    ],
+    "retained_observations": [
+      "mutation sweep 14 of 16 selected mutants detected"
+    ]
+  },
+  "retention": {
+    "detached_receipts": "commit, signature and inventory identity receipts are held outside the repository",
+    "off_host_retrieval": "NOT_VERIFIED",
+    "off_host_upload": "NOT_PERFORMED",
+    "package": "increment-06-qualification"
+  },
+  "review_dispositions": {
+    "06A": "ACCEPTED",
+    "06B": "ACCEPTED",
+    "06C": "ACCEPTED",
+    "exact_source_qualification": "AUTHORIZED",
+    "independent_review": "READY FOR EXACT-SOURCE QUALIFICATION",
+    "mandatory_corrections": "NONE"
+  },
+  "reviewed_candidate": {
+    "docs/rc2-decision-contracts.md": {
+      "bytes": 8533,
+      "sha256": "fb3cedb0cf30dfd675e174f883e2fac813982ab19b30b04a0dc68c894345855b"
+    },
+    "src/intent_merge/approvals.py": {
+      "bytes": 5836,
+      "sha256": "dc4ec0c529acb0726df76dec3aafd2dbe39514c94218c953676da28426e28520"
+    },
+    "src/intent_merge/local_approval.py": {
+      "bytes": 4276,
+      "sha256": "66f0e2b430fb81903a7730fe947dd1e220ea13e4fc6a02a5b6fd326505dbdfab"
+    },
+    "src/intent_merge/path_policy.py": {
+      "bytes": 2558,
+      "sha256": "bb38b49f41a94aca01b28f7fb5a59b49b37103a9498e217a92f5939b090cf946"
+    },
+    "tests/test_final_release.py": {
+      "bytes": 7919,
+      "sha256": "40d312d52f180abc86a2c606cd1691cf33b7a4df5112162ad39864e647eec8d5"
+    },
+    "tests/test_local_approval.py": {
+      "bytes": 20410,
+      "sha256": "e808489e2a7db0e821a6c8785de8e6c13b98bd64521f8273ddb1bb0e1f2e7e67"
+    }
+  },
+  "scope_deviation": {
+    "classification": "Local fixture operation. Not a repository publication, remote operation or GitHub operation.",
+    "disclosed_by": "independent review execution, original evidence preserved in the review package",
+    "disposition": "EXCLUDED_NOT_EXECUTED",
+    "side_effects": "Creates temporary local fixture repositories, commits a nested file and runs one git push between two temporary local repositories, then asserts plan rejection and unmoved fixture refs.",
+    "test": "test_changeset_path_policy.ChangeSetPathPolicyTests.test_nested_change_rejected_before_any_ref_update",
+    "test_or_assertions_modified": false
+  },
+  "scoped_static_check": {
+    "paths": 34,
+    "result": "PASS",
+    "tool": "ruff 0.15.20 F821,F822,F823"
+  },
+  "source_review": {
+    "amendment_sha256": "609f16cb7687187d4425483ef62420196adfe989062efe5854357799292b3c7c",
+    "anchor_updates": 0,
+    "candidate_findings_identical_to_control": true,
+    "control_matches_increment_04a_observation": true,
+    "control_scan_of_qualified_checkpoint_observations": 59,
+    "final_classification": "REVIEWED_LAB_BASELINE",
+    "fresh_bandit_errors": 0,
+    "fresh_bandit_observations": 59,
+    "fresh_bandit_sha256": "b7f8b40c7e36c54c336d4041ea245cde2ef477ef25c00a62a4e7bf5e263ae192",
+    "fresh_bandit_tool": "bandit 1.8.6",
+    "missing_anchors": 0,
+    "new_pins": [],
+    "pin_map_sha256": "6ea731ba5e17c5cf6ff60eae1f0b8a08cee6b4e021531e2c4f8171078b020490",
+    "pins": 102,
+    "prerenewal_changed_source_paths": 5,
+    "prerenewal_classification": "REVIEW_REQUIRED",
+    "prior_pin_map_sha256": "18f8ce361e5496d229a4526a25097fa64d16064cc408790f398d1877d2db9275",
+    "removed_pins": [],
+    "renewed_pins": [
+      "src/intent_merge/approvals.py",
+      "src/intent_merge/local_approval.py",
+      "src/intent_merge/path_policy.py",
+      "tests/test_final_release.py",
+      "tests/test_local_approval.py"
+    ],
+    "scanner_exit_code": 1,
+    "unaffected_pins_preserved": 97,
+    "unresolved": 0,
+    "verification": "MATCH"
+  },
+  "test_results": {
+    "approval-handoff": {
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "passed": 35,
+      "skipped": 0,
+      "total": 35
+    },
+    "collection-metadata": {
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "passed": 19,
+      "skipped": 0,
+      "total": 19
+    },
+    "exact-source": {
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "passed": 11,
+      "skipped": 0,
+      "total": 11
+    },
+    "exact-source-named": {
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "passed": 1,
+      "skipped": 0,
+      "total": 1
+    },
+    "historical-integrated": {
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "passed": 2,
+      "skipped": 0,
+      "total": 2
+    },
+    "historical-pay": {
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "passed": 1,
+      "skipped": 0,
+      "total": 1
+    },
+    "local-approval-characterization-14": {
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "passed": 14,
+      "skipped": 0,
+      "total": 14
+    },
+    "minimal-discover-excluding-one": {
+      "discovered": 542,
+      "errors": 0,
+      "excluded": 1,
+      "executed": 541,
+      "exit_code": 0,
+      "failures": 0,
+      "passed": 540,
+      "scope": "REDUCED: one declared exclusion. Not a complete discovery run.",
+      "skipped": 1
+    },
+    "path-policy-eleven": {
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "passed": 11,
+      "skipped": 0,
+      "total": 11
+    },
+    "registry-v1-v2": {
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "passed": 56,
+      "skipped": 0,
+      "total": 56
+    },
+    "telemetry-discover-excluding-one": {
+      "discovered": 542,
+      "errors": 0,
+      "excluded": 1,
+      "executed": 541,
+      "exit_code": 0,
+      "failures": 0,
+      "passed": 541,
+      "scope": "REDUCED: one declared exclusion. Not a complete discovery run.",
+      "skipped": 0
+    }
+  },
+  "tracked_paths": 829
+}

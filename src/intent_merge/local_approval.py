@@ -5,9 +5,9 @@ from __future__ import annotations
 import re
 
 from .approval_registry import trust_digest
-from .approvals import MAX_TTL, _hex, valid_binding
+from .approvals import MAX_TTL, is_lowercase_hex, valid_binding
 from .core import evaluate_policy
-from .path_policy import _parts
+from .path_policy import split_repository_path
 
 
 def _actor_name(value):
@@ -37,7 +37,7 @@ def _validate_decision_inputs(paths, checks, termination, current_head, current_
         raise ValueError("paths must be a list of repository-relative paths")
     for path in paths:
         try:
-            _parts(path)
+            split_repository_path(path)
         except ValueError as error:
             raise ValueError(f"invalid paths entry: {error}") from None
     if not isinstance(checks, dict) or any(
@@ -47,9 +47,9 @@ def _validate_decision_inputs(paths, checks, termination, current_head, current_
         raise ValueError("checks must map nonblank names to booleans")
     if not isinstance(termination, str) or not termination.strip():
         raise ValueError("termination must be a nonblank string")
-    if not _hex(current_head, 40):
+    if not is_lowercase_hex(current_head, 40):
         raise ValueError("current_head must be a lowercase SHA-1 identity")
-    if not _hex(current_base, 40):
+    if not is_lowercase_hex(current_base, 40):
         raise ValueError("current_base must be a lowercase SHA-1 identity")
     if eval_binding is not None and not valid_binding(eval_binding):
         raise ValueError("eval_binding must be a v2 approval binding or None")

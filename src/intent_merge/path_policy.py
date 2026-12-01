@@ -7,7 +7,8 @@ SEGMENT_V2 = 'segment-v2'
 LEGACY_V1 = 'fnmatch-v1'
 
 
-def _parts(value):
+def split_repository_path(value):
+    """Validate a repository-relative path and return its segments."""
     if (not isinstance(value, str) or not value or len(value) > 4096
             or '\\' in value or re.match(r'^[A-Za-z]:', value)
             or any(ord(c) < 32 or ord(c) == 127 or 0xD800 <= ord(c) <= 0xDFFF for c in value)):
@@ -16,6 +17,9 @@ def _parts(value):
     if len(parts) > 128 or any(p in ('', '.', '..') for p in parts):
         raise ValueError('invalid repository-relative path segment')
     return parts
+
+
+_parts = split_repository_path
 
 
 def validate_pattern(pattern):

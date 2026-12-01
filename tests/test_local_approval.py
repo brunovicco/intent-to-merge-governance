@@ -129,6 +129,9 @@ class LocalApprovalTests(unittest.TestCase):
                     keys["security"] = keys["reviewer"]
                 author = "reviewer" if case == "self" else "agent"
                 request = self.issue(trusted_public_keys=keys, author=author)
+                nonce = request["nonce"]
+                self.assertEqual(request["trust_digest"], trust_digest(keys))
+                self.assertEqual(self.registry_states()[nonce], ("ISSUED", None))
                 reviewer = self.sign(request, "reviewer")
                 security = self.sign(request, "security")
                 if case == "shared":
@@ -146,7 +149,10 @@ class LocalApprovalTests(unittest.TestCase):
                     self.now += 1
                 envelopes = [reviewer] if case == "missing" else [reviewer, security]
                 result = self.evaluate(request, envelopes, trusted_public_keys=keys, author=author)
-                self.assertEqual(result["claim"]["state"], "CONSUMED")
+                self.assertEqual(result["claim"], {
+                    "context": decision_context(nonce, self.now), "state": "CONSUMED", "reason": None,
+                })
+                self.assertEqual(self.registry_states()[nonce], ("CONSUMED", None))
                 self.assertFalse(result["policy_decision"]["authorized"])
                 expected = {
                     "self": ["missing_approval:engineering"],
@@ -154,6 +160,30 @@ class LocalApprovalTests(unittest.TestCase):
                 }
                 self.assertEqual(result["policy_decision"]["reasons"],
                                  expected.get(case, ["missing_approval:security"]))
+
+    def test_t2_collision_checks_use_only_configured_approvers_and_registered_author(self):
+        cases = (
+            ("author collision", {**self.keys, "agent": self.keys["reviewer"]},
+             ["missing_approval:engineering"]),
+            ("outside policy collision", {**self.keys, "observer": self.keys["reviewer"]}, []),
+            ("author key omitted", {actor: self.keys[actor] for actor in ("reviewer", "security")}, []),
+        )
+        for case, keys, reasons in cases:
+            with self.subTest(case=case):
+                request = self.issue(trusted_public_keys=keys)
+                nonce = request["nonce"]
+                self.assertEqual(request["trust_digest"], trust_digest(keys))
+                self.assertEqual(self.registry_states()[nonce], ("ISSUED", None))
+                envelopes = [self.sign(request, actor) for actor in ("reviewer", "security")]
+                result = self.evaluate(request, envelopes, trusted_public_keys=keys)
+                self.assertEqual(result["claim"], {
+                    "context": decision_context(nonce, self.now), "state": "CONSUMED", "reason": None,
+                })
+                self.assertEqual(result["policy_decision"]["authorized"], not reasons)
+                self.assertEqual(result["policy_decision"]["reasons"], reasons)
+                with self.assertRaisesRegex(ChallengeRejected, "^challenge_consumed$"):
+                    self.evaluate(request, envelopes, trusted_public_keys=keys)
+                self.assertEqual(self.registry_states()[nonce], ("CONSUMED", None))
 
     def test_t2_malformed_inputs_leave_challenge_issued(self):
         request = self.issue()
@@ -272,7 +302,8 @@ class LocalApprovalTests(unittest.TestCase):
     def test_t2_changed_trust_denies_and_consumed_requests_need_fresh_nonce(self):
         request = self.issue()
         envelopes = [self.sign(request, actor) for actor in ("reviewer", "security")]
-        changed = {**self.keys, "security": self.public_key(Ed25519PrivateKey.generate())}
+        # Even a collision outside policy changes the snapshot bound at issue.
+        changed = {**self.keys, "observer": self.keys["reviewer"]}
         with patch("intent_merge.local_approval.evaluate_policy") as evaluate_policy:
             declined = self.evaluate(request, envelopes, trusted_public_keys=changed)
             self.assertEqual(declined["claim"]["state"], "REJECTED")
