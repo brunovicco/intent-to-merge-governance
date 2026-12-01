@@ -1,0 +1,78 @@
+{
+  "authority": {
+    "integration_authorized": false,
+    "merge_authority": false,
+    "production_ready": false,
+    "publication_ready": false
+  },
+  "automated_qualification": "REVIEW_REQUIRED",
+  "classifier_sha256": "f9f2adda072ab093cf8b1ae51913347d622d5ff73186ff2cb7dff778f01551b3",
+  "combined_pin_count": 104,
+  "combined_pin_map_sha256": "1231a3c0d6f8f27840d0d391869092f3d7fe4c6eb207dec1984ff8d6b18b31d1",
+  "combined_test_pin": {
+    "ancestor": "d28b534949b1a9997900175e458fffab748231f5295e4e53e35915c2bab3ed89",
+    "combined": "14cee9c3eb2f05a83150870560fa5804ae11a76ead38357d5c988710b394d45e",
+    "increment_05": "c205c298c1619ad88838a45c0dd6b20bac46c20fd1fadf54e755c3f9f77cc2be",
+    "increment_06": "40d312d52f180abc86a2c606cd1691cf33b7a4df5112162ad39864e647eec8d5",
+    "path": "tests/test_final_release.py"
+  },
+  "findings_preserved_from_increment_05": {
+    "active": 64,
+    "archived": 5,
+    "total": 69
+  },
+  "findings_sha256": "95a415ff6b79e4031f21f1138251992a1d8460f39546be1aaa0f99f6527539b0",
+  "independent_review": {
+    "record": "independent-review.md in the separate RC2 reconciliation evidence package",
+    "reviewed_delta_map_sha256": "54f6b1165f9c92d6fc7228e18241a9e727f0712038d09448256c80301309b513",
+    "role": "Separate Codex review agent",
+    "sha256": "645e8bc1780b2e13acf6751a255f98692a9b0ed56673ec3fe6b46c05819cbe9d",
+    "verdict": "ACCEPTED_FOR_SCOPED_SOURCE_RECONCILIATION"
+  },
+  "inputs": [
+    {
+      "baseline_sha256": "ee58c0723f3b4067e87b42eea60ee4f4a210bd5927ccd65c64037d9347c67cce",
+      "commit": "c9e6dac11cb224f10b8865cdbbc7c8e3ff5a63f4",
+      "pin_count": 102,
+      "pin_map_sha256": "18f8ce361e5496d229a4526a25097fa64d16064cc408790f398d1877d2db9275"
+    },
+    {
+      "baseline_sha256": "18f94a143b9bcd29a74c8d220fcb0ad3fc03ed689d2014e13d961efa6e2d3ae7",
+      "commit": "18237e7607dc45a0279310a5c142b8ae9c6179c2",
+      "pin_count": 104,
+      "pin_map_sha256": "78658f427ed47e71e3063ab0e07255901e4a565ac62eb50f43ac344dae3ba15b"
+    },
+    {
+      "baseline_sha256": "50effb46707534ae16cc23534a76874f4917a60d9dbe6368db55c4c93496a0a3",
+      "commit": "a58f561431a34175fcb68bd6c69e7f226ef8aca6",
+      "pin_count": 102,
+      "pin_map_sha256": "6ea731ba5e17c5cf6ff60eae1f0b8a08cee6b4e021531e2c4f8171078b020490"
+    }
+  ],
+  "new_pins_from_increment_05": {
+    "scripts/verify_release.py": "a4b075d96473e27d6ffb5a00496cc9b00b21bb849811cf93f991fb7112706bb8",
+    "tests/test_verify_release.py": "059066bbdd12d92f49343b63abc2be767f258a7431c9e8f5bc0a3d2454164bd5"
+  },
+  "renewed_pins_from_increment_06": {
+    "src/intent_merge/approvals.py": {
+      "previous": "2e62e64eeda88172a05913f9c7d5648ff49baf9920a1deb2075f79edd9dd31d8",
+      "renewed": "dc4ec0c529acb0726df76dec3aafd2dbe39514c94218c953676da28426e28520"
+    },
+    "src/intent_merge/local_approval.py": {
+      "previous": "2e61bd07315ce22a810f92d99de0e0ce2d664390441db249093adfc22aca7ffb",
+      "renewed": "66f0e2b430fb81903a7730fe947dd1e220ea13e4fc6a02a5b6fd326505dbdfab"
+    },
+    "src/intent_merge/path_policy.py": {
+      "previous": "3700ffad3cb49b27466e062dfa151fb19ef66e8b9fce4bc811a320455755544a",
+      "renewed": "bb38b49f41a94aca01b28f7fb5a59b49b37103a9498e217a92f5939b090cf946"
+    },
+    "tests/test_local_approval.py": {
+      "previous": "37efd73d63ef928e12cafcb160162746a9dee3aba45ae748cec2b609bf0bafbe",
+      "renewed": "e808489e2a7db0e821a6c8785de8e6c13b98bd64521f8273ddb1bb0e1f2e7e67"
+    }
+  },
+  "source_amendments": {
+    "docs/rc2-increment-05c-qualification/applied-source-review-amendment.json": "1fc57bb55f6d149cab595e830490cf9e875a9c77523a13004a839c1624de519f",
+    "docs/rc2-increment-06-final-qualification/applied-source-review-amendment.json": "609f16cb7687187d4425483ef62420196adfe989062efe5854357799292b3c7c"
+  }
+}
