@@ -707,6 +707,65 @@
       "rule": "B102",
       "severity": "MEDIUM",
       "source_sha256": "6beb38b882865654d70ba28a1b173ac798ea9e9272f6aad9665eb318544fb9f6"
+    },
+    {
+      "confidence": "HIGH",
+      "disposition": "reviewed_import",
+      "file": "scripts/verify_release.py",
+      "line": 11,
+      "line_sha256": "7d8752c4c7ea34c2c6d04a15aa31a1f25f62848f8c3c82528fd62439c01a225b",
+      "rationale": "The subprocess import is required for the explicitly reviewed Git and GnuPG process boundaries. Importing the module does not itself execute a process.",
+      "rule": "B404",
+      "severity": "LOW",
+      "source_sha256": "a4b075d96473e27d6ffb5a00496cc9b00b21bb849811cf93f991fb7112706bb8"
+    },
+    {
+      "confidence": "HIGH",
+      "disposition": "accepted_lab_residual",
+      "file": "scripts/verify_release.py",
+      "line": 204,
+      "line_sha256": "43fb999f645fa6efc8b92f9ef557d7fc322624e4280ca04a6fd75891c5822342",
+      "rationale": "GnuPG is invoked using structured arguments without a shell, fixed temporary input names, payload bytes on stdin, offline-oriented flags, a timeout and explicit exit/status validation.",
+      "residual_risk": "Trusted GnuPG execution and safe processing of supplied cryptographic inputs remain required. The implementation does not establish operating-system-level isolation.",
+      "rule": "B603",
+      "severity": "LOW",
+      "source_sha256": "a4b075d96473e27d6ffb5a00496cc9b00b21bb849811cf93f991fb7112706bb8"
+    },
+    {
+      "confidence": "HIGH",
+      "disposition": "accepted_lab_residual",
+      "file": "scripts/verify_release.py",
+      "line": 204,
+      "line_sha256": "43fb999f645fa6efc8b92f9ef557d7fc322624e4280ca04a6fd75891c5822342",
+      "rationale": "Executable resolution through PATH is an explicit environmental trust dependency within the experimental scope.",
+      "residual_risk": "A substituted or compromised GnuPG executable could fabricate verification results. The recipient must establish tool and execution-environment trust independently.",
+      "rule": "B607",
+      "severity": "LOW",
+      "source_sha256": "a4b075d96473e27d6ffb5a00496cc9b00b21bb849811cf93f991fb7112706bb8"
+    },
+    {
+      "confidence": "HIGH",
+      "disposition": "accepted_lab_residual",
+      "file": "scripts/verify_release.py",
+      "line": 221,
+      "line_sha256": "ef69b4411194bb4b9ddf14ce78084549c5fb055be61cdcd6cdac194a1698c6b2",
+      "rationale": "Git is invoked using structured arguments without a shell for local read and ref-format operations. System/global configuration, replacement objects, lazy fetch and prompts are restricted. Object identities are checked.",
+      "residual_risk": "The trusted Git executable and caller-designated trusted object store remain necessary inputs.",
+      "rule": "B603",
+      "severity": "LOW",
+      "source_sha256": "a4b075d96473e27d6ffb5a00496cc9b00b21bb849811cf93f991fb7112706bb8"
+    },
+    {
+      "confidence": "HIGH",
+      "disposition": "accepted_lab_residual",
+      "file": "scripts/verify_release.py",
+      "line": 221,
+      "line_sha256": "ef69b4411194bb4b9ddf14ce78084549c5fb055be61cdcd6cdac194a1698c6b2",
+      "rationale": "Git resolution through the caller's PATH, or os.defpath when absent, is accepted only within the bounded experimental threat model.",
+      "residual_risk": "A substituted executable could invalidate the assumptions underlying Git correspondence verification.",
+      "rule": "B607",
+      "severity": "LOW",
+      "source_sha256": "a4b075d96473e27d6ffb5a00496cc9b00b21bb849811cf93f991fb7112706bb8"
     }
   ],
   "frozen_rc1_baseline": {
@@ -733,6 +792,10 @@
     "path": "docs/rc2-increment-04a-final-qualification/applied-source-review-amendment.json",
     "sha256": "7d038e93544391ffe8fa1268750041d35d902392a72a25c92b9da37c71742924"
   },
+  "increment_05c_renewal": {
+    "path": "docs/rc2-increment-05c-qualification/applied-source-review-amendment.json",
+    "sha256": "1fc57bb55f6d149cab595e830490cf9e875a9c77523a13004a839c1624de519f"
+  },
   "integration_authorized": false,
   "maintainer_decision": "docs/rc2-increment-01-qualification/maintainer-decision.json",
   "merge_authority": false,
@@ -757,6 +820,7 @@
     "scripts/review_bandit.py": "f9f2adda072ab093cf8b1ae51913347d622d5ff73186ff2cb7dff778f01551b3",
     "scripts/review_gitleaks.py": "f308e0dbb578105a09a3250fcc6638646c642ad8bed5e11923bbdcd55a79ed96",
     "scripts/secret_preflight.py": "9710b08175e197b7a0bb71febb89d1899f948f7fdea212b604cd03d40e815aaa",
+    "scripts/verify_release.py": "a4b075d96473e27d6ffb5a00496cc9b00b21bb849811cf93f991fb7112706bb8",
     "src/intent_merge/__init__.py": "a53d198344217311e3deac3cb6357541019fe999a3a55b548ecb2a2c5036c06d",
     "src/intent_merge/_recorded_policy.py": "d562bd4be1137c1d20bfc96e6dcd28456f76c95cb435b09206d2c3fca73de039",
     "src/intent_merge/adversarial.py": "b93905d8f8cf9988036299c35375655768dfdc78b7b9876c953d2c64bdb0beea",
@@ -818,7 +882,7 @@
     "tests/test_cli_failure_contract.py": "90e78b634b4241eb53e6a2c3dedb52b70c60c6f5507fd7f6f24f3d01fdbb099c",
     "tests/test_evidence_patch.py": "ec8c6188f4b77e0bc61a6183de6c27e0b8a0bb49eb07cada8f70a7398a338028",
     "tests/test_exact_payment_candidate.py": "75959e13bdb38c99a7a410b7fd8e43f93019605d3c86ed4f6e286c523c42fad5",
-    "tests/test_final_release.py": "d28b534949b1a9997900175e458fffab748231f5295e4e53e35915c2bab3ed89",
+    "tests/test_final_release.py": "c205c298c1619ad88838a45c0dd6b20bac46c20fd1fadf54e755c3f9f77cc2be",
     "tests/test_finding_disposition.py": "e1a87db33497d753f3b1ceaf5b061068facae5b352ebf124cba4d8668790ede6",
     "tests/test_governance.py": "93162502249042b59df2645bc9bab33d417c456bc78e06bda2505980266ade96",
     "tests/test_hardening.py": "9074a5a6d27907801dfa83a9540f276eff9c5c9d9a70187b5be2be16852fa54c",
@@ -841,6 +905,7 @@
     "tests/test_security_remediation.py": "1c08d1315121b7006a25d564d1eb13a5e5eddfde17644be7b7da40626c125db6",
     "tests/test_trust_profiles.py": "c614a5dc6787abf8b3f93fc7badd5e380fc422c03190ee06ae77f2587a1d1cf4",
     "tests/test_verification.py": "9cc0acc086d5ff2ef854f1bc79031f3d7cb4562f766ae1ff3956a6d6725ef3e4",
+    "tests/test_verify_release.py": "059066bbdd12d92f49343b63abc2be767f258a7431c9e8f5bc0a3d2454164bd5",
     "uv.lock": "b11e45b22e76a6f6f2ac058f62762a6d4777bb76bf835279910d735afdae7709"
   }
 }

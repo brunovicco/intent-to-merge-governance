@@ -23,7 +23,7 @@ class FinalReleaseTests(unittest.TestCase):
     def test_exact_baseline(self):
         r = self.mod.classify(ROOT, self.report, self.baseline)
         self.assertEqual(r['status'], 'REVIEWED_LAB_BASELINE')
-        self.assertEqual(len(r['reviewed']), 59)
+        self.assertEqual(len(r['reviewed']), 64)
         self.assertEqual(r['unresolved'], [])
         self.assertEqual(r['missing_reviewed_findings'], [])
         self.assertEqual(r['changed_source_paths'], [])
