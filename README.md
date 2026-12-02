@@ -2,7 +2,8 @@
 
 **Evidence-bound, policy-governed and revocable agentic software delivery.**
 
-[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-2563EB?style=flat-square&logo=github)](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0)
+[![RC2 experimental prerelease](https://img.shields.io/badge/prerelease-v2.0.0--rc.2-8957e5?style=flat-square&logo=github)](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2)
+[![Stable v1.0.0](https://img.shields.io/badge/release-v1.0.0-2563EB?style=flat-square&logo=github)](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0)
 [![Main CI](https://github.com/brunovicco/intent-to-merge-governance/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunovicco/intent-to-merge-governance/actions/workflows/ci.yml)
 [![Main security](https://github.com/brunovicco/intent-to-merge-governance/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/brunovicco/intent-to-merge-governance/actions/workflows/security.yml)
 [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-64748B?style=flat-square)](LICENSE)
@@ -10,7 +11,7 @@
 [![Research / experimental](https://img.shields.io/badge/status-experimental-D97706?style=flat-square)](#trust-boundaries-and-limitations)
 [![No merge authority](https://img.shields.io/badge/merge__authority-false-64748B?style=flat-square)](#trust-boundaries-and-limitations)
 
-**English** · [Português (Brasil)](readme.pt-br.md) · [Release v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) · [Security](SECURITY.md)
+**English** · [Português (Brasil)](readme.pt-br.md) · [RC2 experimental](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2) · [Stable release v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) · [Security](SECURITY.md)
 
 An AI coding agent can deliver a change that passes CI while violating a business invariant, exceeding its authorized scope or lacking an independent approval. A passing build is evidence of a test result, not a grant of merge authority.
 
@@ -18,7 +19,7 @@ ITM is a vendor-neutral **research and reference implementation** that explores 
 
 > Agents generate code. Evidence supports trust. Policy grants authority. Autonomy must remain revocable.
 
-**Status** — RC2 is an experimental release candidate awaiting publication. The Python package version is `2.0.0rc2`. The planned Git tag is `v2.0.0-rc.2`. RC1 is a historical prerelease, and [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) remains the stable published release.
+**Status** — [v2.0.0-rc.2](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2) was published on December 2, 2026, as an immutable experimental prerelease. The Python package version is `2.0.0rc2`. RC1 remains a historical prerelease, and [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) remains the stable release. Publication was authorized by the maintainer; it does not grant automated integration, publication or merge authority.
 
 `automated_qualification: REVIEW_REQUIRED`, `integration_authorized: false`, `publication_ready: false`, `production_ready: false`, `merge_authority: false`.
 
@@ -140,17 +141,27 @@ The second diagram depicts the fixture repair path: verification success does no
 
 ## Qualification
 
-These results apply to signed [D2 commit `569391bbfb2f3803341adf0b91f3119311b75743`](https://github.com/brunovicco/intent-to-merge-governance/commit/569391bbfb2f3803341adf0b91f3119311b75743). Qualification of the release-preparation commit is separate. See the [D2 governance run](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46869693151), [D2 security run](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46869693184) and [D1 diagnostic reproduction](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46867369815).
+Final qualification applies to the [integrated commit `15846b7`](https://github.com/brunovicco/intent-to-merge-governance/commit/15846b7b89ae6c072dc235d9e4a09e0c60a66154), whose tree exactly matches the signed candidate. See [post-merge governance](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46922887258), [post-merge security](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46922887254), [tag governance](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46926643986) and [tag security](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46926644051).
 
-| Check | Verified result |
+| Check | Observed result |
 | --- | --- |
-| Minimal unittest environment | 575 of 576 passed. The optional telemetry test was the single expected skip. |
-| Telemetry-enabled unittest environment | 576 passed. |
-| Docker, historical replay and benchmarks | Docker fixtures passed. Historical replay and benchmark steps passed. |
-| Focused D2 offline tests and exact-source review | 24 tests passed. All 104 source-review pins verified. |
-| Bandit | The D1 reproduction classified 64 findings with zero unresolved findings. The D2 security gate passed the exact-source classification. |
-| Gitleaks | D2 detected and classified six findings under exact dispositions. The raw scan contained six findings. |
+| Minimal unittest environment | **576 of 577 passed**, with one expected telemetry skip. |
+| Telemetry-enabled unittest environment | **577 of 577 passed**. |
+| Docker, historical replay and benchmarks | Docker fixtures, historical replay and benchmark steps passed in post-merge qualification. |
+| Exact-source review | 104 source-review pins verified; 837 inventory entries. |
+| Secret preflight and Bandit | Security gate passed. The D1 reproduction reviewed 64 Bandit findings with none unresolved. |
+| Gitleaks | Six findings detected and classified: four fixture public keys and two integrity digests. Not an empty raw scan. |
 | Dependency audit | No known vulnerabilities reported at execution time. |
+| CodeQL | Post-merge Python and Actions analyses succeeded. The earlier PR aggregate remained NEUTRAL due to a configuration mismatch. |
+| Distribution | Signed tag, manifest and checksums; 838-file canonical ZIP verified in the maintainer-designated signer context. |
+
+The historical [D2 qualification](https://github.com/brunovicco/intent-to-merge-governance/commit/569391bbfb2f3803341adf0b91f3119311b75743) and [D1 reproduction](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46867369815) retain their own scopes. The results above refer to the published commit, not future changes on `main`.
+
+### Signed RC2 distribution
+
+Download the canonical ZIP and six accompanying files from the [experimental release](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2). The ZIP contains 838 files, including the inventory. The manifest, its OpenPGP signature, `SHA256SUMS`, `SHA256SUMS.asc`, `COMMIT` and `release-public.gpg` support verification under the [ADR 0007 authenticity contract](https://github.com/brunovicco/intent-to-merge-governance/blob/v2.0.0-rc.2/docs/adr/0007-release-authenticity.md).
+
+Independently authenticate the full signer fingerprint and the expected release and tag object identities before trusting the included public keyring. Use a trusted copy of `scripts/verify_release.py` and its sibling `release_inventory.py`, with a trusted local Git repository for source correspondence. GitHub-generated source archives are not the signed canonical ZIP. Verification does not establish independent organizational trust or production readiness.
 
 ## Experimental results
 
@@ -206,7 +217,7 @@ To run the full regression suite:
 uv run --locked python -m unittest discover -s tests -v
 ```
 
-For the v1.0.0 distribution ZIP, signed manifest and commit identifier, see the [stable release assets](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0). Verify the manifest signature against an independently trusted signer fingerprint before relying on its checksums. The release inventory checks file consistency; it is not a signature or a security attestation.
+To reproduce the published version, use the `v2.0.0-rc.2` tag checkout or the authenticated canonical ZIP from the [RC2 release assets](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2). The tag and its ZIP remain immutable; `main` may contain later documentation changes. The inventory checks consistency, not authority. The [stable v1.0.0 release](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) remains available separately.
 
 ## Reproduce the studies
 
@@ -248,14 +259,14 @@ The separate [synthetic Compose runbook](docs/rc4-runbook.md#compose-reproductio
 | RC2 findings and scope | [Historical technical baseline](docs/rc2-final-technical-qualification.md) · [Historical migration guide](docs/migration-v2.md) |
 | Benchmark design and outcomes | [Methodology](docs/benchmark-methodology.md) · [Results](docs/experimental-results.md) |
 | Threat model and remaining risks | [Security review](docs/rc6-security-review.md) · [Production limitations](docs/production-limitations.md) |
-| Release qualification and reproducibility | [Runbook](docs/public-release.md) · [Published release](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) |
+| Release qualification and reproducibility | [Runbook](docs/public-release.md) · [Published RC2](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2) · [Stable release](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) |
 | Version history and advanced demos | [History](HISTORY.md) · [Changelog](CHANGELOG.md) |
 | Responsible disclosure and contributions | [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) |
 
-Supplementary technical documentation is in English. Historical runbooks and evidence retain their original candidate status and qualification scope. The maintainer's publication approval is recorded in the v1.0.0 release notes; it does not retroactively change historical reports or confer production readiness.
+Supplementary technical documentation is in English. Historical runbooks and evidence retain their original candidate status and qualification scope. Maintainer publication approvals are release-specific; they do not retroactively change historical reports or confer production readiness.
 
 ## License and citation
 
-Apache License 2.0 — see [LICENSE](LICENSE), [NOTICE](NOTICE) and the maintainer approval in the [v1.0.0 release notes](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0). Cite the package version, the exact commit and the relevant experiment. Use the published version for results obtained from the stable release. See [CITATION.cff](CITATION.cff).
+Apache License 2.0 — see [LICENSE](LICENSE), [NOTICE](NOTICE) and the maintainer approval in the [v1.0.0 release notes](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0). Cite the package version, the exact commit and the relevant experiment. For results from published RC2, cite `2.0.0rc2` and the integrated commit above; for historical results, cite their corresponding version and commit. See [CITATION.cff](CITATION.cff).
 
 Independent research project, not affiliated with Anthropic, OpenAI, Entire or GitHub.
