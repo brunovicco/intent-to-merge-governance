@@ -23,12 +23,12 @@
       "sha256": "67774a002a6bbcea0d079e0b6a5963bcbee7acd229677e4d62137164e649f146"
     },
     "CHANGELOG.md": {
-      "bytes": 14555,
-      "sha256": "a80b7e2109dd18a6803f50341070d24fe6f62d6e928bfdf434c5c5ab265d99a3"
+      "bytes": 15351,
+      "sha256": "fa5069a84334dff4ee62d8fa3ac7c018e05009c9850374650aa16f47da5820bf"
     },
     "CITATION.cff": {
       "bytes": 427,
-      "sha256": "436aa2dabd1a662d45f5a91049cc7768b4cdbe4dce8e8a9aae2f66d67571c15b"
+      "sha256": "735cc72f54d3f5269505b996ef63f86cc43dbab1a7cfeaedf5c4d830c39336af"
     },
     "CONTRIBUTING.md": {
       "bytes": 1005,
@@ -51,16 +51,16 @@
       "sha256": "a99c4c5e7bf0d3307362a8c7d83d733d1af54cf5177347d33b41be84d9832576"
     },
     "README.md": {
-      "bytes": 16951,
-      "sha256": "ce98f4632e0ab2641bf3d8baba8c3df93a995f4e806e8a09be14c55dec84bddf"
+      "bytes": 21876,
+      "sha256": "f998c1258a7f0f9fcc0b1ff5b000030c7841a0618c1b120f0dfaf552cab68b15"
     },
     "SECURITY.md": {
-      "bytes": 1249,
-      "sha256": "0380da2ee46095aeb274f51d617526acf049c8123c7a94dd4d846594336c71f7"
+      "bytes": 1405,
+      "sha256": "672b73c16be2336438037e71666d6ec42bcb803693935242d97812cb1cbe4378"
     },
     "compose.control-plane.yaml": {
       "bytes": 3351,
-      "sha256": "1beaf764ce755dccdb67a82724c63900769fd78cd397acc676b1ee70f983a70c"
+      "sha256": "f6168b60177b0719c44854ae00a3c63df8414f5c3ae7c75f8588de2e9eb4cebd"
     },
     "docs/adaptive-autonomy.md": {
       "bytes": 5822,
@@ -171,8 +171,8 @@
       "sha256": "ab8166f163b5c0e58fa9c9a8a0e66acbd00f7ee3fce63a3594325ef36a86324a"
     },
     "docs/public-release.md": {
-      "bytes": 4379,
-      "sha256": "e8d55ffad429e51294d0727eb930410a6bf61c523780915e5cbd5d132ae43d62"
+      "bytes": 6116,
+      "sha256": "3f3aa1925d3324897a9c8f42f8c507b90f3603ce10bbe4a2617a7401b8c4e04f"
     },
     "docs/qualification-v2-rc1.md": {
       "bytes": 13358,
@@ -224,7 +224,7 @@
     },
     "docs/rc2-increment-01-bandit-review.json": {
       "bytes": 51507,
-      "sha256": "434e3de48aae65e194d4e933d883de4294637bd349dea5092a9ab0e85c2fd04c"
+      "sha256": "c35f4d8a1ed3d6bd0add3991157aabb3718fa819ad4dc59508edb3dc94102281"
     },
     "docs/rc2-increment-01-final-consolidation.md": {
       "bytes": 12012,
@@ -2932,11 +2932,11 @@
     },
     "pyproject.toml": {
       "bytes": 531,
-      "sha256": "365e5b811701a186ba2fa0f6c353d6d9970bf43b69cac918570adcf54ee6a792"
+      "sha256": "14de07ffc43b5848e1ac4f8ca22af53bb7ae1d4baf68cea0e37983afaef47f35"
     },
     "readme.pt-br.md": {
-      "bytes": 19059,
-      "sha256": "abcbccdf57dba7462e8777e84244ff057f8868a6550f4ed839544e3f029599ba"
+      "bytes": 24588,
+      "sha256": "b579809b514d109299743d95d482e6f1c9d3038d35e31f57f42877784442cc2c"
     },
     "scripts/adversarial_benchmark.py": {
       "bytes": 634,
@@ -2968,7 +2968,7 @@
     },
     "scripts/locked_docker_requirements.py": {
       "bytes": 1620,
-      "sha256": "bbad1f2ed3f3e8d709e20394869882c5dccef529c63d2ac6bb253187a727ec01"
+      "sha256": "0b566420f65bae108c7e6038b6a5895356c885ae3673d76234b54677241ab140"
     },
     "scripts/operational_demo.py": {
       "bytes": 5423,
@@ -3255,8 +3255,8 @@
       "sha256": "75959e13bdb38c99a7a410b7fd8e43f93019605d3c86ed4f6e286c523c42fad5"
     },
     "tests/test_final_release.py": {
-      "bytes": 7919,
-      "sha256": "14cee9c3eb2f05a83150870560fa5804ae11a76ead38357d5c988710b394d45e"
+      "bytes": 8668,
+      "sha256": "9b7da3685670e501f4913cbd6a4cd303e4bc114f30cac2147928834e16b144a1"
     },
     "tests/test_finding_disposition.py": {
       "bytes": 12977,
@@ -3352,7 +3352,7 @@
     },
     "uv.lock": {
       "bytes": 51903,
-      "sha256": "b11e45b22e76a6f6f2ac058f62762a6d4777bb76bf835279910d735afdae7709"
+      "sha256": "67fc9d5876209fec380298f26b191f47ea38aa78f86b35a2531d33bf6f914be0"
     }
   },
   "lockfile_status": "PRESENT_UV_CHECK_PASSED",
@@ -3364,5 +3364,5 @@
   },
   "profile": "itm-release-inventory-v2",
   "publication_ready": false,
-  "release": "2.0.0rc1"
+  "release": "2.0.0rc2"
 }

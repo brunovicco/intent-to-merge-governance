@@ -807,7 +807,7 @@
   "profile": "itm-bandit-review-rc2-increment-01-v1",
   "publication_ready": false,
   "source_inventory": {
-    "pyproject.toml": "365e5b811701a186ba2fa0f6c353d6d9970bf43b69cac918570adcf54ee6a792",
+    "pyproject.toml": "14de07ffc43b5848e1ac4f8ca22af53bb7ae1d4baf68cea0e37983afaef47f35",
     "scripts/adversarial_benchmark.py": "0b456b710afc94206d7817ddf073ddf1aee9802f7e2676c16766479dab7e324e",
     "scripts/control_plane.py": "e935dd9ee91309f43a2e8913fbfe31d0ca8967b63538efa88c4fbb3b4fc60d14",
     "scripts/demo_release.py": "917f0bb218b1a24da0f51efec82eb604f3ddfc182b6b6c5cf30c70dcf3f748bc",
@@ -815,7 +815,7 @@
     "scripts/integrated_runtime.py": "3035f8753206ab8e2e39268b93a219668d5456de3f02c4c5e4524ccc0cdc78ac",
     "scripts/journal_checkpoint.py": "c192cb2163412bf5d63702cd2c59adbbf059580ec883dbae9272820429df12bb",
     "scripts/live_benchmark.py": "54741ade5a4d76657b835ad396090e1aee2c19179edf0cd55db2f17ec2436df7",
-    "scripts/locked_docker_requirements.py": "bbad1f2ed3f3e8d709e20394869882c5dccef529c63d2ac6bb253187a727ec01",
+    "scripts/locked_docker_requirements.py": "0b566420f65bae108c7e6038b6a5895356c885ae3673d76234b54677241ab140",
     "scripts/operational_demo.py": "5ddbb0c9076c98cdb00214e00abc91602d735fd532217e3453c292db3c7e43ef",
     "scripts/rc1_external.py": "b8677ef126143a4b2d0cf425bc525a399ccef982c874d7b51f37202610e83c4f",
     "scripts/rc1_validate.py": "8daab729ee919cc755af3a288de0ddb3dfa3fc6c944aabdcb709e101c657f528",
@@ -886,7 +886,7 @@
     "tests/test_cli_failure_contract.py": "90e78b634b4241eb53e6a2c3dedb52b70c60c6f5507fd7f6f24f3d01fdbb099c",
     "tests/test_evidence_patch.py": "ec8c6188f4b77e0bc61a6183de6c27e0b8a0bb49eb07cada8f70a7398a338028",
     "tests/test_exact_payment_candidate.py": "75959e13bdb38c99a7a410b7fd8e43f93019605d3c86ed4f6e286c523c42fad5",
-    "tests/test_final_release.py": "14cee9c3eb2f05a83150870560fa5804ae11a76ead38357d5c988710b394d45e",
+    "tests/test_final_release.py": "9b7da3685670e501f4913cbd6a4cd303e4bc114f30cac2147928834e16b144a1",
     "tests/test_finding_disposition.py": "e1a87db33497d753f3b1ceaf5b061068facae5b352ebf124cba4d8668790ede6",
     "tests/test_governance.py": "93162502249042b59df2645bc9bab33d417c456bc78e06bda2505980266ade96",
     "tests/test_hardening.py": "9074a5a6d27907801dfa83a9540f276eff9c5c9d9a70187b5be2be16852fa54c",
@@ -910,6 +910,6 @@
     "tests/test_trust_profiles.py": "c614a5dc6787abf8b3f93fc7badd5e380fc422c03190ee06ae77f2587a1d1cf4",
     "tests/test_verification.py": "9cc0acc086d5ff2ef854f1bc79031f3d7cb4562f766ae1ff3956a6d6725ef3e4",
     "tests/test_verify_release.py": "059066bbdd12d92f49343b63abc2be767f258a7431c9e8f5bc0a3d2454164bd5",
-    "uv.lock": "b11e45b22e76a6f6f2ac058f62762a6d4777bb76bf835279910d735afdae7709"
+    "uv.lock": "67fc9d5876209fec380298f26b191f47ea38aa78f86b35a2531d33bf6f914be0"
   }
 }

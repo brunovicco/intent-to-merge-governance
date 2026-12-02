@@ -1,6 +1,25 @@
-# Public research release qualification (1.0.0)
+# Public research release qualification
 
-For v2.0.0-rc.1, see the [final implementation qualification and publication gates](qualification-v2-rc1.md#final-implementation-and-operational-qualification). The runbook below records the earlier 1.0.0 qualification candidate.
+## Current RC2 candidate
+
+RC2 is an experimental prerelease candidate awaiting publication. The Python package version is `2.0.0rc2`, and the future Git tag is `v2.0.0-rc.2`. See the [current qualification summary](../README.md#qualification), [historical RC2 technical baseline](rc2-final-technical-qualification.md), and [changelog](../CHANGELOG.md). The [RC1 qualification record](qualification-v2-rc1.md#final-implementation-and-operational-qualification) remains historical. [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) is the stable published release.
+
+Use a clean reviewed checkout, uv 0.12.10 and Python 3.11 for the qualification checks.
+
+```sh
+python3 scripts/release_inventory.py verify --require-lock
+uv lock --check
+uv sync --locked --extra telemetry
+uv run --locked python -m unittest discover -s tests -v
+```
+
+The normal GitHub Actions workflows run locked minimal and telemetry tests, Docker fixtures, historical replay and benchmarks, and the release security gate. The security gate uses dependency auditing, Bandit, a pattern preflight and a Gitleaks directory scan. Its exact Gitleaks dispositions cover four reviewed public-key fixture findings and two verified integrity digests. Drift or any unknown observation requires review. Keep scanner reports out of public artifacts.
+
+Before any publication, review the exact candidate, residual findings, inventory and evidence custody. Verify the private vulnerability-reporting route and independently establish signer trust for the planned tag and any distributed artifacts. Inventory consistency checks and a green workflow establish their tested scope. Production and merge authority remain separate. See [security policy](../SECURITY.md) and [offline release authenticity](adr/0007-release-authenticity.md).
+
+## Historical 1.0.0 source qualification
+
+The rest of this runbook records the earlier 1.0.0 source qualification candidate and its original procedures.
 
 This final source qualification candidate includes the previously audited lockfile, scoped synthetic HTTP transport, and exact-source SAST review. See [final qualification](final-qualification.md). It is not a published or signed release. Apache-2.0 is a proposed license: the rights holder must confirm it, attribution, repository-specific lab identifiers, and distribution rights before publication. The bundled historical lab references are retained for reproducibility; review them before making the repository public. No automatic upload, signing, tag or publication is performed.
 

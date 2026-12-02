@@ -6,4 +6,4 @@ Report suspected vulnerabilities privately to the repository maintainer using a 
 
 See [security review and threat model](docs/rc6-security-review.md) for the scoped controls, residual risks and production qualification gates.
 
-Before publishing any new release candidate, the maintainer must verify that the private vulnerability-reporting channel is available. See [RC qualification](docs/qualification-v2-rc1.md). The package does not configure one automatically. No security response SLA is promised.
+RC2 is an experimental prerelease candidate awaiting publication. Before publishing any new release candidate, verify that the private vulnerability-reporting channel is available. The package does not configure a reporting channel, and no response SLA is promised. The qualification record describes the exact scanner dispositions and open trust boundaries. [RC2 release qualification](docs/public-release.md#current-rc2-candidate)

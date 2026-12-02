@@ -18,15 +18,17 @@ O ITM é uma **implementação de pesquisa e referência**, independente de forn
 
 > Agentes geram código. Evidências sustentam a confiança. Políticas concedem autoridade. A autonomia precisa ser revogável.
 
-**Status** — A implementação assinada da v2.0.0-rc.1 passou por revisão independente assistida por IA e concluiu a qualificação operacional local. O registro congelado da versão identifica a v2.0.0-rc.1 como pré-lançamento. Os indicadores de autoridade referem-se à qualificação do desenvolvimento atual. A [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) continua sendo a versão pública estável. `publication_ready: false`, `production_ready: false`, `merge_authority: false`.
+**Status** — A RC2 é uma candidata a lançamento experimental que aguarda publicação. A versão do pacote Python é `2.0.0rc2`. A tag Git prevista é `v2.0.0-rc.2`. A RC1 é um pré-lançamento histórico, e a [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) continua sendo a versão estável publicada.
 
-[Guia de migração](docs/migration-v2.md) · [Qualificação da RC](docs/qualification-v2-rc1.md) · [Changelog](CHANGELOG.md) · [Qualificação técnica final da RC2](docs/rc2-final-technical-qualification.md).
+`automated_qualification: REVIEW_REQUIRED`, `integration_authorized: false`, `publication_ready: false`, `production_ready: false`, `merge_authority: false`.
+
+[Contratos de decisão](docs/rc2-decision-contracts.md) · [Qualificação da versão](docs/public-release.md) · [Changelog](CHANGELOG.md) · [Linha de base técnica histórica da RC2](docs/rc2-final-technical-qualification.md)
 
 O ITM governa alterações a partir de uma especificação e de um oráculo previamente definidos e confiáveis. Os verificadores atuais são específicos dos cenários experimentais; a neutralidade de fornecedor não implica generalidade de domínio.
 
 **Navegação**
 
-[O que o ITM explora](#o-que-o-itm-explora) · [Para quem é o ITM?](#para-quem-é-o-itm) · [Como o ITM se diferencia](#como-o-itm-se-diferencia) · [Arquitetura](#arquitetura) · [Resultados experimentais](#resultados-experimentais) · [Início rápido — sem credenciais de agentes ou chamadas pagas](#início-rápido--sem-credenciais-de-agentes-ou-chamadas-pagas) · [Reproduzir os estudos](#reproduzir-os-estudos) · [Fronteiras de confiança e limitações](#fronteiras-de-confiança-e-limitações) · [Documentação](#documentação) · [Licença e citação](#licença-e-citação)
+[O que o ITM explora](#o-que-o-itm-explora) · [Para quem é o ITM?](#para-quem-é-o-itm) · [Como o ITM se diferencia](#como-o-itm-se-diferencia) · [Novidades da RC2](#novidades-da-rc2) · [Arquitetura](#arquitetura) · [Qualificação](#qualificação) · [Resultados experimentais](#resultados-experimentais) · [Início rápido — sem credenciais de agentes ou chamadas pagas](#início-rápido--sem-credenciais-de-agentes-ou-chamadas-pagas) · [Reproduzir os estudos](#reproduzir-os-estudos) · [Fronteiras de confiança e limitações](#fronteiras-de-confiança-e-limitações) · [Documentação](#documentação) · [Licença e citação](#licença-e-citação)
 
 ## O que o ITM explora
 
@@ -56,6 +58,20 @@ O ITM governa alterações a partir de uma especificação e de um oráculo prev
 | **ITM (experimental)** | As evidências vinculadas ao candidato satisfazem a política definida, e a decisão continua vigente? |
 
 As camadas são complementares. A comparação descreve seus focos, não uma matriz exaustiva de funcionalidades. O ITM não substitui CI, revisão humana ou controles nativos de proteção de branches. Não foram qualificadas integrações com Entire ou Claude Ship nem realizados benchmarks comparativos entre ferramentas.
+
+## Novidades da RC2
+
+| Área | Escopo implementado e qualificado |
+| --- | --- |
+| Admissibilidade da evidência comportamental | Vincula o contexto de verificação ao alvo declarado e ao contrato de verificação. Se a coleta for bem-sucedida, a ausência da função declarada torna a evidência inadmissível. [ADR 0001](docs/adr/0001-behavioral-evidence-admissibility.md) |
+| Metodologia dos benchmarks | Registra a população comparada, as fronteiras das evidências e os limites das fixtures selecionadas. O estudo não tem denominador para casos reservados à validação. [Estudo com fixtures](docs/rc2-increment-01-study-v2.md) |
+| Tratamento de achados | Registra e audita decisões individuais sobre achados com proveniência exata. A integração com políticas e o consumo automatizado continuam adiados. [ADR 0002](docs/adr/0002-finding-disposition-governance.md) |
+| Autoridade de decisão e replay histórico | Decisões atuais exigem vínculos atuais e aprovações elegíveis. Perfis históricos explícitos reproduzem os resultados registrados. [Contratos de decisão](docs/rc2-decision-contracts.md) |
+| Atualidade das observações | Vincula observações operacionais ao candidato correspondente e rege confirmação, incerteza e recuperação. A publicação externa exige autorização separada. [ADR 0004](docs/adr/0004-publication-observation-freshness.md) |
+| Custódia de aprovações | Adiciona um fluxo sintético e opcional para PAY-104, com desafio local de uso único. A custódia de aprovações com operação independente permanece em aberto. [ADR 0005](docs/adr/0005-independent-approval-custody.md) |
+| Continuidade do registro | Adiciona uma referência autônoma de continuidade relativa a um checkpoint. Tempo confiável, testemunha externa e integração com consumidores permanecem em aberto. [ADR 0006](docs/adr/0006-registry-continuity.md) |
+| Autenticidade da versão | Adiciona verificação offline de assinatura, inventário e artefatos, com correspondência opcional ao Git local. A custódia da versão e a confiança externa no signatário permanecem em aberto. [ADR 0007](docs/adr/0007-release-authenticity.md) |
+| Manutenção e segurança | Consolida validadores e diagnósticos vinculados ao código exato. A verificação de segurança classifica quatro achados de chaves públicas de fixtures e dois resumos de integridade verificados, com tratamento específico para cada achado. [Qualificação da versão](docs/public-release.md) |
 
 ## Arquitetura
 
@@ -87,10 +103,16 @@ flowchart TB
         X(["Perfil de laboratório rejeitado"]):::block
         I --> X
     end
+    subgraph Q["04 · Referências autônomas da RC2"]
+        direction TB
+        QA["Fixture de custódia de aprovações"]:::agent
+        QB["Continuidade do registro"]:::verify
+        QC["Autenticidade da versão offline"]:::verify
+    end
     E -.->|Não concede autoridade| I
 ```
 
-O runtime integrado, a simulação distribuída e o gate de evidências do GitHub são perfis experimentais distintos, **não um plano de controle de produção qualificado de ponta a ponta**. Um comprovante do laboratório não pode autorizar o gate externo. Veja [arquitetura e fronteiras de confiança](docs/architecture.md).
+O diagrama separa o runtime integrado, a simulação distribuída, o domínio de confiança do GitHub e as referências autônomas da RC2. A integração de produção de ponta a ponta permanece fora do escopo qualificado. Um comprovante do laboratório não pode autorizar o gate externo. Veja [arquitetura e fronteiras de confiança](docs/architecture.md).
 
 O repositório também inclui adaptadores para Claude Code e Codex, replay de evidências históricas assinadas, fixtures de compatibilidade e compensação entre repositórios e experimentos operacionais no GitHub.
 
@@ -116,9 +138,25 @@ flowchart TD
 
 O segundo diagrama representa o caminho de reparo da fixture: passar na verificação não equivale a autorização. A avaliação externa é uma fronteira conceitual, não um caminho positivo validado pelo laboratório.
 
+## Qualificação
+
+Estes resultados se aplicam ao [commit D2 assinado `569391bbfb2f3803341adf0b91f3119311b75743`](https://github.com/brunovicco/intent-to-merge-governance/commit/569391bbfb2f3803341adf0b91f3119311b75743). A qualificação do commit de preparação da versão é separada. Veja a [execução de governança D2](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46869693151), a [execução de segurança D2](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46869693184) e a [reprodução diagnóstica D1](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46867369815).
+
+| Verificação | Resultado verificado |
+| --- | --- |
+| Ambiente mínimo de testes unittest | 575 de 576 passaram. O único teste ignorado, conforme esperado, foi o da extensão opcional de telemetria. |
+| Ambiente de testes unittest com telemetria | 576 passaram. |
+| Docker, replay histórico e benchmarks | As fixtures Docker passaram. As etapas de replay histórico e benchmark passaram. |
+| Testes offline focados da D2 e revisão do código exato | 24 testes passaram. Os 104 hashes de referência da revisão foram verificados. |
+| Bandit | A reprodução D1 classificou 64 achados sem pendências. A verificação de segurança D2 passou na classificação vinculada ao código exato. |
+| Gitleaks | A D2 detectou e classificou seis achados com tratamento específico para cada um. O resultado bruto continha seis achados. |
+| Auditoria de dependências | Nenhuma vulnerabilidade conhecida foi reportada no momento da execução. |
+
 ## Resultados experimentais
 
-A árvore anterior à preparação desta RC foi qualificada pelo mantenedor com 313 testes aprovados (instalação completa), 312 aprovados e um skip esperado (mínima), replay AMGB idêntico, 58 achados Bandit revisados e quatro achados de chaves públicas de fixture classificados. São resultados anteriores à mudança de versão; a RC exata ainda precisa de nova validação. Veja [qualificação](docs/qualification-v2-rc1.md).
+### Versões e estudos históricos
+
+O [registro da qualificação da RC1](docs/qualification-v2-rc1.md) descreve o pré-lançamento histórico e seu escopo experimental próprio.
 
 As [notas da release v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) registram a qualificação local final e as execuções posteriores bem-sucedidas do GitHub Actions no commit assinado da release.
 
@@ -154,7 +192,7 @@ Os pilotos com Claude Code e Codex também produziram candidatos aprovados na pr
 Requisitos: Python 3.11+, Git e `uv` (a versão 0.12.10 foi usada na qualificação). Utilize uma versão compatível de uv previamente revisada; não resolva um novo lockfile implicitamente. Docker é necessário para os estudos opcionais com Docker e agentes reais, não para a fixture local abaixo.
 
 ```sh
-# Use o checkout revisado da RC; não substitua pela tag v1.0.0.
+# Execute no checkout revisado da RC2.
 python3 scripts/release_inventory.py verify --require-lock
 uv sync --locked --extra telemetry
 uv run --locked python scripts/integrated_runtime.py run --fixture repair --out results/repair
@@ -168,7 +206,7 @@ Para executar toda a suíte de regressão:
 uv run --locked python -m unittest discover -s tests -v
 ```
 
-O ZIP de distribuição, o manifesto assinado e o identificador do commit estão nos [artefatos da release](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0). Verifique a assinatura do manifesto com uma impressão digital do signatário obtida de forma independente e confiável antes de confiar nos checksums. O inventário verifica a consistência dos arquivos; não é uma assinatura nem um atestado de segurança.
+O ZIP de distribuição da v1.0.0, o manifesto assinado e o identificador do commit estão nos [artefatos da versão estável](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0). Verifique a assinatura do manifesto com uma impressão digital do signatário obtida de forma independente e confiável antes de confiar nos checksums. O inventário verifica a consistência dos arquivos; não é uma assinatura nem um atestado de segurança.
 
 ## Reproduzir os estudos
 
@@ -182,10 +220,19 @@ Execute em um checkout com dependências travadas após a configuração do iní
 | Runtime integrado | `uv run --locked python scripts/integrated_runtime.py run --fixture repair --out results/runtime` | Reparo com fixture AUTH-201 |
 | Checkpoint do journal | `uv run --locked python scripts/journal_checkpoint.py --db results/runtime/lifecycle.sqlite` | Execute após a fixture integrada; compare com um pin atual confiável obtido separadamente |
 
-Para Docker Compose e experimentos opcionais com agentes reais, siga os [runbooks versionados](HISTORY.md). Não forneça credenciais de produção nem repositórios sensíveis às demonstrações.
+Comprovantes arquivados do runtime integrado v1 exigem o seletor explícito `--profile integrated-candidate-lab-v1` e uma chave pública do verificador fixada de forma independente. Veja o [comando de replay histórico](docs/rc5-runbook.md#evidence-and-lifecycle).
+
+A fixture opcional com Docker usa o Docker instalado e o checkout revisado.
+
+```sh
+uv run --locked intent-merge demo --scenario happy --executor docker --out results/docker-happy
+```
+
+O [runbook da simulação com Compose](docs/rc4-runbook.md#compose-reproduction-not-validated-in-authoring-environment) descreve separadamente a configuração das chaves de laboratório e a topologia com seis controles. O rótulo da imagem Compose da RC2 é `itm-control-plane:2.0.0rc2-locked`. Para experimentos opcionais com agentes reais e exemplos anteriores, consulte os [runbooks versionados](HISTORY.md). Mantenha credenciais de produção e repositórios sensíveis fora de todas as demonstrações.
 
 ## Fronteiras de confiança e limitações
 
+- A admissibilidade da evidência comportamental (F-01) foi parcialmente remediada. Custódia independente de aprovações (F-03), continuidade confiável do registro (F-06) e autenticidade de artefatos da versão (F-07) permanecem em aberto. [Linha de base técnica histórica](docs/rc2-final-technical-qualification.md)
 - Não foram qualificados isolamento contra código hostil, identidades de verificadores administradas independentemente, revogação real de aprovação humana ou aplicação de políticas em merge queues.
 - No laboratório, o candidato e o worker de observação compartilham um interpretador. Separação de processos e Docker com recursos limitados não estabelecem separação de privilégios. Execute agentes reais apenas em uma identidade de sistema operacional separada e descartável ou VM sem credenciais privilegiadas.
 - A detecção de rollback do journal local exige um checkpoint atual confiável mantido separadamente. Eventos sintéticos do ciclo de vida não são evidências de revogação de aprovação organizacional.
@@ -197,7 +244,8 @@ Para Docker Compose e experimentos opcionais com agentes reais, siga os [runbook
 
 | Tema | Referência |
 | --- | --- |
-| Arquitetura e perfis de evidência | [Arquitetura](docs/architecture.md) |
+| Arquitetura e perfis de evidência | [Arquitetura](docs/architecture.md) · [Contratos de decisão](docs/rc2-decision-contracts.md) |
+| Achados e escopo da RC2 | [Linha de base técnica histórica](docs/rc2-final-technical-qualification.md) · [Guia histórico de migração](docs/migration-v2.md) |
 | Metodologia e resultados dos benchmarks | [Metodologia](docs/benchmark-methodology.md) · [Resultados](docs/experimental-results.md) |
 | Modelo de ameaças e riscos remanescentes | [Revisão de segurança](docs/rc6-security-review.md) · [Limitações de produção](docs/production-limitations.md) |
 | Qualificação da release e reprodutibilidade | [Runbook](docs/public-release.md) · [Release publicada](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) |
@@ -208,6 +256,6 @@ Os runbooks e as evidências históricas preservam o status original dos candida
 
 ## Licença e citação
 
-Apache License 2.0 — consulte [LICENSE](LICENSE), [NOTICE](NOTICE) e a aprovação do mantenedor nas [notas da v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0). Ao citar o trabalho, utilize a versão do software, o commit e o experimento correspondente; veja [CITATION.cff](CITATION.cff).
+Apache License 2.0 — consulte [LICENSE](LICENSE), [NOTICE](NOTICE) e a aprovação do mantenedor nas [notas da v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0). Cite a versão do pacote, o commit exato e o experimento correspondente. Use a versão publicada para resultados obtidos com a versão estável. Consulte [CITATION.cff](CITATION.cff).
 
 Projeto de pesquisa independente, sem vínculo com Anthropic, OpenAI, Entire ou GitHub.

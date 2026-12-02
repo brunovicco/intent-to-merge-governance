@@ -1,19 +1,15 @@
 # Changelog
 
-## RC2 technical qualification — Unreleased
+## 2.0.0-rc.2 — Experimental prerelease candidate
 
-- Feature freeze and local qualification of the reconciled RC2 baseline. The [qualification record](docs/rc2-final-technical-qualification.md) describes the tested scope, deferred work, remaining findings, and publication gates.
-
-## RC2 Increment 02 — Unreleased
-
-- Current `evaluate_policy`, `evaluate_decision`, and `verified_actors` no longer accept the private `_historical_semantics` keyword. Supplying it raises `TypeError`. Historical reproduction selects an explicit evidence profile at the audit, bundle, or replay boundary and uses the recorded approval and path semantics for that profile.
-- With valid configuration, current `evaluate_policy` denies authorization with `invalid_approval_binding` when required binding keys are missing. The rule evaluator reports missing `head` or `base` as `stale_head` or `stale_base`, respectively. A missing `spec` or `policy` digest produces `configuration_mismatch`. `evaluate_decision` takes preverified actors and applies those rule-level checks.
-- Recorded policy reproduction removes the redundant inner spec/policy configuration check. Audit still validates configuration for the selected profile and checks configuration provenance before recomputing the decision. Current evaluation still validates configuration and reports `INVALID_CONFIGURATION` for invalid inputs. See the [decision contracts](docs/rc2-decision-contracts.md).
-
-## RC2 Increment 01 — Unreleased
-
-- Correct the fixture classification for a missing declared function. Both adapters classify the missing target as `INADMISSIBLE` when collection otherwise succeeds.
-- The integrated replay CLI and `check_receipt` default to the current v2 profile. Archived v1 CLI replay requires `--profile integrated-candidate-lab-v1`. Omitting it prints the required option and exits with status 2. Library callers replaying v1 must pass `profile=HISTORICAL_PROFILE`. See the [replay command](docs/rc5-runbook.md#evidence-and-lifecycle).
+- Align the Python package, lockfile and citation metadata to `2.0.0rc2`, and the Compose image to `itm-control-plane:2.0.0rc2-locked`. The Docker exporter requires the exact project version. The resolved dependency graph and exported hashed wheel requirements are preserved. The planned Git tag is `v2.0.0-rc.2`.
+- Bind behavioral evidence to the declared verification context. Both adapters classify a missing declared function as `INADMISSIBLE` when collection succeeds. Document the benchmark comparison population and the limitations of the curated fixtures.
+- Capture and audit individual finding dispositions with exact provenance. Automated policy consumption remains deferred.
+- Separate current decision authority from explicit historical replay. Current decision and actor-verification APIs reject the former private `_historical_semantics` argument. The current policy adapter rejects incomplete bindings, and the lower-level rules preserve stale-head, stale-base and configuration-mismatch outcomes. Archived integrated v1 replay requires `--profile integrated-candidate-lab-v1` in the CLI or `profile=HISTORICAL_PROFILE` in the library. See the [decision contracts](docs/rc2-decision-contracts.md).
+- Qualify observation freshness, candidate-bound check correlation, uncertainty and recovery in the tested publication lifecycle. Retain the opt-in synthetic approval custody handoff, standalone checkpoint-relative registry continuity and offline release authenticity verifier as separately scoped references.
+- Consolidate supported validators and exact-source diagnostics. D2 kept scanner detection in place and classified four public-key fixture findings and two independently verified integrity digests by exact identity.
+- At signed D2 commit `569391bbfb2f3803341adf0b91f3119311b75743`, the minimal suite passed 575 of 576 with one expected skip, and the telemetry suite passed all 576. Docker fixtures, historical replay and benchmarks passed. All 24 focused offline tests and 104 source-review pins verified. The security gate classified six detected Gitleaks findings and reported no known dependency vulnerabilities at execution time. These results apply to D2. [Governance](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46869693151) · [Security](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46869693184)
+- Align the English and Brazilian Portuguese READMEs with the experimental scope, runnable examples and release navigation. F-01 remains partially remediated. F-03, F-06 and F-07 remain open. Publication awaits a separate decision, and automated qualification remains `REVIEW_REQUIRED`. [Historical RC2 technical baseline](docs/rc2-final-technical-qualification.md)
 
 ## 2.0.0-rc.1 — Security hardening (candidate, unpublished)
 
