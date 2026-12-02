@@ -51,8 +51,8 @@
       "sha256": "a99c4c5e7bf0d3307362a8c7d83d733d1af54cf5177347d33b41be84d9832576"
     },
     "README.md": {
-      "bytes": 21876,
-      "sha256": "f998c1258a7f0f9fcc0b1ff5b000030c7841a0618c1b120f0dfaf552cab68b15"
+      "bytes": 24278,
+      "sha256": "155881c33a0c6c46cad546a18e0c5b2e90657edefca6244a88f8d6ca2c20b89e"
     },
     "SECURITY.md": {
       "bytes": 1405,
@@ -2935,8 +2935,8 @@
       "sha256": "14de07ffc43b5848e1ac4f8ca22af53bb7ae1d4baf68cea0e37983afaef47f35"
     },
     "readme.pt-br.md": {
-      "bytes": 24588,
-      "sha256": "b579809b514d109299743d95d482e6f1c9d3038d35e31f57f42877784442cc2c"
+      "bytes": 27120,
+      "sha256": "a2b182e16bdceefe74256434e1ded3a0747a49d82de315924b5455f427ab5f54"
     },
     "scripts/adversarial_benchmark.py": {
       "bytes": 634,

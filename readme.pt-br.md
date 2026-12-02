@@ -2,7 +2,8 @@
 
 **Entrega de software com agentes de IA vinculada a evidências, governada por políticas e com autonomia revogável.**
 
-[![Release v1.0.0](https://img.shields.io/badge/release-v1.0.0-2563EB?style=flat-square&logo=github)](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0)
+[![RC2 experimental prerelease](https://img.shields.io/badge/prerelease-v2.0.0--rc.2-8957e5?style=flat-square&logo=github)](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2)
+[![Estável v1.0.0](https://img.shields.io/badge/release-v1.0.0-2563EB?style=flat-square&logo=github)](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0)
 [![Main CI](https://github.com/brunovicco/intent-to-merge-governance/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/brunovicco/intent-to-merge-governance/actions/workflows/ci.yml)
 [![Segurança](https://github.com/brunovicco/intent-to-merge-governance/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/brunovicco/intent-to-merge-governance/actions/workflows/security.yml)
 [![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-64748B?style=flat-square)](LICENSE)
@@ -10,7 +11,7 @@
 [![Pesquisa experimental](https://img.shields.io/badge/status-experimental-D97706?style=flat-square)](#fronteiras-de-confiança-e-limitações)
 [![Sem autoridade de merge](https://img.shields.io/badge/merge__authority-false-64748B?style=flat-square)](#fronteiras-de-confiança-e-limitações)
 
-[English](README.md) · **Português (Brasil)** · [Release v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) · [Segurança](SECURITY.md)
+[English](README.md) · **Português (Brasil)** · [RC2 experimental](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2) · [Versão estável v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) · [Segurança](SECURITY.md)
 
 Um agente de programação pode entregar uma alteração que passa na CI, mas viola uma regra de negócio, ultrapassa o escopo autorizado ou não possui uma aprovação independente. Uma build bem-sucedida é evidência de um resultado de teste, não uma autorização de merge.
 
@@ -18,7 +19,7 @@ O ITM é uma **implementação de pesquisa e referência**, independente de forn
 
 > Agentes geram código. Evidências sustentam a confiança. Políticas concedem autoridade. A autonomia precisa ser revogável.
 
-**Status** — A RC2 é uma candidata a lançamento experimental que aguarda publicação. A versão do pacote Python é `2.0.0rc2`. A tag Git prevista é `v2.0.0-rc.2`. A RC1 é um pré-lançamento histórico, e a [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) continua sendo a versão estável publicada.
+**Status** — A [v2.0.0-rc.2](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2) foi publicada em 2 de dezembro de 2026 como pré-lançamento experimental imutável. A versão do pacote Python é `2.0.0rc2`. A RC1 permanece como pré-lançamento histórico e a [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) continua sendo a versão estável. A publicação foi autorizada pelo mantenedor; isso não concede autoridade automatizada de integração, publicação ou merge.
 
 `automated_qualification: REVIEW_REQUIRED`, `integration_authorized: false`, `publication_ready: false`, `production_ready: false`, `merge_authority: false`.
 
@@ -140,17 +141,27 @@ O segundo diagrama representa o caminho de reparo da fixture: passar na verifica
 
 ## Qualificação
 
-Estes resultados se aplicam ao [commit D2 assinado `569391bbfb2f3803341adf0b91f3119311b75743`](https://github.com/brunovicco/intent-to-merge-governance/commit/569391bbfb2f3803341adf0b91f3119311b75743). A qualificação do commit de preparação da versão é separada. Veja a [execução de governança D2](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46869693151), a [execução de segurança D2](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46869693184) e a [reprodução diagnóstica D1](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46867369815).
+A qualificação final corresponde ao [commit integrado `15846b7`](https://github.com/brunovicco/intent-to-merge-governance/commit/15846b7b89ae6c072dc235d9e4a09e0c60a66154), cuja árvore é idêntica à do candidato assinado. Consulte os resultados de [governança pós-merge](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46922887258), [segurança pós-merge](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46922887254), [governança da tag](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46926643986) e [segurança da tag](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46926644051).
 
-| Verificação | Resultado verificado |
+| Verificação | Resultado observado |
 | --- | --- |
-| Ambiente mínimo de testes unittest | 575 de 576 passaram. O único teste ignorado, conforme esperado, foi o da extensão opcional de telemetria. |
-| Ambiente de testes unittest com telemetria | 576 passaram. |
-| Docker, replay histórico e benchmarks | As fixtures Docker passaram. As etapas de replay histórico e benchmark passaram. |
-| Testes offline focados da D2 e revisão do código exato | 24 testes passaram. Os 104 hashes de referência da revisão foram verificados. |
-| Bandit | A reprodução D1 classificou 64 achados sem pendências. A verificação de segurança D2 passou na classificação vinculada ao código exato. |
-| Gitleaks | A D2 detectou e classificou seis achados com tratamento específico para cada um. O resultado bruto continha seis achados. |
-| Auditoria de dependências | Nenhuma vulnerabilidade conhecida foi reportada no momento da execução. |
+| Ambiente mínimo de testes unittest | **576 de 577 passaram**, com um skip esperado de telemetria. |
+| Ambiente de testes unittest com telemetria | **577 de 577 passaram**. |
+| Docker, replay histórico e benchmarks | Fixtures Docker e etapas de replay e benchmark passaram na qualificação pós-merge. |
+| Revisão vinculada ao código exato | 104 hashes de referência verificados; inventário com 837 entradas. |
+| Secret preflight e Bandit | Aprovados no gate de segurança. Na reprodução D1, 64 achados Bandit foram revisados, sem pendências. |
+| Gitleaks | Seis achados detectados e classificados: quatro chaves públicas de fixtures e dois digests de integridade. Não foi um scan bruto vazio. |
+| Auditoria de dependências | Nenhuma vulnerabilidade conhecida reportada no momento da execução. |
+| CodeQL | Análises Python e Actions pós-merge bem-sucedidas. A comparação agregada anterior do PR permaneceu NEUTRAL por divergência de configuração. |
+| Distribuição | Tag, manifesto e checksums assinados; ZIP canônico de 838 arquivos verificado no contexto do signatário designado pelo mantenedor. |
+
+Os resultados históricos de [D2](https://github.com/brunovicco/intent-to-merge-governance/commit/569391bbfb2f3803341adf0b91f3119311b75743) e da [reprodução D1](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46867369815) mantêm seus próprios escopos. A qualificação acima se refere ao commit publicado, não a futuras alterações em `main`.
+
+### Distribuição assinada da RC2
+
+Baixe o ZIP canônico e os seis arquivos complementares na [release experimental](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2). O ZIP contém 838 arquivos, incluindo o inventário. O manifesto, sua assinatura OpenPGP, `SHA256SUMS`, `SHA256SUMS.asc`, `COMMIT` e `release-public.gpg` permitem verificar a distribuição segundo o [contrato de autenticidade do ADR 0007](https://github.com/brunovicco/intent-to-merge-governance/blob/v2.0.0-rc.2/docs/adr/0007-release-authenticity.md).
+
+Autentique por um canal independente a impressão digital completa do signatário e as identidades esperadas da release e do objeto da tag antes de confiar na chave pública fornecida. Use uma cópia confiável de `scripts/verify_release.py` e seu módulo auxiliar `release_inventory.py`, com um repositório Git local confiável para verificar a correspondência de origem. Os arquivos automáticos de código-fonte do GitHub não são o ZIP canônico assinado. A verificação não estabelece confiança organizacional independente nem prontidão para produção.
 
 ## Resultados experimentais
 
@@ -206,7 +217,7 @@ Para executar toda a suíte de regressão:
 uv run --locked python -m unittest discover -s tests -v
 ```
 
-O ZIP de distribuição da v1.0.0, o manifesto assinado e o identificador do commit estão nos [artefatos da versão estável](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0). Verifique a assinatura do manifesto com uma impressão digital do signatário obtida de forma independente e confiável antes de confiar nos checksums. O inventário verifica a consistência dos arquivos; não é uma assinatura nem um atestado de segurança.
+Para reproduzir a versão publicada, use o checkout da tag `v2.0.0-rc.2` ou o ZIP canônico autenticado nos [artefatos da RC2](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2). A tag e seu ZIP permanecem imutáveis; `main` pode receber alterações posteriores de documentação. O inventário verifica consistência, não concede autoridade. A [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) permanece disponível separadamente.
 
 ## Reproduzir os estudos
 
@@ -248,14 +259,14 @@ O [runbook da simulação com Compose](docs/rc4-runbook.md#compose-reproduction-
 | Achados e escopo da RC2 | [Linha de base técnica histórica](docs/rc2-final-technical-qualification.md) · [Guia histórico de migração](docs/migration-v2.md) |
 | Metodologia e resultados dos benchmarks | [Metodologia](docs/benchmark-methodology.md) · [Resultados](docs/experimental-results.md) |
 | Modelo de ameaças e riscos remanescentes | [Revisão de segurança](docs/rc6-security-review.md) · [Limitações de produção](docs/production-limitations.md) |
-| Qualificação da release e reprodutibilidade | [Runbook](docs/public-release.md) · [Release publicada](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) |
+| Qualificação da release e reprodutibilidade | [Runbook](docs/public-release.md) · [RC2 publicada](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2) · [Versão estável](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) |
 | Histórico de versões e demonstrações avançadas | [Histórico](HISTORY.md) · [Changelog](CHANGELOG.md) |
 | Divulgação responsável e contribuições | [Segurança](SECURITY.md) · [Contribuindo](CONTRIBUTING.md) |
 
-Os runbooks e as evidências históricas preservam o status original dos candidatos e o escopo de suas qualificações. A aprovação de publicação pelo mantenedor está registrada nas notas da v1.0.0; ela não modifica retroativamente os relatórios históricos nem implica prontidão para produção. A documentação técnica complementar permanece em inglês.
+Os runbooks e as evidências históricas preservam o status original dos candidatos e o escopo de suas qualificações. As aprovações de publicação pelo mantenedor são específicas de cada release; não modificam retroativamente os relatórios históricos nem implicam prontidão para produção. A documentação técnica complementar permanece em inglês.
 
 ## Licença e citação
 
-Apache License 2.0 — consulte [LICENSE](LICENSE), [NOTICE](NOTICE) e a aprovação do mantenedor nas [notas da v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0). Cite a versão do pacote, o commit exato e o experimento correspondente. Use a versão publicada para resultados obtidos com a versão estável. Consulte [CITATION.cff](CITATION.cff).
+Apache License 2.0 — consulte [LICENSE](LICENSE), [NOTICE](NOTICE) e a aprovação do mantenedor nas [notas da v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0). Cite a versão do pacote, o commit exato e o experimento correspondente. Para resultados da RC2 publicada, cite `2.0.0rc2` e o commit integrado indicado acima; para resultados históricos, cite a versão e o commit correspondentes. Consulte [CITATION.cff](CITATION.cff).
 
 Projeto de pesquisa independente, sem vínculo com Anthropic, OpenAI, Entire ou GitHub.
