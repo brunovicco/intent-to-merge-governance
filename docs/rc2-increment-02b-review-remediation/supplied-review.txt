@@ -1,0 +1,15 @@
+The supplied review recommendation is:
+
+ACCEPT WITH REQUIRED CONDITIONS
+
+The supplied F-04 recommendation is:
+
+REMEDIATED_WITHIN_TESTED_SCOPE
+
+This disposition remains subject to maintainer acceptance and final qualification.
+
+Address the three required review conditions:
+
+1. Obtain fresh permitted static-analysis evidence and prepare the exact-source review amendment.
+2. Complete execution records and requirement-to-test traceability.
+3. Reproduce the minimal-environment regression suite.

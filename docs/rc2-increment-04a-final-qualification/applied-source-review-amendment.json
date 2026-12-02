@@ -1,0 +1,70 @@
+{
+  "anchor_updates": [],
+  "automated_qualification": "REVIEW_REQUIRED",
+  "baseline_commit": "d3cd2fab00fcc8df9b89cf7638c67904d9514065",
+  "candidate_delta": {
+    "added_paths": [
+      "src/intent_merge/registry_continuity.py",
+      "tests/test_registry_continuity.py"
+    ],
+    "modified_pins": [],
+    "removed_pins": []
+  },
+  "checkpoint_commit": "4cd288af31c86b5c44134c4d4d74c70ac3b24bb5",
+  "fresh_scan": {
+    "errors": 0,
+    "findings": 59,
+    "path": "docs/rc2-increment-04a-final-qualification/fresh-bandit.json",
+    "scope": [
+      "src",
+      "scripts"
+    ],
+    "sha256": "028ed0a11c1859868c20fcd74631f353e81e93486ec0935dd3c0fe910eafcb7a",
+    "tool": "bandit 1.8.6"
+  },
+  "independent_review": {
+    "focused_follow_up_sha256": "0dc213d95e5407a69404ae8a54a344b6c1b9b4bc56ecf2e78d1e07a0a15d93b8",
+    "identity_and_independence": "UNVERIFIED",
+    "initial_review_sha256": "e9527f006dd7748c49e849a111b80a613ff00b6c94e4ac1b84f3c48be53cba9e",
+    "storage": "maintainer-only retention package increment-04a-registry-continuity"
+  },
+  "integration_authorized": false,
+  "inventory_digest_encoding": "UTF-8 sorted-key compact JSON without trailing newline",
+  "maintainer_decision": {
+    "path": "docs/rc2-increment-04a-final-qualification/MAINTAINER-DECISION.md",
+    "sha256": "1018224d608eca366e5e128fa3babdeae05b6be40d2e700572ee912c1adafe67"
+  },
+  "merge_authority": false,
+  "prior_active_baseline": {
+    "path": "docs/rc2-increment-01-bandit-review.json",
+    "sha256": "f21e8a67bfa21c4bb51cd11695bb30a3c973899bad4b1b4e1d60e979f52d2ffc",
+    "source_inventory_entries": 100,
+    "source_inventory_sha256": "f48fb9a0ba6e3ea47fc0489a5fc5b9fe6c8c81b7a38cfbeece0fd24c436a268b"
+  },
+  "production_ready": false,
+  "profile": "itm-source-review-amendment-rc2-increment-04a-v1",
+  "proposal": {
+    "basis": "Corrected candidate reviewed in the focused follow-up review; two new pins, no existing pin changed.",
+    "candidate_manifest_files": 4
+  },
+  "publication_ready": false,
+  "source_inventory_changes": [
+    {
+      "action": "add",
+      "path": "src/intent_merge/registry_continuity.py",
+      "previous_sha256": null,
+      "proposed_sha256": "4b171fc8d7796e91879ef6b9b15a4224be71d3e918f3cb27d2573b25b3d61cd0"
+    },
+    {
+      "action": "add",
+      "path": "tests/test_registry_continuity.py",
+      "previous_sha256": null,
+      "proposed_sha256": "519eb239a9353e7d14c881b969bbc0e730e3e40f82acba5841ad7f652f6a7558"
+    }
+  ],
+  "source_inventory_entries": 102,
+  "source_inventory_sha256": "18f8ce361e5496d229a4526a25097fa64d16064cc408790f398d1877d2db9275",
+  "status": "APPLIED",
+  "unmatched_fresh_diagnostics": [],
+  "unmatched_previous_anchors": []
+}

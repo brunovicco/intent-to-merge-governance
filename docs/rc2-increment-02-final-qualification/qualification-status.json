@@ -1,0 +1,106 @@
+{
+  "profile": "itm-rc2-increment-02-final-local-qualification-status-v1",
+  "branch": "hardening/rc2-evidence-qualification",
+  "frozen_rc1": "3498db8c0ccb7dc5a677901de59a90c906ce1a19",
+  "accepted_scope": "ADR 0003 F-05 decision contract separation",
+  "functional_validation": "PASS_WITHIN_TESTED_SCOPE",
+  "historical_compatibility": "PASS_WITHIN_TESTED_SCOPE",
+  "exact_source_review": "REVIEWED_LAB_BASELINE",
+  "source_amendment": "APPLIED",
+  "automated_qualification": "REVIEW_REQUIRED",
+  "F-01": "PARTIALLY_REMEDIATED",
+  "F-02": "REMEDIATED_WITHIN_TESTED_SCOPE",
+  "F-04": "OPEN",
+  "F-05": "REMEDIATED_WITHIN_TESTED_SCOPE",
+  "integration_authorized": false,
+  "publication_ready": false,
+  "production_ready": false,
+  "merge_authority": false,
+  "increment_02_local_qualification": "PASS_WITHIN_TESTED_SCOPE",
+  "fresh_candidate_bandit_scan": "RUN",
+  "local_suites": {
+    "focused": {
+      "passed": 116,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "exact-source": {
+      "passed": 6,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 1
+    },
+    "minimal-full": {
+      "passed": 467,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 1,
+      "exit_code": 1
+    },
+    "telemetry-full": {
+      "passed": 468,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 1
+    },
+    "exact-source-post-renewal": {
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "minimal-post-renewal": {
+      "passed": 469,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "exit_code": 0
+    },
+    "telemetry-post-renewal": {
+      "passed": 470,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "historical-pay": {
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "historical-integrated": {
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0
+    }
+  },
+  "historical_byte_matches": 6,
+  "not_run": {
+    "Formal Docker qualification": "NOT_RUN",
+    "Compose control-plane qualification": "NOT_RUN",
+    "Candidate 02 Docker parity": "NOT_RUN",
+    "Live agents": "NOT_RUN",
+    "Remote operations": "NOT_RUN",
+    "CI qualification": "NOT_RUN",
+    "CI security workflow": "NOT_RUN",
+    "Gitleaks history": "NOT_RUN",
+    "Network dependency advisory audit": "NOT_RUN",
+    "Full public-security release gate": "NOT_RUN",
+    "AV-90": "NOT_RUN",
+    "AV-91": "NOT_RUN",
+    "Both AV-92 cases": "NOT_RUN",
+    "Independent Candidate 02 ZIP verification": "NOT_RUN",
+    "Fresh Gitleaks execution": "NOT_RUN",
+    "Study reproduction": "NOT_RUN",
+    "Original standalone review probe reproduction": "NOT_RUN"
+  }
+}

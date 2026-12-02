@@ -28,8 +28,12 @@ _BODY_FIELDS = {
 }
 
 
-def _hex(value, length):
+def is_lowercase_hex(value, length):
+    """Return whether value is a lowercase hexadecimal string of the given length."""
     return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{%d}" % length, value) is not None
+
+
+_hex = is_lowercase_hex
 
 
 def _name(value):

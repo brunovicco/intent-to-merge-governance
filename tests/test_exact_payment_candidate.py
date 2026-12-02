@@ -1,4 +1,5 @@
 """Exact-object verification against disposable, trusted synthetic repositories."""
+import hashlib
 import os
 import subprocess
 import tempfile
@@ -57,6 +58,29 @@ class ExactPaymentCandidateTests(unittest.TestCase):
         self.assertTrue(report['intent']['passed'])
         self.assertTrue(report['passed'])
         self.assertEqual(len(report['verification']['outcomes']), 37)
+
+    def test_exact_package_tree_materializes_unchanged_companion(self):
+        self.local('checkout', '--detach', self.base)
+        companion = self.target.parent / 'amounts.py'
+        companion.write_bytes(b'def invalid(amount):\n    return amount <= 0\n')
+        self.local('add', 'app/amounts.py')
+        self.local('commit', '-m', 'add fixture amount helper')
+        base = self.commit('from .amounts import invalid\n' + BASE, 'package baseline')
+        content = ('from .amounts import invalid\n'
+                   + FIXED.replace('amount <= 0', 'invalid(amount)')).replace('\n', '\r\n')
+        self.target.write_bytes(content.encode())
+        self.local('add', 'app/payments.py')
+        self.local('commit', '-m', 'package candidate')
+        head = self.local('rev-parse', 'HEAD')
+        self.bare('fetch', str(self.work), 'HEAD:refs/heads/relative-import')
+
+        report = self.verify(base, head)
+        identity = report['evidence']['identity']['candidate']
+        self.assertTrue(report['passed'])
+        self.assertEqual(identity['tree'], self.local('rev-parse', head + '^{tree}'))
+        self.assertEqual(identity['source_sha256'], hashlib.sha256(content.encode()).hexdigest())
+        self.assertEqual(identity['files']['app/amounts.py'],
+                         hashlib.sha256(companion.read_bytes()).hexdigest())
 
     def test_head_replacement_uses_named_object(self):
         expected = self.verify(head=self.bad)

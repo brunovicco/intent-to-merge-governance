@@ -2,6 +2,7 @@
 from __future__ import annotations
 import base64, hashlib, hmac, json, os, re, sqlite3, time, fcntl
 from contextlib import contextmanager, nullcontext
+from functools import partial
 from pathlib import Path
 from urllib.request import Request, build_opener
 from urllib.error import HTTPError, URLError
@@ -13,6 +14,8 @@ from .policy_schema import InvalidConfiguration
 from .github import (
     CheckPublicationUnconfirmed, GitHub, NoRedirect, REPO, preflight, valid_token,
     SHA, GitHubObservationError, check_runs, positive_id, validate_check_response,
+    PublicationObservationError, publication_observation_identity, recheck_publication_observation,
+    unavailable_publication_observation,
 )
 
 NAME='ITM / evidence gate'
@@ -154,10 +157,10 @@ def validate_gate_policy(policy):
         raise InvalidConfiguration('gate_cannot_require_itself')
 
 
-def gate(client,job,policy,assertion_dir,verifier_key,now=None):
+def gate(client,job,policy,assertion_dir,verifier_key,now=None,*,for_publication=False):
     require(policy['repository'].lower()==job['repo'].lower(),'job policy mismatch')
     validate_gate_policy(policy)
-    p=preflight(client,job['repo'],job['pr'],policy)
+    p=preflight(client,job['repo'],job['pr'],policy,for_publication=for_publication)
     now=int(time.time() if now is None else now)
     reasons=list(p['reasons']); assertion_digest=None; expires_at=None
     try:
@@ -167,6 +170,8 @@ def gate(client,job,policy,assertion_dir,verifier_key,now=None):
         assertion_digest = verify_assertion(assertion, verifier_key, p, now)
         expires_at = assertion['statement']['expires_at']
     except (ValueError,KeyError,TypeError,OSError): reasons.append('trusted_live_assertion_missing_or_invalid')
+    if reasons:
+        p.pop('observation_digest', None)
     return {**p,'profile':'github-app-snapshot','decision':'PASS' if not reasons else 'BLOCK','reasons':reasons,'assertion_digest':assertion_digest,'expires_at':expires_at,'evaluated_at':now,'merge_authority':False,'note':'Snapshot only; external verifier is trusted. Not full live ITM execution or merge permission.'}
 
 def span(tracer,name): return tracer.start_as_current_span(name) if tracer else nullcontext(None)
@@ -272,13 +277,24 @@ def reconciliation_required(job, reason, **details):
             **details}
 
 
+def block_before_publication(journal, job_id, report, reason, checked_at):
+    blocked = {**report, 'decision': 'BLOCK', 'reasons': [*report['reasons'], reason],
+               'publication_checked_at': checked_at, 'publication_attempted': False}
+    journal.transition(job_id, 'PUBLISHING', 'BLOCKED_BEFORE_PUBLICATION',
+                       report=json.dumps(blocked), external_id=None)
+    return blocked
+
+
 def work_once(journal,client,policy,assertion_dir,verifier_key,*,app_id,installation_id=None,tracer=None,now=None,publish=False,gate_fn=gate,publication_clock=None):
     """Process a delivery. Gate and clock injection are trusted caller inputs.
 
-    The evaluation override now only affects evaluation. The publication clock
-    returns epoch seconds and defaults to a new sample after the durable transition.
+    For success a custom gate must include the digest of its evaluated observation.
+    The evaluation override only affects evaluation. The publication clock returns
+    epoch seconds and defaults to a new sample after the final observation.
     """
     scope = publication_scope(client, app_id, installation_id) if publish else None
+    if publish and gate_fn is gate:
+        gate_fn = partial(gate, for_publication=True)
     with journal.worker_lock(),span(tracer,'itm.worker') as s:
         journal.recover(); job=journal.claim()
         if not job:return None
@@ -292,18 +308,33 @@ def work_once(journal,client,policy,assertion_dir,verifier_key,*,app_id,installa
             # Refresh all preflight inputs before publication, not only the head SHA.
             latest=gate_fn(client,job,policy,assertion_dir,verifier_key,now)
             for k in ('profile','head','base','policy_digest','decision','gates','reasons','assertion_digest','control_receipts','expires_at'):
-                require(latest.get(k)==report.get(k),'PR evidence changed; retry with fresh delivery')
+                if latest.get(k) != report.get(k):
+                    raise PublicationObservationError('publication_observation_changed',
+                                                      'PR evidence changed; retry with fresh delivery')
+            if (latest['decision'] == 'PASS'
+                    and publication_observation_identity(report) != publication_observation_identity(latest)):
+                raise PublicationObservationError('publication_observation_changed',
+                                                  'PR evidence changed; retry with fresh delivery')
             intent = make_publication_intent(job, latest, scope)
             payload = {k: intent[k] for k in ('name', 'head_sha', 'external_id', 'status', 'conclusion')}
             payload['output'] = {'title': 'ITM ' + latest['decision'],
                                  'summary': 'Snapshot gate; no merge authority. ' + ', '.join(latest['reasons'])[:1000]}
-        except Exception:
-            journal.transition(id,'RUNNING','QUEUED'); raise
+        except Exception as exc:
+            journal.transition(id, 'RUNNING', 'QUEUED')
+            if (publish and isinstance(exc, (GitHubObservationError, OSError))
+                    and not isinstance(exc, PublicationObservationError)):
+                raise unavailable_publication_observation(exc) from None
+            raise
         journal.transition(id, 'RUNNING', 'PUBLISHING', report=json.dumps(latest),
                            external_id=intent['external_id'], publication_intent=json.dumps(intent))
         attempted = False
         try:
             with span(tracer,'itm.publish'):
+                if latest['decision'] == 'PASS':
+                    try:
+                        recheck_publication_observation(client, job['repo'], job['pr'], policy, latest)
+                    except PublicationObservationError as exc:
+                        return block_before_publication(journal, id, latest, exc.reason, None)
                 require(publication_scope(client, app_id, installation_id) == scope,
                         'configured publication identity changed before request')
                 if latest['decision'] == 'PASS':
@@ -315,13 +346,7 @@ def work_once(journal,client,policy,assertion_dir,verifier_key,*,app_id,installa
                         checked_at = None
                     reason = publication_block(report, latest, checked_at)
                     if reason is not None:
-                        blocked = {**latest, 'decision': 'BLOCK',
-                                   'reasons': [*latest['reasons'], reason],
-                                   'publication_checked_at': checked_at,
-                                   'publication_attempted': False}
-                        journal.transition(id, 'PUBLISHING', 'BLOCKED_BEFORE_PUBLICATION',
-                                           report=json.dumps(blocked), external_id=None)
-                        return blocked
+                        return block_before_publication(journal, id, latest, reason, checked_at)
                 attempted = True
                 result=client.request('/repos/'+job['repo']+'/check-runs',payload)
             check_id = validate_check_response(result, intent, intent['app_id'])

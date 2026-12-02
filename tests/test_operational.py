@@ -207,7 +207,7 @@ class OpsTests(unittest.TestCase):
                 job_id = 'd1' if not i else 'invalid-' + str(i)
                 self.j.enqueue({**self.job, 'id': job_id})
                 def invalid_gate(*args):
-                    report = gate(*args)
+                    report = gate(*args, for_publication=True)
                     return {**report, 'expires_at': invalid}
                 report = self.work(publish=True, gate_fn=invalid_gate)
                 self.assertEqual(report['decision'], 'BLOCK')

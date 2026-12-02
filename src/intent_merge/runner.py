@@ -4,15 +4,18 @@ from pathlib import Path
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 from .evidence_inventory import evidence_files, regular_file
-from .core import Ledger, Proposal, digest, file_hash, load_config, load_user_config, matches, evaluate_policy, verify_chain, unique_json_members
+from .core import Ledger, Proposal, digest, file_hash, load_config, load_user_config, evaluate_policy, verify_chain, unique_json_members
 from .fixtures import BASE, PARTIAL, FIXED, BROKEN, HARNESS, DRIFTED, SIGNATURE_DRIFT, IMPORT_DRIFT
 from .intent import validate_spec, drift, requirement_coverage, build_graph, graph_mermaid
 from .checkpoints import make_checkpoint
-from .verification import WORKER, Executor, plan, evaluate, harness_digest, mutation_report, mutation_sources
+from .verification import GROUPS, plan, evaluate, harness_digest, mutation_sources
+from .application import payment_application, payment_checks, payment_mutations
+from .secure_executor import Executor
 from .convergence import Governor
 from .path_policy import SEGMENT_V2
-from .evidence_profile import CURRENT, CURRENT_MARKERS, validate_profile
-from .evidence_patch import PAYMENT_PATH, rejected_paths
+from .evidence_profile import CURRENT, CURRENT_MARKERS, HISTORICAL_RC1, validate_profile
+from ._recorded_policy import _evaluate_recorded_policy
+from .evidence_patch import PAYMENT_PATH, candidate_tree, rejected_paths
 from .policy_schema import InvalidConfiguration, configuration_decision, validate_local_policy
 from .approvals import decision_context, sign_approval
 from .approval_registry import ApprovalRegistry, gate_decision, verify_recorded_claim
@@ -51,14 +54,46 @@ def snapshot(repo, base):
     return git(repo, 'diff', '--name-only', '--no-ext-diff', '--no-renames',
                '--no-color', '--no-relative', '-O' + os.devnull, base, 'HEAD', '--').splitlines()
 
-def run_checks(repo, harness, spec, policy, paths, trusted_hash, executor, plan_data, mutations_ok, source, baseline_execution):
-    scope = not any(not matches(p,spec['allowed_paths']) or matches(p,policy['protected_paths']) for p in paths)
-    trusted = harness_digest(harness,harness.parent/'verification-plan.json') == trusted_hash
-    execution = executor.execute(source,harness.read_text(),plan_data) if scope and trusted else {'status':'not_run','observations':None}
-    verification = evaluate(plan_data,execution,baseline_execution)
-    return {**verification['checks'], 'scope':scope, 'trusted_harness':trusted, 'mutation_adequacy':mutations_ok}, execution, verification
+def historical_harness_digest(worker_path, plan_path):
+    return digest({
+        "worker": file_hash(worker_path), "plan": file_hash(plan_path),
+        "oracle": "74c96cca7a8ee1a209451ce0ee5a25d2226233a099d36cd66d582030170da4e1",
+        "governor": "f2d9f9fbdfae21af2389e329f245c3ad28044d947093b2110d0bc15d7355eb3b",
+    })
 
-def record_candidate(repo,ev,ledger,spec,policy,harness,trusted_hash,paths,binding,i,session,proposal_hash,executor,plan_data,mutations_ok,baseline_execution,*,source='agent_proposal'):
+
+def current_harness_digest(worker_path, plan_path):
+    return digest({"harness": harness_digest(worker_path, plan_path),
+                   "application": file_hash(Path(__file__).with_name("application.py")),
+                   "executor": file_hash(Path(__file__).with_name("secure_executor.py"))})
+
+
+def run_checks(harness, spec, policy, paths, trusted_hash, executor, plan_data,
+               mutations_ok, source, baseline_execution, baseline_identity, head, tree):
+    scope = not rejected_paths(paths, spec, policy)
+    trusted = current_harness_digest(harness, harness.parent / 'verification-plan.json') == trusted_hash
+    application = payment_application(spec, plan_data)
+    files = {PAYMENT_PATH: source}
+    identity = application.identity(files, executor.metadata(), head=head, tree=tree)
+    execution = (application.execute(files, executor, identity) if scope and trusted
+                 else {"identity": identity, "runs": {}})
+    verification = payment_checks(application, execution, identity, baseline_execution, baseline_identity)
+    return {**verification['checks'], 'scope': scope, 'trusted_harness': trusted,
+            'mutation_adequacy': mutations_ok}, execution, verification
+
+
+def execution_observed(verification):
+    return all(status == 'complete' for status in verification['assessment']['contexts'].values())
+
+
+def gate_application_evidence(decision, checks):
+    if decision["authorized"] and not all(checks.get(group) is True for group in GROUPS):
+        return {**decision, "authorized": False,
+                "reasons": [*decision["reasons"], "check_failed:application_evidence"]}
+    return decision
+
+
+def record_candidate(repo,ev,ledger,spec,policy,harness,trusted_hash,paths,binding,i,session,proposal_hash,executor,plan_data,mutations_ok,baseline_execution,baseline_identity,*,source='agent_proposal'):
     head,base=binding['head'],binding['base']; tree=git(repo,'rev-parse',head+'^{tree}')
     diff_env = {k: v for k, v in os.environ.items()
                 if k not in {'GIT_DIFF_OPTS', 'GIT_EXTERNAL_DIFF', 'GIT_ATTR_SOURCE'}}
@@ -77,12 +112,12 @@ def record_candidate(repo,ev,ledger,spec,policy,harness,trusted_hash,paths,bindi
     ledger.add('checkpoint',iteration=i,binding=binding,tree=tree,author='coding-agent',paths=paths,diff_hash=file_hash(diff_path),candidate_hash=file_hash(candidate_path),universal=checkpoint)
     result=drift(spec,{'app/payments.py':(ev/'baseline.py').read_text()},{'app/payments.py':candidate_path.read_text()},paths)
     ledger.add('intent_drift',iteration=i,binding=binding,result=result)
-    checks,execution,verification=run_checks(repo,harness,spec,policy,paths,trusted_hash,executor,plan_data,mutations_ok,candidate_path.read_text(),baseline_execution)
+    checks,execution,verification=run_checks(harness,spec,policy,paths,trusted_hash,executor,plan_data,mutations_ok,candidate_path.read_bytes(),baseline_execution,baseline_identity,head,tree)
     ledger.add('verification',iteration=i,binding=binding,execution=execution,result=verification)
     coverage=requirement_coverage(spec,checks,paths)
     checks.update(intent_drift=result['passed'],requirement_coverage=all(r['verified'] for r in coverage),checkpoint_binding=(head==git(repo,'rev-parse','HEAD') and checkpoint['binding']==binding and digest(candidate_path.read_bytes().decode('utf-8'))==next(e['payload']['files']['app/payments.py'] for e in ledger.events if e['hash']==proposal_hash)))
     ledger.add('evaluation',iteration=i,binding=binding,checks=checks,score=sum(checks.values()),evaluator='host-oracle-v1')
-    return checks,execution
+    return checks,verification
 
 
 def validate_runner_configuration(spec, policy):
@@ -117,18 +152,38 @@ def run(scenario, out, spec_path, policy_path, backend="local", image="python:3.
     out = Path(out).resolve(); out.mkdir(parents=True, exist_ok=False)
     ev = out/'evidence'; ev.mkdir(); repo = out/'repo'; repo.mkdir()
     shutil.copyfile(spec_path,ev/'spec.toml'); shutil.copyfile(policy_path,ev/'policy.toml')
-    harness = ev/'acceptance.py'; harness.write_text(WORKER); plan_data=plan(); write_json(ev/'verification-plan.json',plan_data); trusted_hash=harness_digest(harness,ev/'verification-plan.json')
-    baseline_execution=executor.execute(BASE,WORKER,plan_data); write_json(ev/'baseline-observations.json',baseline_execution)
-    mutations=mutation_report(plan_data,executor,WORKER,FIXED,baseline_execution); mutations_ok=all(m['killed'] for m in mutations); write_json(ev/'mutation-report.json',mutations)
+    harness = ev / 'acceptance.py'
+    harness.write_bytes(Path(__file__).with_name('application_worker.py').read_bytes())
+    plan_data = plan()
+    write_json(ev / 'verification-plan.json', plan_data)
+    trusted_hash = current_harness_digest(harness, ev / 'verification-plan.json')
     pairs = {actor:Ed25519PrivateKey.generate() for actor in set(policy['approvers']) | {'coding-agent'}}
     public_keys = {actor:'ed25519-public:'+key.public_key().public_bytes(Encoding.Raw,PublicFormat.Raw).hex() for actor,key in pairs.items()}
     trust = out/'demo-trust.json'; write_json(trust, public_keys)
     git(repo,'init','--object-format=sha1','-b','main'); git(repo,'config','user.name','Governance Demo'); git(repo,'config','user.email','demo@example.invalid')
     (repo/'app').mkdir(); (repo/'app/payments.py').write_text(BASE)
     git(repo,'add','.'); git(repo,'commit','-m','Baseline'); base = git(repo,'rev-parse','HEAD'); git(repo,'checkout','-b','candidate')
-    (ev/'baseline.py').write_text(BASE)
+    (ev/'baseline.py').write_bytes(BASE.encode())
+    application = payment_application(spec, plan_data)
+    base_files = {PAYMENT_PATH: (ev / 'baseline.py').read_bytes()}
+    baseline_identity = application.identity(base_files, executor.metadata(), head=base,
+                                             tree=git(repo, 'rev-parse', base + '^{tree}'))
+    baseline_execution = application.execute(base_files, executor, baseline_identity)
+    write_json(ev / 'baseline-observations.json', baseline_execution)
+    mutations = payment_mutations(application, executor, FIXED, baseline_execution, baseline_identity)
+    mutations_ok = all(m['killed'] for m in mutations)
+    write_json(ev / 'mutation-report.json', mutations)
     ledger = Ledger(); ledger.add('intent_registered', spec=digest(spec), policy=digest(policy), base=base, harness=trusted_hash, scenario=scenario, baseline_hash=file_hash(ev/'baseline.py'), **CURRENT_MARKERS,executor=executor.metadata(),mutation_report=digest(mutations),baseline_observations=digest(baseline_execution))
-    governor=Governor(policy); required=set(spec['criteria'])|set(policy['required_checks']); agent = FixtureAgent(scenario); feedback = {}; termination = 'iteration_budget'; author = 'coding-agent'; paths = []; checks = {}; binding = {}; history = []
+    governor=Governor(policy)
+    required=set(spec['criteria'])|set(policy['required_checks'])|set(GROUPS)
+    agent = FixtureAgent(scenario)
+    feedback = {}
+    termination = 'iteration_budget'
+    author = 'coding-agent'
+    paths = []
+    checks = {}
+    binding = {}
+    history = []
     for i in range(1, policy['max_iterations']+1):
         p = agent.propose(i,feedback)
         # Reject scope before touching the checkout, including traversal, symlinks and protected paths.
@@ -144,10 +199,10 @@ def run(scenario, out, spec_path, policy_path, backend="local", image="python:3.
         git(repo,'add','--',*p.files); git(repo,'commit','--allow-empty','-m',f'Agent iteration {i}')
         head = git(repo,'rev-parse','HEAD'); tree = git(repo,'rev-parse','HEAD^{tree}'); paths = snapshot(repo,base)
         binding = {'head':head,'base':base,'spec':digest(spec),'policy':digest(policy),'harness':trusted_hash,'path_semantics':SEGMENT_V2}
-        checks,execution = record_candidate(repo,ev,ledger,spec,policy,harness,trusted_hash,paths,binding,i,session,proposal_hash,executor,plan_data,mutations_ok,baseline_execution)
+        checks,verification = record_candidate(repo,ev,ledger,spec,policy,harness,trusted_hash,paths,binding,i,session,proposal_hash,executor,plan_data,mutations_ok,baseline_execution,baseline_identity)
         feedback = checks.copy()
         score = sum(v is True for v in checks.values()); history.append({'iteration':i,'passed':score,'total':len(checks),'head':head})
-        control=governor.observe(iteration=i,tree=tree,checks=checks,required=required,paths=paths,case_count=len(plan_data['cases']),diff_bytes=(ev/f'iteration-{i}.diff').stat().st_size,execution_ok=execution['status']=='ok')
+        control=governor.observe(iteration=i,tree=tree,checks=checks,required=required,paths=paths,case_count=len(plan_data['cases']),diff_bytes=(ev/f'iteration-{i}.diff').stat().st_size,execution_ok=execution_observed(verification))
         ledger.add('convergence',**control)
         if control['action']!='continue': termination=control['action']; break
     if not binding: binding = {'head':git(repo,'rev-parse','HEAD'),'base':base,'spec':digest(spec),'policy':digest(policy),'harness':trusted_hash,'path_semantics':SEGMENT_V2}
@@ -169,7 +224,8 @@ def run(scenario, out, spec_path, policy_path, backend="local", image="python:3.
         if scenario == 'stale-approval':
             # New commit retains identical code; old approvals/evaluations cannot authorize it.
             git(repo,'commit','--allow-empty','-m','New candidate after approval'); binding = {**binding,'head':git(repo,'rev-parse','HEAD')}
-            checks,_ = record_candidate(repo,ev,ledger,spec,policy,harness,trusted_hash,paths,binding,len(history)+1,session,proposal_hash,executor,plan_data,mutations_ok,baseline_execution,source='harness_refresh'); eval_binding = binding.copy()
+            checks,_ = record_candidate(repo,ev,ledger,spec,policy,harness,trusted_hash,paths,binding,len(history)+1,session,proposal_hash,executor,plan_data,mutations_ok,baseline_execution,baseline_identity,source='harness_refresh')
+            eval_binding = binding.copy()
         if scenario == 'stale-eval': eval_binding = {**binding,'head':base}
         if scenario == 'stale-base':
             git(repo,'checkout','main'); git(repo,'commit','--allow-empty','-m','Concurrent target change'); git(repo,'checkout','candidate')
@@ -180,6 +236,7 @@ def run(scenario, out, spec_path, policy_path, backend="local", image="python:3.
     ledger.add("approval_challenge_claimed", receipt=claim)
     inputs["approval_context"] = claim["context"]
     decision = gate_decision(evaluate_policy(spec,policy,keys=public_keys,**inputs), claim["reason"])
+    decision = gate_application_evidence(decision, checks)
     ledger.add('policy_decision', inputs=inputs, decision=decision)
     merged = False
     if decision['authorized']:
@@ -224,21 +281,29 @@ def audit(out, anchor_path, trust_path, *, profile=CURRENT):
     spec = load_config(ev/'spec.toml'); policy = load_config(ev/'policy.toml'); init = events[0]['payload']
     d = next(e['payload'] for e in events if e['kind']=='policy_decision'); inputs = d['inputs']
     semantics = validate_profile(profile, events, inputs)
-    if profile == CURRENT:
+    if profile in (CURRENT, HISTORICAL_RC1):
         validate_runner_configuration(spec, policy)
     else:
         validate_spec(spec, semantics=semantics)
-    if init['spec'] != digest(spec) or init['policy'] != digest(policy) or init['harness'] != harness_digest(ev/'acceptance.py',ev/'verification-plan.json'): raise ValueError('configuration provenance mismatch')
+    digest_harness = current_harness_digest if profile == CURRENT else historical_harness_digest
+    if profile == CURRENT and file_hash(ev / 'acceptance.py') != file_hash(Path(__file__).with_name('application_worker.py')):
+        raise ValueError('application worker artifact mismatch')
+    if init['spec'] != digest(spec) or init['policy'] != digest(policy) or init['harness'] != digest_harness(ev/'acceptance.py',ev/'verification-plan.json'):
+        raise ValueError('configuration provenance mismatch')
     verify_intent_evidence(ev,spec,events,semantics=semantics)
-    verify_verification_evidence(ev,spec,policy,events)
-    replay = evaluate_policy(spec,policy,keys=keys,_historical_semantics=semantics,**inputs)
-    if profile == CURRENT:
+    verify_verification_evidence(ev,spec,policy,events,current=profile == CURRENT)
+    replay = _evaluate_recorded_policy(
+        spec, policy, keys=keys, profile=profile, semantics=semantics, **inputs,
+    )
+    if profile in (CURRENT, HISTORICAL_RC1):
         replay = gate_decision(replay, verify_recorded_claim(events, inputs, keys))
+    if profile == CURRENT:
+        replay = gate_application_evidence(replay, inputs['checks'])
     if replay != d['decision']: raise ValueError('policy replay mismatch')
     result = events[-1]['payload']; report = json.loads((ev/'report.json').read_text())
     if report['ledger_root'] != root or report['decision'] != replay or report['merged'] != result['merged'] or report['main'] != result['main']: raise ValueError('report mismatch')
     if result['merged'] != replay['authorized'] or (result['merged'] and result['main'] != inputs['binding']['head']): raise ValueError('merge authorization mismatch')
-    if profile == CURRENT:
+    if profile in (CURRENT, HISTORICAL_RC1):
         from .audit_consistency import verify_current_evidence
         verify_current_evidence(ev, spec, policy, events, report)
     return {'integrity':'verified','policy_replay':'verified','intent_graph':'verified','checkpoint_contract':'verified','structural_drift_replay':'verified','verification_replay':'verified','convergence_replay':'verified','merged':result['merged'],'ledger_root':root,'limitations':'Does not re-execute tests or attest an external Git server.'}
@@ -277,24 +342,52 @@ def verify_intent_evidence(ev,spec,events,*,semantics=SEGMENT_V2):
     if report['requirement_coverage']!=coverage or report['graph']!={'nodes':len(graph['nodes']),'edges':len(graph['edges'])}: raise ValueError('intent report mismatch')
 
 
-def verify_verification_evidence(ev,spec,policy,events):
+def verify_verification_evidence(ev,spec,policy,events,*,current):
     read=lambda name:json.loads((ev/name).read_text())
     plan_data=read('verification-plan.json'); mutations=read('mutation-report.json'); baseline_execution=read('baseline-observations.json'); init=events[0]['payload']
     if init['baseline_observations']!=digest(baseline_execution): raise ValueError('baseline observation mismatch')
     if plan_data!=plan() or init['mutation_report']!=digest(mutations): raise ValueError('verification plan or mutation evidence mismatch')
     sources=mutation_sources(FIXED)
     if [m['mutant'] for m in mutations]!=list(sources): raise ValueError('mutation inventory mismatch')
+    if current:
+        application = payment_application(spec, plan_data)
+        base = (ev / 'baseline.py').read_bytes()
+        reference = application.identity({PAYMENT_PATH: base}, init['executor'],
+                                         head=init['base'], tree=candidate_tree(base))
+        if baseline_execution.get('identity') != reference:
+            raise ValueError('baseline application identity mismatch')
     for m in mutations:
-        killed=m['execution']['status']=='ok' and not all(evaluate(plan_data,m['execution'],baseline_execution)['checks'].values())
+        if current:
+            identity = application.identity({PAYMENT_PATH: sources[m['mutant']].encode()}, init['executor'])
+            if m['execution'].get('identity') != identity:
+                raise ValueError('mutation application identity mismatch')
+            assessment = application.assess(m['execution'], identity)
+            killed = assessment['coverage_complete'] and assessment['classification'] == 'INADMISSIBLE'
+        else:
+            killed=m['execution']['status']=='ok' and not all(evaluate(plan_data,m['execution'],baseline_execution)['checks'].values())
         if m['source_digest']!=digest(sources[m['mutant']]) or killed!=m['killed']: raise ValueError('mutation replay mismatch')
     verification=[e['payload'] for e in events if e['kind']=='verification']; evals=[e['payload'] for e in events if e['kind']=='evaluation']; checkpoints=[e['payload'] for e in events if e['kind']=='checkpoint']; controls=[e['payload'] for e in events if e['kind']=='convergence']
     if read('verification.json')!=verification or len(verification)!=len(evals) or len(evals)!=len(checkpoints): raise ValueError('verification inventory mismatch')
-    governor=Governor(policy); required=set(spec['criteria'])|set(policy['required_checks'])
+    governor=Governor(policy)
+    required=set(spec['criteria'])|set(policy['required_checks'])
+    if current:
+        required.update(GROUPS)
     for v,e,cp in zip(verification,evals,checkpoints):
-        expected=evaluate(plan_data,v['execution'],baseline_execution)
+        if current:
+            content = (ev / f"candidate-{cp['iteration']}.py").read_bytes()
+            identity = application.identity({PAYMENT_PATH: content}, init['executor'],
+                                            head=cp['binding']['head'], tree=cp['tree'])
+            if v['execution'].get('identity') != identity:
+                raise ValueError('candidate application identity mismatch')
+            expected = payment_checks(application, v['execution'], identity, baseline_execution, reference)
+            observed = execution_observed(expected)
+        else:
+            expected = evaluate(plan_data, v['execution'], baseline_execution)
+            observed = v['execution']['status'] == 'ok'
         if v['binding']!=e['binding'] or v['iteration']!=e['iteration'] or expected!=v['result'] or any(e['checks'].get(k)!=val for k,val in expected['checks'].items()) or e['checks'].get('mutation_adequacy')!=all(m['killed'] for m in mutations): raise ValueError('verification replay mismatch')
         if cp['universal']['source']=='harness_refresh': continue
-        i=e['iteration']; governor.observe(iteration=i,tree=cp['tree'],checks=e['checks'],required=required,paths=cp['paths'],case_count=len(plan_data['cases']),diff_bytes=(ev/f'iteration-{i}.diff').stat().st_size,execution_ok=v['execution']['status']=='ok')
+        i=e['iteration']
+        governor.observe(iteration=i,tree=cp['tree'],checks=e['checks'],required=required,paths=cp['paths'],case_count=len(plan_data['cases']),diff_bytes=(ev/f'iteration-{i}.diff').stat().st_size,execution_ok=observed)
     if governor.history!=controls or read('convergence.json')!=controls: raise ValueError('convergence replay mismatch')
     termination=next(e['payload']['reason'] for e in events if e['kind']=='termination')
     if controls and controls[-1]['action']!=('continue' if termination == 'scope_rejected' else termination): raise ValueError('convergence termination mismatch')

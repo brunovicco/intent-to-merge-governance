@@ -1,0 +1,497 @@
+{
+  "base_environment": {
+    "GIT_OPTIONAL_LOCKS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONPATH": "tests for unittest selections run from the candidate root",
+    "TZ": "UTC"
+  },
+  "notes": [
+    "The two full suites ran serially in one script, minimal first and telemetry second. No concurrent full-suite attempt was made.",
+    "A preliminary classifier run on the working tree preceded the recorded clean-export run. Both returned REVIEWED_LAB_BASELINE.",
+    "The Increment 04A original execution records, the focused follow-up execution records and the pre-remediation bytes are preserved unchanged in the retention package."
+  ],
+  "path_aliases": {
+    "$BANDIT": "cached Bandit 1.8.6 executable (CPython 3.11.11)",
+    "$BASE_PYTHON": "CPython 3.11.11 base interpreter",
+    "$CANDIDATE": "clean export of the Increment 04A candidate tree",
+    "$MINIMAL_PYTHON": "locked offline minimal environment interpreter",
+    "$RC1_EXPORT": "git archive export of frozen RC1",
+    "$RUN": "qualification scratch root",
+    "$TELEMETRY_PYTHON": "locked offline telemetry environment interpreter"
+  },
+  "profile": "itm-rc2-increment-04a-execution-index-v1",
+  "raw_evidence": {
+    "checksum_set": "qualification/execution.SHA256SUMS (134 entries)",
+    "checksum_set_sha256": "03aad6b4cf32e25794081e6d2cb7d41adb04214d20f00e83949f31c543fea722",
+    "storage": "controlled retention package increment-04a-registry-continuity, qualification/"
+  },
+  "records": {
+    "approval-policy-pay": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "-v",
+        "test_approval_v2",
+        "test_policy_hardening.LocalPolicyTests",
+        "test_rc2.RC2Tests.test_fixture_trial"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:13.586897+00:00",
+      "output_bytes": 3094,
+      "output_sha256": "76cc3b76968792cdc893bcf9c36b4ed82b174170ac42e99819f6ce58d9d700b0",
+      "started_utc": "2026-11-30T19:04:12.065417+00:00"
+    },
+    "bandit": {
+      "argv": [
+        "$BANDIT",
+        "-r",
+        "src",
+        "scripts",
+        "-f",
+        "json",
+        "-o",
+        "$RUN/fresh-bandit.json"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 1,
+      "note": "Exit 1 accompanies findings. 59 findings and zero scanner errors. Run in the clean candidate export before the record files were added; src and scripts are byte-identical to the final export.",
+      "output_sha256": "028ed0a11c1859868c20fcd74631f353e81e93486ec0935dd3c0fe910eafcb7a"
+    },
+    "classifier": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "scripts/review_bandit.py",
+        "--report",
+        "docs/rc2-increment-04a-final-qualification/fresh-bandit.json"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:39.890411+00:00",
+      "output_bytes": 11881,
+      "output_sha256": "68062546839a12425f78851f16e35afcc682363a507d746f33103eacb7a4660b",
+      "started_utc": "2026-11-30T19:04:39.797103+00:00"
+    },
+    "cmp-amgb-report.html": {
+      "argv": [
+        "cmp",
+        "examples/amgb-v1/report.html",
+        "$RUN/execution/amgb-replay/report.html"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:40.844790+00:00",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_utc": "2026-11-30T19:04:40.839950+00:00"
+    },
+    "cmp-amgb-report.json": {
+      "argv": [
+        "cmp",
+        "examples/amgb-v1/report.json",
+        "$RUN/execution/amgb-replay/report.json"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:40.839490+00:00",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_utc": "2026-11-30T19:04:40.832075+00:00"
+    },
+    "cmp-amgb-scenario-matrix.csv": {
+      "argv": [
+        "cmp",
+        "examples/amgb-v1/scenario-matrix.csv",
+        "$RUN/execution/amgb-replay/scenario-matrix.csv"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:40.855069+00:00",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_utc": "2026-11-30T19:04:40.850424+00:00"
+    },
+    "cmp-amgb-strategies.csv": {
+      "argv": [
+        "cmp",
+        "examples/amgb-v1/strategies.csv",
+        "$RUN/execution/amgb-replay/strategies.csv"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:40.850024+00:00",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_utc": "2026-11-30T19:04:40.845236+00:00"
+    },
+    "cmp-ops-report.html": {
+      "argv": [
+        "cmp",
+        "examples/operational-v1/report.html",
+        "$RUN/execution/operational-replay/report.html"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:40.865434+00:00",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_utc": "2026-11-30T19:04:40.860731+00:00"
+    },
+    "cmp-ops-report.json": {
+      "argv": [
+        "cmp",
+        "examples/operational-v1/report.json",
+        "$RUN/execution/operational-replay/report.json"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:40.860335+00:00",
+      "output_bytes": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started_utc": "2026-11-30T19:04:40.855532+00:00"
+    },
+    "collection-metadata": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "test_check_collection",
+        "test_changeset_recovery",
+        "test_qualification_metadata"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:39.796452+00:00",
+      "output_bytes": 119,
+      "output_sha256": "c6b3669547dc0f761d6f34bf51a3164f447157b164d769e535118ad485311972",
+      "started_utc": "2026-11-30T19:04:17.020192+00:00"
+    },
+    "exact-source": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "-v",
+        "test_final_release"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:16.888984+00:00",
+      "output_bytes": 942,
+      "output_sha256": "3169dd729fe81a5475cba9ae3e5265676c3191c7de07cc8c7d379440b2387512",
+      "started_utc": "2026-11-30T19:04:16.552834+00:00"
+    },
+    "exact-source-named": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "-v",
+        "test_final_release.FinalReleaseTests.test_exact_baseline",
+        "test_final_release.FinalReleaseTests.test_source_without_diagnostic_requires_review"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:17.019537+00:00",
+      "output_bytes": 324,
+      "output_sha256": "b3de585e942f3287017e24440ef2cb74553bcf6a4b74ee7c8572a5db6c1f9619",
+      "started_utc": "2026-11-30T19:04:16.889568+00:00"
+    },
+    "frozen-pay-audit-current": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "intent_merge.cli",
+        "audit",
+        "--out",
+        "$RUN/execution/rc1out",
+        "--anchor",
+        "$RUN/execution/rc1out/anchor.json",
+        "--trust",
+        "$RUN/execution/rc1out/demo-trust.json",
+        "--profile",
+        "current"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 1,
+      "finished_utc": "2026-11-30T19:04:42.092230+00:00",
+      "output_bytes": 223,
+      "output_sha256": "328ccf3af8dce1c9c2e8c7dd8f3274543e3a8ac3116c65199763b5c01cfdd45f",
+      "started_utc": "2026-11-30T19:04:41.878230+00:00"
+    },
+    "frozen-pay-audit-historical-rc1": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "intent_merge.cli",
+        "audit",
+        "--out",
+        "$RUN/execution/rc1out",
+        "--anchor",
+        "$RUN/execution/rc1out/anchor.json",
+        "--trust",
+        "$RUN/execution/rc1out/demo-trust.json",
+        "--profile",
+        "historical-rc1"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:42.322593+00:00",
+      "output_bytes": 608,
+      "output_sha256": "62794ee61c1f27d24991d7468f3c0d692661edd24167b2521e7d6a14e71a9d37",
+      "started_utc": "2026-11-30T19:04:42.092834+00:00"
+    },
+    "frozen-pay-fixture": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "intent_merge.cli",
+        "demo",
+        "--scenario",
+        "happy",
+        "--out",
+        "$RUN/execution/rc1out"
+      ],
+      "cwd": "$RC1_EXPORT",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:41.877548+00:00",
+      "output_bytes": 1687,
+      "output_sha256": "6dfe081532bcada669fff671fa044f252b2c993eda6bcd3af6214e62f1b4394a",
+      "started_utc": "2026-11-30T19:04:40.866200+00:00"
+    },
+    "historical-amgb": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "intent_merge.cli",
+        "benchmark-replay",
+        "--profile",
+        "historical-v1",
+        "--bundles",
+        "examples/amgb-v1/bundles",
+        "--public-key",
+        "examples/amgb-v1/signer.pub",
+        "--output",
+        "$RUN/execution/amgb-replay"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:40.610622+00:00",
+      "output_bytes": 39505,
+      "output_sha256": "4108961bea2811b16785b0f3c79e8e17cb6066cdbb855abbb89c98ef82f387ba",
+      "started_utc": "2026-11-30T19:04:39.891117+00:00"
+    },
+    "historical-integrated": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "-v",
+        "test_application_evidence.ApplicationEvidenceTests.test_frozen_integrated_receipt_explicit_replay",
+        "test_application_evidence.ApplicationEvidenceTests.test_frozen_integrated_replay_cli_profile"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:16.552149+00:00",
+      "output_bytes": 396,
+      "output_sha256": "61c6f353236cd7d1c6b5ab2633e4c8277b9395433282b12b59fac6f42d7f1def",
+      "started_utc": "2026-11-30T19:04:15.320522+00:00"
+    },
+    "historical-operational": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "scripts/operational_demo.py",
+        "--out",
+        "$RUN/execution/operational-replay"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:40.831536+00:00",
+      "output_bytes": 1569,
+      "output_sha256": "d6fc3aed6139cf25e2640ddb75189e44519f15d892741ef59b111e0ee57f6be9",
+      "started_utc": "2026-11-30T19:04:40.611431+00:00"
+    },
+    "historical-pay": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "-v",
+        "test_audit_consistency.SemanticEvidenceTests.test_historical_verification_is_explicit"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:15.319932+00:00",
+      "output_bytes": 233,
+      "output_sha256": "5a197d73bddbd4e98c7f1cda14f37fe0056189579d849d4e55a783e5fb1959e4",
+      "started_utc": "2026-11-30T19:04:13.587525+00:00"
+    },
+    "minimal-full": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "cwd": "$CANDIDATE",
+      "execution": "serial",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:07:16Z",
+      "output_sha256": "7a765b18a14d852899acd011e391be1affc43a0ee156cfeb38639380c52090a5",
+      "started_utc": "2026-11-30T19:04:57Z"
+    },
+    "minimal-sync": {
+      "argv": [
+        "env",
+        "UV_PROJECT_ENVIRONMENT=$RUN/minimal",
+        "uv",
+        "sync",
+        "--locked",
+        "--offline",
+        "--no-editable",
+        "--python",
+        "$BASE_PYTHON"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "output_sha256": "2daed12384bfb889097a0f7d6351dfc4ccbb7cdcf54769d29a0064625d72f5e2"
+    },
+    "offline-lock": {
+      "argv": [
+        "uv",
+        "lock",
+        "--check",
+        "--offline",
+        "--python",
+        "$BASE_PYTHON"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "output_sha256": "810b9f1a4bf53766ee69e987028d361fb155366dba860245c77752cfe1d38cf1"
+    },
+    "registry-continuity": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "-v",
+        "test_registry_continuity"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:11.699619+00:00",
+      "output_bytes": 5665,
+      "output_sha256": "1935bc859cd0d7eeb8f313d96a7ecff36b0588be287356a1fedea99d6274e6b6",
+      "started_utc": "2026-11-30T19:04:09.934735+00:00"
+    },
+    "scoped-ruff": {
+      "argv": [
+        "ruff",
+        "check",
+        "--no-cache",
+        "--select",
+        "F821,F822,F823",
+        "scripts/integrated_runtime.py",
+        "scripts/rc1_validate.py",
+        "scripts/rc2_functional_study.py",
+        "scripts/review_bandit.py",
+        "src/intent_merge/_recorded_policy.py",
+        "src/intent_merge/application.py",
+        "src/intent_merge/application_worker.py",
+        "src/intent_merge/cli_errors.py",
+        "src/intent_merge/core.py",
+        "src/intent_merge/evidence_profile.py",
+        "src/intent_merge/finding_disposition.py",
+        "src/intent_merge/github.py",
+        "src/intent_merge/hardening.py",
+        "src/intent_merge/integrated.py",
+        "src/intent_merge/live_benchmark.py",
+        "src/intent_merge/local_approval.py",
+        "src/intent_merge/operational.py",
+        "src/intent_merge/ops_cli.py",
+        "src/intent_merge/registry_continuity.py",
+        "src/intent_merge/replay.py",
+        "src/intent_merge/runner.py",
+        "src/intent_merge/secure_executor.py",
+        "tests/test_application_evidence.py",
+        "tests/test_approval_v2.py",
+        "tests/test_audit_consistency.py",
+        "tests/test_exact_payment_candidate.py",
+        "tests/test_final_release.py",
+        "tests/test_finding_disposition.py",
+        "tests/test_hardening.py",
+        "tests/test_local_approval.py",
+        "tests/test_operational.py",
+        "tests/test_publication_lifecycle.py",
+        "tests/test_publication_observation.py",
+        "tests/test_registry_continuity.py"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:42.633710+00:00",
+      "output_bytes": 19,
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "started_utc": "2026-11-30T19:04:42.323592+00:00"
+    },
+    "telemetry-full": {
+      "argv": [
+        "$TELEMETRY_PYTHON",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "cwd": "$CANDIDATE",
+      "execution": "serial",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:09:00Z",
+      "output_sha256": "9111c77369dfeeaa6412edffa160eb69ca2faa5079bf40df09273618c3970298",
+      "started_utc": "2026-11-30T19:07:16Z"
+    },
+    "telemetry-sync": {
+      "argv": [
+        "env",
+        "UV_PROJECT_ENVIRONMENT=$RUN/telemetry",
+        "uv",
+        "sync",
+        "--locked",
+        "--offline",
+        "--no-editable",
+        "--extra",
+        "telemetry",
+        "--python",
+        "$BASE_PYTHON"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "output_sha256": "fbace2bba1bf5ddfa6c4b10f0b4f40539a51e8c2d5dd7a5903750bc0cbbd9b5b"
+    },
+    "v1-and-handoff": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "-v",
+        "test_approval_registry",
+        "test_local_approval"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T19:04:12.064815+00:00",
+      "output_bytes": 4223,
+      "output_sha256": "b7f5dabb7f07915dd5ce2c0b4a874a0c459fb44213257d1593dab3195b63e1d2",
+      "started_utc": "2026-11-30T19:04:11.700402+00:00"
+    }
+  },
+  "tool_versions": {
+    "Python": "Python 3.11.11",
+    "bandit": "bandit 1.8.6",
+    "ruff": "ruff 0.15.20",
+    "uv": "uv 0.12.13 (Homebrew 2026-09-10 aarch64-apple-darwin)"
+  }
+}

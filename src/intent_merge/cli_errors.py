@@ -4,7 +4,7 @@ import sqlite3
 import subprocess
 import sys
 
-from .github import CheckPublicationUnconfirmed
+from .github import CheckPublicationUnconfirmed, GitHubObservationError, PublicationObservationError
 from .policy_schema import InvalidConfiguration
 
 
@@ -52,7 +52,12 @@ def failure(command, exc, *, remote_write_possible=False):
         'reason': code,
         'remote_state': 'NOT_CONFIRMED' if remote_write_possible else 'NOT_ASSESSED',
     }
-    if isinstance(exc, CheckPublicationUnconfirmed):
+    if isinstance(exc, PublicationObservationError):
+        result.update(reason=exc.reason, remote_state='NOT_ASSESSED', publication_attempted=False)
+    elif command == 'github-preflight' and remote_write_possible and isinstance(exc, GitHubObservationError):
+        result.update(reason='publication_observation_unavailable', remote_state='NOT_ASSESSED',
+                      publication_attempted=False)
+    elif isinstance(exc, CheckPublicationUnconfirmed):
         result['remote_state'] = 'NOT_CONFIRMED'
         result['publication'] = exc.correlation
     return result

@@ -1,0 +1,754 @@
+{
+  "base_environment": "Only PATH, HOME, TMPDIR, LANG, LC_ALL inherited when set. Per-process overrides appear below.",
+  "environments": {
+    "minimal": {
+      "executable": "$RUN/minimal/bin/python",
+      "installed": {
+        "cffi": "2.1.1",
+        "cryptography": "50.0.2",
+        "intent-to-merge-governance": "2.0.0rc1",
+        "pycparser": "3.12"
+      },
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "python": "3.11.11 (main, Dec  3 2024, 17:20:40) [Clang 16.0.0 (clang-1600.0.26.4)]"
+    },
+    "telemetry": {
+      "executable": "$RUN/telemetry/bin/python",
+      "installed": {
+        "cffi": "2.1.1",
+        "cryptography": "50.0.2",
+        "intent-to-merge-governance": "2.0.0rc1",
+        "opentelemetry-api": "1.45.2",
+        "opentelemetry-sdk": "1.45.2",
+        "opentelemetry-semantic-conventions": "0.66b2",
+        "pycparser": "3.12",
+        "typing-extensions": "4.16.0"
+      },
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "python": "3.11.11 (main, Dec  3 2024, 17:20:40) [Clang 16.0.0 (clang-1600.0.26.4)]"
+    }
+  },
+  "historical_output_sha256": {
+    "examples/amgb-v1/report.html": "00ee7b67306430882fea2a6e033cf8e06e11e0e10676c242a9dd0b4454fa14f0",
+    "examples/amgb-v1/report.json": "66e1391aa4f3721ce41fcc96ccd81b1eca800404c3a43debd9b2c82b48b9f907",
+    "examples/amgb-v1/scenario-matrix.csv": "7ea06f34f05b71d66217d568507f00a8721de089b289e240a71dca4b5925323f",
+    "examples/amgb-v1/strategies.csv": "30f45611fa96f60a693f1d89ef0c1596855fbf7dd71f2c37f65111c0be832bde",
+    "examples/operational-v1/report.html": "cbaf96f9bd9dd8cb1682ea625719c292caa85430ef4984e41c46cecdf0a0ae8b",
+    "examples/operational-v1/report.json": "d6fc3aed6139cf25e2640ddb75189e44519f15d892741ef59b111e0ee57f6be9"
+  },
+  "path_aliases": {
+    "$BANDIT": "cached Bandit 1.8.6 executable",
+    "$RUN": "qualification scratch root",
+    "$WORKTREE": "RC2 Git checkout"
+  },
+  "profile": "itm-local-execution-index-v1",
+  "raw_evidence": {
+    "manifest_sha256": "e4332696132176222fe019a2573ca504ea6374e0fe6d3115e4795b25d580e39f",
+    "storage": "ignored worktree results/rc2-increment-02b-final-qualification/"
+  },
+  "records": {
+    "bandit": {
+      "argv": [
+        "$BANDIT",
+        "-r",
+        "src",
+        "scripts",
+        "-f",
+        "json",
+        "-o",
+        "$RUN/fresh-bandit.json"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 1,
+      "finished_utc": "2026-11-29T22:29:02.938586+00:00",
+      "output_sha256": "05a945df5f685a2e87fd30f95a9f09ec18d80fd084533f8f5f056ca266d2f47e",
+      "started_utc": "2026-11-29T22:29:00.199686+00:00"
+    },
+    "bandit-version": {
+      "argv": [
+        "$BANDIT",
+        "--version"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:30:25.746020+00:00",
+      "output_sha256": "a42576b85ed3c7cde03f6f1055c6f617f577ff956476e1359763b68e6a90e0a9",
+      "started_utc": "2026-11-29T22:30:25.132824+00:00"
+    },
+    "baseline": {
+      "argv": [
+        "python3",
+        "$RUN/verify.py",
+        "baseline"
+      ],
+      "cwd": "$WORKTREE",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:30:29.547906+00:00",
+      "output_sha256": "10c938e0b9cee4a543d8058d8bbcebe38e1eebbc2e3b37bdc113d3a0c722511d",
+      "started_utc": "2026-11-29T22:30:17.144279+00:00"
+    },
+    "baseline-signatures": {
+      "argv": [
+        "git",
+        "verify-commit",
+        "HEAD",
+        "HEAD^",
+        "HEAD^^"
+      ],
+      "cwd": "$WORKTREE",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:29:08.367441+00:00",
+      "output_sha256": "0e5a89d83fda4859e92488218ca82dcd7d045449cc963459e0d142757ff9d777",
+      "started_utc": "2026-11-29T22:29:08.312734+00:00"
+    },
+    "classifier-after": {
+      "argv": [
+        "$RUN/minimal/bin/python",
+        "scripts/review_bandit.py",
+        "--report",
+        "$RUN/fresh-bandit.json"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:30:40.674244+00:00",
+      "output_sha256": "68062546839a12425f78851f16e35afcc682363a507d746f33103eacb7a4660b",
+      "started_utc": "2026-11-29T22:30:40.248152+00:00"
+    },
+    "classifier-before": {
+      "argv": [
+        "$WORKTREE/.venv/bin/python",
+        "scripts/review_bandit.py",
+        "--report",
+        "$RUN/fresh-bandit.json"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 2,
+      "finished_utc": "2026-11-29T22:30:25.445901+00:00",
+      "output_sha256": "a0aa5ef1e66578ec2edc333fd85515d36faaa3d53bb9eb04c0ba9c8027689636",
+      "started_utc": "2026-11-29T22:30:25.130530+00:00"
+    },
+    "collection-recovery-fixture": {
+      "argv": [
+        "$RUN/minimal/bin/python",
+        "-m",
+        "unittest",
+        "test_check_collection",
+        "test_changeset_recovery",
+        "test_qualification_metadata.QualificationMetadataTests.test_generated_qualification_reports_use_the_project_version"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "ITM_REQUIRE_TELEMETRY": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "$RUN/candidate/src:$RUN/candidate/tests",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:31:18.352122+00:00",
+      "output_sha256": "e1e2776bb3d421d8e9eca52e3c767e7dac8f4c4f0aea79943639aa74430f0c38",
+      "started_utc": "2026-11-29T22:30:40.248633+00:00",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 19,
+        "skipped": 0,
+        "total": 19
+      }
+    },
+    "exact-source": {
+      "argv": [
+        "$RUN/minimal/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_final_release"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "ITM_REQUIRE_TELEMETRY": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "$RUN/candidate/src:$RUN/candidate/tests",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:30:41.892654+00:00",
+      "output_sha256": "3ebbaaa71cddce594e2875eb9693a9245564d52b5ac0e13d465d7b56b5e10feb",
+      "started_utc": "2026-11-29T22:30:40.248413+00:00",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 8,
+        "skipped": 0,
+        "total": 8
+      }
+    },
+    "focused": {
+      "argv": [
+        "$WORKTREE/.venv/bin/python",
+        "-m",
+        "unittest",
+        "test_publication_observation",
+        "test_publication_contract",
+        "test_publication_lifecycle",
+        "test_operational",
+        "test_hardening",
+        "test_integration_v05",
+        "test_cli_failure_contract"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "ITM_REQUIRE_TELEMETRY": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "$RUN/candidate/src:$RUN/candidate/tests",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:29:14.704800+00:00",
+      "output_sha256": "33c7dd787d55d40ea5dec6a129305b2a5c258a4d538500fed62a97920b61c648",
+      "started_utc": "2026-11-29T22:29:00.196511+00:00",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 142,
+        "skipped": 0,
+        "total": 142
+      }
+    },
+    "footprint": {
+      "argv": [
+        "python3",
+        "$RUN/footprint.py"
+      ],
+      "cwd": "$WORKTREE",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:31:04.895409+00:00",
+      "output_sha256": "4e667b4be25cd7bb8ddffc63047580908586c0bbbf915b327f0f17798d8130fb",
+      "started_utc": "2026-11-29T22:31:03.397247+00:00"
+    },
+    "fresh-candidate-pins": {
+      "argv": [
+        "python3",
+        "$RUN/post-renewal-pins.py"
+      ],
+      "cwd": "$WORKTREE",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:33:06.695642+00:00",
+      "output_sha256": "e7f1cf5ebd160fdcd6a649e687e18eacf6024584de8f03d4a1fa38b0f155c9ce",
+      "started_utc": "2026-11-29T22:33:04.905830+00:00"
+    },
+    "frozen-tag-signature": {
+      "argv": [
+        "git",
+        "verify-tag",
+        "v2.0.0-rc.1"
+      ],
+      "cwd": "$WORKTREE",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:29:06.485114+00:00",
+      "output_sha256": "7400d5ce1e73a4f9848d6fa228730ab65d1e0cc1cfd1553c3b748d598e235d54",
+      "started_utc": "2026-11-29T22:29:06.415089+00:00"
+    },
+    "historical-amgb": {
+      "argv": [
+        "$WORKTREE/.venv/bin/python",
+        "-m",
+        "intent_merge.cli",
+        "benchmark-replay",
+        "--profile",
+        "historical-v1",
+        "--bundles",
+        "examples/amgb-v1/bundles",
+        "--public-key",
+        "examples/amgb-v1/signer.pub",
+        "--output",
+        "$RUN/amgb-replay"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "ITM_REQUIRE_TELEMETRY": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "$RUN/candidate/src:$RUN/candidate/tests",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:29:02.341585+00:00",
+      "output_sha256": "4108961bea2811b16785b0f3c79e8e17cb6066cdbb855abbb89c98ef82f387ba",
+      "started_utc": "2026-11-29T22:29:00.194324+00:00"
+    },
+    "historical-bytes": {
+      "argv": [
+        "python3",
+        "$RUN/verify-historical.py"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:29:14.175371+00:00",
+      "output_sha256": "0413fc928bd78519f777eebe0579ccfdb7ee488526380e1b8a22754c0cadec56",
+      "started_utc": "2026-11-29T22:29:14.115615+00:00"
+    },
+    "historical-integrated": {
+      "argv": [
+        "$WORKTREE/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_application_evidence.py",
+        "-k",
+        "frozen_integrated",
+        "-v"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "ITM_REQUIRE_TELEMETRY": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "$RUN/candidate/src:$RUN/candidate/tests",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:29:02.431451+00:00",
+      "output_sha256": "67f2a1b991a77be785ba36cb270dbfdcefb41aede7a2d1af2e406039054eda27",
+      "started_utc": "2026-11-29T22:29:00.199466+00:00",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 2,
+        "skipped": 0,
+        "total": 2
+      }
+    },
+    "historical-operational": {
+      "argv": [
+        "$WORKTREE/.venv/bin/python",
+        "scripts/operational_demo.py",
+        "--out",
+        "$RUN/operational-replay"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "ITM_REQUIRE_TELEMETRY": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "$RUN/candidate/src:$RUN/candidate/tests",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:29:00.624438+00:00",
+      "output_sha256": "d6fc3aed6139cf25e2640ddb75189e44519f15d892741ef59b111e0ee57f6be9",
+      "started_utc": "2026-11-29T22:29:00.201239+00:00"
+    },
+    "historical-pay": {
+      "argv": [
+        "$WORKTREE/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_audit_consistency.py",
+        "-k",
+        "historical_verification",
+        "-v"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "ITM_REQUIRE_TELEMETRY": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "$RUN/candidate/src:$RUN/candidate/tests",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:29:04.020631+00:00",
+      "output_sha256": "357ed596512b98859f98ec9e18d3c41d961677293f51adcf2c25ee39bb3f7607",
+      "started_utc": "2026-11-29T22:29:00.195535+00:00",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 1,
+        "skipped": 0,
+        "total": 1
+      }
+    },
+    "minimal-environment": {
+      "argv": [
+        "$RUN/minimal/bin/python",
+        "$RUN/environment.py",
+        "minimal"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:31:13.025723+00:00",
+      "output_sha256": "f4234f012a20a0a33d7b738d592585f1eda6e92f65d98f30782868e29f423a29",
+      "started_utc": "2026-11-29T22:31:12.698979+00:00"
+    },
+    "minimal-full": {
+      "argv": [
+        "$RUN/minimal/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "ITM_REQUIRE_TELEMETRY": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "$RUN/candidate/src:$RUN/candidate/tests",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:34:01.387607+00:00",
+      "output_sha256": "04d116a894fa747a6195434d95227a304977faa6d1cdab466e952d218889235a",
+      "started_utc": "2026-11-29T22:30:40.248052+00:00",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 486,
+        "skipped": 1,
+        "total": 487
+      }
+    },
+    "minimal-sync": {
+      "argv": [
+        "env",
+        "UV_PROJECT_ENVIRONMENT=$RUN/minimal",
+        "/opt/homebrew/bin/uv",
+        "sync",
+        "--locked",
+        "--offline",
+        "--no-editable",
+        "--python",
+        "$WORKTREE/.venv/bin/python",
+        "--cache-dir",
+        "$RUN/uv-cache"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:29:20.135852+00:00",
+      "output_sha256": "3c5653c14a55b51ed4cdd14249ec7e2c009a374aa7e278f43d63b635e3bd817c",
+      "started_utc": "2026-11-29T22:29:18.913425+00:00"
+    },
+    "offline-lock": {
+      "argv": [
+        "/opt/homebrew/bin/uv",
+        "lock",
+        "--check",
+        "--offline",
+        "--python",
+        "$WORKTREE/.venv/bin/python",
+        "--cache-dir",
+        "$RUN/uv-cache"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:29:19.087755+00:00",
+      "output_sha256": "ed196e7f8510533d7d676133c54c104f1698d0e851f8b47b4265f5c8d90343e2",
+      "started_utc": "2026-11-29T22:29:18.913736+00:00"
+    },
+    "ruff-version": {
+      "argv": [
+        "ruff",
+        "--version"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:31:29.205011+00:00",
+      "output_sha256": "e0e37667a252ab16dddbc2a8150fd1abbfc885e09ac849d203b6af58e011adae",
+      "started_utc": "2026-11-29T22:31:28.871129+00:00"
+    },
+    "scoped-ruff": {
+      "argv": [
+        "ruff",
+        "check",
+        "--no-cache",
+        "--select",
+        "F821,F822,F823",
+        "scripts/integrated_runtime.py",
+        "scripts/rc1_validate.py",
+        "scripts/rc2_functional_study.py",
+        "scripts/review_bandit.py",
+        "src/intent_merge/_recorded_policy.py",
+        "src/intent_merge/application.py",
+        "src/intent_merge/application_worker.py",
+        "src/intent_merge/cli_errors.py",
+        "src/intent_merge/core.py",
+        "src/intent_merge/evidence_profile.py",
+        "src/intent_merge/finding_disposition.py",
+        "src/intent_merge/github.py",
+        "src/intent_merge/hardening.py",
+        "src/intent_merge/integrated.py",
+        "src/intent_merge/live_benchmark.py",
+        "src/intent_merge/operational.py",
+        "src/intent_merge/ops_cli.py",
+        "src/intent_merge/replay.py",
+        "src/intent_merge/runner.py",
+        "src/intent_merge/secure_executor.py",
+        "tests/test_application_evidence.py",
+        "tests/test_approval_v2.py",
+        "tests/test_audit_consistency.py",
+        "tests/test_exact_payment_candidate.py",
+        "tests/test_final_release.py",
+        "tests/test_finding_disposition.py",
+        "tests/test_hardening.py",
+        "tests/test_operational.py",
+        "tests/test_publication_lifecycle.py",
+        "tests/test_publication_observation.py"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:31:13.448021+00:00",
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "started_utc": "2026-11-29T22:31:12.820703+00:00"
+    },
+    "source-reconciliation": {
+      "argv": [
+        "python3",
+        "$RUN/verify.py",
+        "reconcile"
+      ],
+      "cwd": "$WORKTREE",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:30:33.162950+00:00",
+      "output_sha256": "5634d187cbe4ea7334d0804cd1fdff6dddda1e646aaafa64df6038148797f4de",
+      "started_utc": "2026-11-29T22:30:31.540879+00:00"
+    },
+    "telemetry-environment": {
+      "argv": [
+        "$RUN/telemetry/bin/python",
+        "$RUN/environment.py",
+        "telemetry"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 1,
+      "finished_utc": "2026-11-29T22:31:13.053678+00:00",
+      "output_sha256": "305b0b2e6fcb60bc7708ae5e0988c1c182c61a8f6950330bf0efe0f15af41e38",
+      "started_utc": "2026-11-29T22:31:12.703109+00:00"
+    },
+    "telemetry-environment-verified": {
+      "argv": [
+        "$RUN/telemetry/bin/python",
+        "$RUN/environment.py",
+        "telemetry"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:31:29.187664+00:00",
+      "output_sha256": "4b8bbe3ee41bcfddf9bc4d08864ca329dd224c44622c1940a18252052978e930",
+      "started_utc": "2026-11-29T22:31:28.919812+00:00"
+    },
+    "telemetry-full": {
+      "argv": [
+        "$RUN/telemetry/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "ITM_REQUIRE_TELEMETRY": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONPATH": "$RUN/candidate/src:$RUN/candidate/tests",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:34:01.388015+00:00",
+      "output_sha256": "ac0b8a3f0680dd80a621d43b5cf18242391b9d180bd836ee24e3a1f6e9aca796",
+      "started_utc": "2026-11-29T22:30:40.248393+00:00",
+      "tests": {
+        "errors": 0,
+        "failures": 0,
+        "passed": 487,
+        "skipped": 0,
+        "total": 487
+      }
+    },
+    "telemetry-sync": {
+      "argv": [
+        "env",
+        "UV_PROJECT_ENVIRONMENT=$RUN/telemetry",
+        "/opt/homebrew/bin/uv",
+        "sync",
+        "--locked",
+        "--offline",
+        "--no-editable",
+        "--extra",
+        "telemetry",
+        "--python",
+        "$WORKTREE/.venv/bin/python",
+        "--cache-dir",
+        "$RUN/uv-cache"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:29:20.167328+00:00",
+      "output_sha256": "4faa455e73f87dbb076c1ee8a94bafd5b1ca97404d8bfdb15d5f5f08e46d831e",
+      "started_utc": "2026-11-29T22:29:18.913420+00:00"
+    },
+    "uv-version": {
+      "argv": [
+        "uv",
+        "--version"
+      ],
+      "cwd": "$RUN/candidate",
+      "environment_overrides": {
+        "GIT_OPTIONAL_LOCKS": "0",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "TZ": "UTC"
+      },
+      "exit_code": 0,
+      "finished_utc": "2026-11-29T22:31:29.394727+00:00",
+      "output_sha256": "ba9d3ad9982b4d5b393f31bc322240a6fcd8ba5dcd7a87ec083857065c517f22",
+      "started_utc": "2026-11-29T22:31:29.313235+00:00"
+    }
+  },
+  "scanner_counts": {
+    "changed_pins": 0,
+    "errors": 0,
+    "findings": 59,
+    "missing_anchors": 0,
+    "unmatched": 0
+  },
+  "tool_versions": {
+    "bandit": "bandit 1.8.6\n  python version = 3.11.11 (main, Dec  3 2024, 17:20:40) [Clang 16.0.0 (clang-1600.0.26.4)]",
+    "ruff": "ruff 0.15.20",
+    "uv": "uv 0.12.13 (Homebrew 2026-09-10 aarch64-apple-darwin)"
+  }
+}

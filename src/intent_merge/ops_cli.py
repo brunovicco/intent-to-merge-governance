@@ -90,7 +90,7 @@ def main():
                         if args.trace_console:
                             provider = telemetry_provider(sys.stderr)
                             tracer = provider.get_tracer('intent-merge.operational')
-                        try:result=work_once(j,client,policy,args.assertions,serialization.load_pem_public_key(args.verifier_key.read_bytes()),app_id=args.app_id,installation_id=args.installation,tracer=tracer,publish=args.publish,gate_fn=partial(strict_gate,receipt_dir=args.receipts,control_trust=control_trust))
+                        try:result=work_once(j,client,policy,args.assertions,serialization.load_pem_public_key(args.verifier_key.read_bytes()),app_id=args.app_id,installation_id=args.installation,tracer=tracer,publish=args.publish,gate_fn=partial(strict_gate,receipt_dir=args.receipts,control_trust=control_trust,for_publication=args.publish))
                         finally:
                             if provider:provider.shutdown()
             finally:j.close()

@@ -1,0 +1,79 @@
+{
+  "accepted_residual_limitations": [
+    "B102 at exact reviewed source for trusted repository-owned fixtures",
+    "backend-specific lifecycle differences",
+    "unqualified local and Docker parity",
+    "shared-interpreter observation",
+    "11 curated configurations and zero held-out cases",
+    "historical study provenance",
+    "declared-function coverage",
+    "outstanding informational maintainability and reproducibility observations"
+  ],
+  "applied_amendment": {
+    "path": "docs/rc2-increment-01-qualification/applied-source-review-amendment.json",
+    "sha256": "545b56eda6a72df6e244e6e06e804fd54be540162aca2326fd00efe4f203ee1f"
+  },
+  "candidate": "RC2 Increment 01 Candidate 02",
+  "candidate_identity": {
+    "candidate_01_to_final_patch_sha256": "0e9816ce04e41ee8ff86c48cc615a15497875b94b265f36a388e6ce459efff8e",
+    "head": "3498db8c0ccb7dc5a677901de59a90c906ce1a19",
+    "head_tree": "530dce3a4a3cada3e8dd0c0531e5d27bacf38692",
+    "local_origin_main": "3498db8c0ccb7dc5a677901de59a90c906ce1a19",
+    "lockfile_sha256": "b11e45b22e76a6f6f2ac058f62762a6d4777bb76bf835279910d735afdae7709",
+    "original_amendment_sha256": "913018edc931d7ed7e8eb8762b532d9fceeb0caef369bb4c26828376901042e2",
+    "reviewed_subset_inventory_files": 731,
+    "reviewed_subset_inventory_sha256": "ef526e389d6fa71e718a56509cb23a2393a0d8701aa538f16fbd7d54e9e59c67",
+    "source_inventory_files": 732,
+    "source_inventory_sha256": "a7e9adacdffb422df61c1413229dbf971b45f3b16654eead774084be1eff9ce5",
+    "status_sha256": "d4dcf4ad6c35c95ef9fae5dcb121094ea3b713d1fe4fa57270d84c60246da2c2"
+  },
+  "cryptographic_signature": null,
+  "decision": "ACCEPT_WITH_EXPLICIT_RESIDUAL_LIMITATIONS",
+  "decision_source": "Maintainer instruction authorizing exact-source renewal and local qualification",
+  "development_bandit_baseline": {
+    "path": "docs/rc2-increment-01-bandit-review.json",
+    "sha256": "c8646d1e7eae65dd1cff0c8ede75ef629ed30426581a436e103094d282cc7ffd"
+  },
+  "dispositions": {
+    "F-01": "PARTIALLY_REMEDIATED",
+    "F-02": "REMEDIATED_WITHIN_TESTED_SCOPE"
+  },
+  "independent_review_01": "itm-rc2-increment-01-independent-review-01",
+  "independent_review_01_archive": {
+    "path": "results/itm-rc2-increment-01-independent-review-01.zip",
+    "sha256": "833d2b83d5dd5af75c2d7ffd10105eaefccd3de8b957e5b8b576afb4971b309b"
+  },
+  "independent_review_02": {
+    "path": "results/rc2-increment-01-maintainer-decision/independent-review-02-transcript-excerpt.md",
+    "sha256": "d065a62a179cc5bcde568e849c1b9d039742b21d5c0b8964bbc5df9efcdc6a60"
+  },
+  "integration_authorized": false,
+  "merge_authority": false,
+  "production_ready": false,
+  "profile": "itm-rc2-increment-01-maintainer-decision-v1",
+  "proposal": {
+    "path": "results/rc2-increment-01-maintainer-decision/proposed-source-review-amendment.json",
+    "sha256": "440b92c8169e21daa8f21cb80bd2717aba69cc9aa87ec3910ed0e058eaf686f8"
+  },
+  "publication_ready": false,
+  "qualification_record_changes": [
+    {
+      "path": "scripts/review_bandit.py",
+      "sha256": "f9f2adda072ab093cf8b1ae51913347d622d5ff73186ff2cb7dff778f01551b3"
+    },
+    {
+      "path": "tests/test_final_release.py",
+      "sha256": "d28b534949b1a9997900175e458fffab748231f5295e4e53e35915c2bab3ed89"
+    }
+  ],
+  "supporting_evidence": {
+    "fresh_pre_renewal_bandit": {
+      "path": "results/rc2-increment-01-post-renewal/bandit-pre-renewal.json",
+      "sha256": "42a01f97fa873ed7f1d56d53d8391f89ebb12999dde339b9eea2368db82fff5f"
+    },
+    "verification": {
+      "path": "results/rc2-increment-01-post-renewal/authorized-candidate-verification.json",
+      "sha256": "ac4ee07e3961eeac026366048b665c8d5f79af2af06bcae6ee67d4a0a0a9378c"
+    }
+  }
+}

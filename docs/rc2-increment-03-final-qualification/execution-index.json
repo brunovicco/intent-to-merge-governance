@@ -1,0 +1,331 @@
+{
+  "base_environment": {
+    "GIT_OPTIONAL_LOCKS": "0",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONPATH": "tests for unittest selections run from the candidate root",
+    "TZ": "UTC"
+  },
+  "notes": [
+    "A first attempt ran both full suites concurrently. Both exited 0 and both logs report an identical duration, which was not explained. The recorded results come from the later serial runs. The first-attempt logs are retained.",
+    "A first focused run from the tests directory failed one relative-path test because of the working directory. It was rerun from the candidate root. The retained execution records are the passing runs."
+  ],
+  "path_aliases": {
+    "$BANDIT": "cached Bandit 1.8.6 executable (CPython 3.11.11)",
+    "$BASE_PYTHON": "CPython 3.11.11 base interpreter",
+    "$CANDIDATE": "clean export of the Increment 03 candidate tree",
+    "$RC1_EXPORT": "git archive export of frozen RC1",
+    "$RUN": "qualification scratch root"
+  },
+  "profile": "itm-local-execution-index-v1",
+  "raw_evidence": {
+    "checksum_set_sha256": "319079e194249560b9a2861e6cd0f4eaa20859386d049bdbd3bcb6517c7cdeb1",
+    "storage": "controlled retention package increment-03-qualification"
+  },
+  "records": {
+    "bandit": {
+      "argv": [
+        "$BANDIT",
+        "-r",
+        "src",
+        "scripts",
+        "-f",
+        "json",
+        "-o",
+        "$RUN/fresh-bandit.json"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 1,
+      "note": "Exit 1 accompanies findings. 59 findings and zero scanner errors.",
+      "output_sha256": "c9ba0d98eb3ecc0a5c56e406276ded83d3afa2049ef9bc524b9789a3d850e556"
+    },
+    "classifier": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "scripts/review_bandit.py",
+        "--report",
+        "docs/rc2-increment-03-final-qualification/fresh-bandit.json"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T15:44:38.390585+00:00",
+      "output_sha256": "68062546839a12425f78851f16e35afcc682363a507d746f33103eacb7a4660b",
+      "started_utc": "2026-11-30T15:44:38.301350+00:00"
+    },
+    "collection-metadata": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "test_check_collection",
+        "test_changeset_recovery",
+        "test_qualification_metadata"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T15:44:35.357678+00:00",
+      "output_sha256": "b4fc328f60a98025669383e5f10c2f9a3ec54d7dc2cc768d312cdcf0d24cc561",
+      "started_utc": "2026-11-30T15:44:12.510257+00:00"
+    },
+    "exact-source": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "-v",
+        "test_final_release"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T15:44:12.509755+00:00",
+      "output_sha256": "d601664f0a0a52be71f350f6e4c18b03aab6bccb346ded151cec53ebba03e3a0",
+      "started_utc": "2026-11-30T15:44:12.176325+00:00"
+    },
+    "focused": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "-v",
+        "test_approval_registry",
+        "test_approval_v2",
+        "test_audit_consistency",
+        "test_bundle",
+        "test_cli_failure_contract",
+        "test_local_approval",
+        "test_rc2",
+        "test_rc5"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T15:44:11.875864+00:00",
+      "output_sha256": "9d4217a20b0abb87a3658f938efca44b26dc5a2ee5810664764809987eea50d3",
+      "started_utc": "2026-11-30T15:43:35.096791+00:00"
+    },
+    "frozen-pay-audit-current": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "intent_merge.cli",
+        "audit",
+        "--out",
+        "$RUN/rc1out",
+        "--anchor",
+        "$RUN/rc1out/anchor.json",
+        "--trust",
+        "$RUN/rc1out/demo-trust.json",
+        "--profile",
+        "current"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 1,
+      "output_sha256": "328ccf3af8dce1c9c2e8c7dd8f3274543e3a8ac3116c65199763b5c01cfdd45f"
+    },
+    "frozen-pay-audit-historical-rc1": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "intent_merge.cli",
+        "audit",
+        "--out",
+        "$RUN/rc1out",
+        "--anchor",
+        "$RUN/rc1out/anchor.json",
+        "--trust",
+        "$RUN/rc1out/demo-trust.json",
+        "--profile",
+        "historical-rc1"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "output_sha256": "baf4591d3026a730ec2cca0298ad7b0eee6a2e9d1f11c0c2adc8e3e119f5e33e"
+    },
+    "frozen-pay-fixture": {
+      "argv": [
+        "python3",
+        "-m",
+        "intent_merge.cli",
+        "demo",
+        "--scenario",
+        "happy",
+        "--out",
+        "$RUN/rc1out"
+      ],
+      "cwd": "$RC1_EXPORT",
+      "exit_code": 0,
+      "note": "Frozen RC1 commit exported with git archive. Fresh synthetic fixture."
+    },
+    "handoff": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "-v",
+        "test_local_approval"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T15:44:12.175761+00:00",
+      "output_sha256": "9546515c75ef2a5e1bee2f9962bc37b205fff6a1df3133b962b92f1c8593667d",
+      "started_utc": "2026-11-30T15:44:11.877051+00:00"
+    },
+    "historical-amgb": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "intent_merge.cli",
+        "benchmark-replay",
+        "--profile",
+        "historical-v1",
+        "--bundles",
+        "examples/amgb-v1/bundles",
+        "--public-key",
+        "examples/amgb-v1/signer.pub",
+        "--output",
+        "$RUN/execution/amgb-replay"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T15:44:39.122295+00:00",
+      "output_sha256": "4108961bea2811b16785b0f3c79e8e17cb6066cdbb855abbb89c98ef82f387ba",
+      "started_utc": "2026-11-30T15:44:38.395313+00:00"
+    },
+    "historical-integrated": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "test_application_evidence.ApplicationEvidenceTests.test_frozen_integrated_receipt_explicit_replay",
+        "test_application_evidence.ApplicationEvidenceTests.test_frozen_integrated_replay_cli_profile"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T15:44:38.300708+00:00",
+      "output_sha256": "856d3e6c19c3d64ab4c6110f552a1143c242519bf5df515a412cf547eb32ce44",
+      "started_utc": "2026-11-30T15:44:37.073482+00:00"
+    },
+    "historical-operational": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "scripts/operational_demo.py",
+        "--out",
+        "$RUN/execution/operational-replay"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T15:44:39.300033+00:00",
+      "output_sha256": "d6fc3aed6139cf25e2640ddb75189e44519f15d892741ef59b111e0ee57f6be9",
+      "started_utc": "2026-11-30T15:44:39.123127+00:00"
+    },
+    "historical-pay": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "test_audit_consistency.SemanticEvidenceTests.test_historical_verification_is_explicit"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T15:44:37.072902+00:00",
+      "output_sha256": "939b20d5d7f31c9bcefb03159cfa2d1b954d82eaf098e72df96526184b12b5f6",
+      "started_utc": "2026-11-30T15:44:35.358296+00:00"
+    },
+    "minimal-full": {
+      "argv": [
+        "$MINIMAL_PYTHON",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "cwd": "$CANDIDATE",
+      "execution": "serial",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T15:39:44Z",
+      "output_sha256": "043fbbd72006b52b98ca794d9b97b1c6caaf8b0726b4b107872dc6f5f1a8c14c",
+      "started_utc": "2026-11-30T15:37:12Z"
+    },
+    "minimal-sync": {
+      "argv": [
+        "env",
+        "UV_PROJECT_ENVIRONMENT=$RUN/minimal",
+        "uv",
+        "sync",
+        "--locked",
+        "--offline",
+        "--no-editable",
+        "--python",
+        "$BASE_PYTHON"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "output_sha256": "f96789b8e1e60b40f16c6f01e085eb2b7c7995852b20dc3c72472e44c8979892"
+    },
+    "offline-lock": {
+      "argv": [
+        "uv",
+        "lock",
+        "--check",
+        "--offline",
+        "--python",
+        "$BASE_PYTHON"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0
+    },
+    "scoped-ruff": {
+      "argv": [
+        "ruff",
+        "check",
+        "--no-cache",
+        "--select",
+        "F821,F822,F823",
+        "<32 paths in execution/ruff-paths.txt>"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "telemetry-full": {
+      "argv": [
+        "$TELEMETRY_PYTHON",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "cwd": "$CANDIDATE",
+      "execution": "serial",
+      "exit_code": 0,
+      "finished_utc": "2026-11-30T15:42:15Z",
+      "output_sha256": "df54178e91722c62c011034d4ae395173a6cdb1988162d004bce61276abdb1e0",
+      "started_utc": "2026-11-30T15:39:44Z"
+    },
+    "telemetry-sync": {
+      "argv": [
+        "env",
+        "UV_PROJECT_ENVIRONMENT=$RUN/telemetry",
+        "uv",
+        "sync",
+        "--locked",
+        "--offline",
+        "--no-editable",
+        "--extra",
+        "telemetry",
+        "--python",
+        "$BASE_PYTHON"
+      ],
+      "cwd": "$CANDIDATE",
+      "exit_code": 0,
+      "output_sha256": "5a6efc957cd276eea22b1420d034c93e86744e7e29e058aa4b500117108a39ea"
+    }
+  },
+  "tool_versions": {
+    "Python": "Python 3.11.11",
+    "bandit": "bandit 1.8.6",
+    "ruff": "ruff 0.15.20",
+    "uv": "uv 0.12.13 (Homebrew 2026-09-10 aarch64-apple-darwin)"
+  }
+}

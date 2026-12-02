@@ -1,0 +1,144 @@
+{
+  "profile": "itm-source-review-amendment-rc2-increment-02-v1",
+  "status": "PROPOSED_NOT_APPLIED",
+  "scope": "ADR 0003 F-05 candidate exact-source pin renewal",
+  "base_commit": "3498db8c0ccb7dc5a677901de59a90c906ce1a19",
+  "active_baseline": {
+    "path": "docs/rc2-increment-01-bandit-review.json",
+    "sha256": "c665db0cab5c03be818e9b1847b9b0f2789a0152db1b04a48ee9a0f7ad4fc3ec"
+  },
+  "source_inventory_changes": [
+    {
+      "path": "src/intent_merge/_recorded_policy.py",
+      "previous_sha256": null,
+      "proposed_sha256": "d562bd4be1137c1d20bfc96e6dcd28456f76c95cb435b09206d2c3fca73de039",
+      "action": "add"
+    },
+    {
+      "path": "src/intent_merge/core.py",
+      "previous_sha256": "a2842c80e82f67608a95ac9ccdc0286ae662eab0a63ebb205e4586047e2b29f9",
+      "proposed_sha256": "e8a1b46716425b6de523eeadded47365bd283092c59023bcacd17b928b25f9c6",
+      "action": "replace"
+    },
+    {
+      "path": "src/intent_merge/replay.py",
+      "previous_sha256": "5cf1aa202675f8701715d611cb377c52803513ec8501690bcebf2c362589baca",
+      "proposed_sha256": "451eca1b119ef95b9232d0c9d69ddd5b56499ae98ca3aa2b01b02a8fb974c7ff",
+      "action": "replace"
+    },
+    {
+      "path": "src/intent_merge/runner.py",
+      "previous_sha256": "94d01cb7eed01c6ef5d92a14d017582482564f0f2099031931a1125fb280a172",
+      "proposed_sha256": "6596db9cb0fb9bf7f9a5c42e936e8d4d0f3d724a75d3fa281d350e9c77f9c227",
+      "action": "replace"
+    },
+    {
+      "path": "tests/test_approval_v2.py",
+      "previous_sha256": "bbbf822806885d25bac02a0e072e55292cf37757a8a86e70e41275a431521e45",
+      "proposed_sha256": "42add1150095fdd7324291f0725adadf035af6c95f1f7ad9afb91116a4585fb6",
+      "action": "replace"
+    },
+    {
+      "path": "tests/test_audit_consistency.py",
+      "previous_sha256": "e9442fb375cad8a1d6970bd4ee5e2453003a1fd4fac5354feaeb95d30e3ddaa9",
+      "proposed_sha256": "5a8941c9644e55558aed7be820b0ab23cc97571c7a9380832a3621423806d154",
+      "action": "replace"
+    }
+  ],
+  "proposed_source_inventory_entries": 97,
+  "proposed_source_inventory_sha256": "8be7c084c78c31481eee9100ff461b5496d529e37b0b1f5786f4dadb4a02aa48",
+  "proposed_anchor_updates": [
+    {
+      "path": "src/intent_merge/runner.py",
+      "rule": "B404",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "existing_disposition": "reviewed_import",
+      "previous_line": 2,
+      "proposed_line": 2,
+      "line_sha256": "7271c91d28337376deffcfba1a3622dc93a776679b344a794d2f03bae9778a7a",
+      "previous_source_sha256": "94d01cb7eed01c6ef5d92a14d017582482564f0f2099031931a1125fb280a172",
+      "proposed_source_sha256": "6596db9cb0fb9bf7f9a5c42e936e8d4d0f3d724a75d3fa281d350e9c77f9c227"
+    },
+    {
+      "path": "src/intent_merge/runner.py",
+      "rule": "B603",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "existing_disposition": "accepted_lab_residual",
+      "previous_line": 47,
+      "proposed_line": 48,
+      "line_sha256": "d4a9463bd8beeaaa36daecdc510922d7b016aeb2cf83d6a502badf7a59337288",
+      "previous_source_sha256": "94d01cb7eed01c6ef5d92a14d017582482564f0f2099031931a1125fb280a172",
+      "proposed_source_sha256": "6596db9cb0fb9bf7f9a5c42e936e8d4d0f3d724a75d3fa281d350e9c77f9c227"
+    },
+    {
+      "path": "src/intent_merge/runner.py",
+      "rule": "B607",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "existing_disposition": "accepted_lab_residual",
+      "previous_line": 47,
+      "proposed_line": 48,
+      "line_sha256": "d4a9463bd8beeaaa36daecdc510922d7b016aeb2cf83d6a502badf7a59337288",
+      "previous_source_sha256": "94d01cb7eed01c6ef5d92a14d017582482564f0f2099031931a1125fb280a172",
+      "proposed_source_sha256": "6596db9cb0fb9bf7f9a5c42e936e8d4d0f3d724a75d3fa281d350e9c77f9c227"
+    },
+    {
+      "path": "src/intent_merge/runner.py",
+      "rule": "B603",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "existing_disposition": "accepted_lab_residual",
+      "previous_line": 101,
+      "proposed_line": 102,
+      "line_sha256": "3677eff0b8d43afe93666b91c7c21a12c26bd8e8ed1ae2eea52dcb4be86287a7",
+      "previous_source_sha256": "94d01cb7eed01c6ef5d92a14d017582482564f0f2099031931a1125fb280a172",
+      "proposed_source_sha256": "6596db9cb0fb9bf7f9a5c42e936e8d4d0f3d724a75d3fa281d350e9c77f9c227"
+    },
+    {
+      "path": "src/intent_merge/runner.py",
+      "rule": "B607",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "existing_disposition": "accepted_lab_residual",
+      "previous_line": 101,
+      "proposed_line": 102,
+      "line_sha256": "3677eff0b8d43afe93666b91c7c21a12c26bd8e8ed1ae2eea52dcb4be86287a7",
+      "previous_source_sha256": "94d01cb7eed01c6ef5d92a14d017582482564f0f2099031931a1125fb280a172",
+      "proposed_source_sha256": "6596db9cb0fb9bf7f9a5c42e936e8d4d0f3d724a75d3fa281d350e9c77f9c227"
+    },
+    {
+      "path": "src/intent_merge/runner.py",
+      "rule": "B603",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "existing_disposition": "accepted_lab_residual",
+      "previous_line": 109,
+      "proposed_line": 110,
+      "line_sha256": "652af281994df4df4bdea9e8bada97fbd6903d359373ca99a8ea0c6927d7b383",
+      "previous_source_sha256": "94d01cb7eed01c6ef5d92a14d017582482564f0f2099031931a1125fb280a172",
+      "proposed_source_sha256": "6596db9cb0fb9bf7f9a5c42e936e8d4d0f3d724a75d3fa281d350e9c77f9c227"
+    },
+    {
+      "path": "src/intent_merge/runner.py",
+      "rule": "B607",
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "existing_disposition": "accepted_lab_residual",
+      "previous_line": 109,
+      "proposed_line": 110,
+      "line_sha256": "652af281994df4df4bdea9e8bada97fbd6903d359373ca99a8ea0c6927d7b383",
+      "previous_source_sha256": "94d01cb7eed01c6ef5d92a14d017582482564f0f2099031931a1125fb280a172",
+      "proposed_source_sha256": "6596db9cb0fb9bf7f9a5c42e936e8d4d0f3d724a75d3fa281d350e9c77f9c227"
+    }
+  ],
+  "provenance": "Candidate and checkpoint byte comparison plus classification of the retained 01B.1 Bandit report.",
+  "candidate_bandit_scan": "NOT_RUN",
+  "exact_source_review": "REVIEW_REQUIRED",
+  "automated_qualification": "REVIEW_REQUIRED",
+  "integration_authorized": false,
+  "publication_ready": false,
+  "production_ready": false,
+  "merge_authority": false
+}

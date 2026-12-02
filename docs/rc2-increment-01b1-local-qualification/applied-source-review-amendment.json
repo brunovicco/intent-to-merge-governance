@@ -1,0 +1,77 @@
+{
+  "profile": "itm-source-review-amendment-rc2-increment-01b1-v1",
+  "status": "APPLIED",
+  "scope": "Two exact source inventory additions for local capture and audit",
+  "base_commit": "3498db8c0ccb7dc5a677901de59a90c906ce1a19",
+  "branch": "hardening/rc2-evidence-qualification",
+  "proposal": {
+    "path": "docs/rc2-increment-01b1-proposed-source-review.json",
+    "sha256": "742a8c12ce5c22554cc3e915551f9329d1b255dc41d82727b0d9859327d5a5d1"
+  },
+  "maintainer_decision": {
+    "path": "docs/rc2-increment-01b1-local-qualification/MAINTAINER-DECISION.md",
+    "sha256": "cfe5a645344064e555ea916bca44204a95e74ef135ee68d9a47fb2e5f17faba9"
+  },
+  "prior_active_baseline": {
+    "path": "docs/rc2-increment-01-bandit-review.json",
+    "sha256": "c8646d1e7eae65dd1cff0c8ede75ef629ed30426581a436e103094d282cc7ffd",
+    "local_evidence": "results/rc2-increment-01b1-local-qualification/preserved/rc2-increment-01-bandit-review.json"
+  },
+  "source_inventory_entries": 96,
+  "source_inventory_sha256": "67916f555cdb6d32e07eba8478f5d2e3cf0062b5c2fc0be806629f24d346c4a1",
+  "inventory_digest_encoding": "UTF-8 sorted-key compact JSON without trailing newline",
+  "source_inventory_additions": [
+    {
+      "path": "src/intent_merge/finding_disposition.py",
+      "change_from_active_baseline": "add",
+      "pre_remediation_sha256": "f1d120345f6d888eb6a4e474b54653213ccc2bf7d2dc46af516bb41b43ba13fc",
+      "proposed_sha256": "f1d120345f6d888eb6a4e474b54653213ccc2bf7d2dc46af516bb41b43ba13fc"
+    },
+    {
+      "path": "tests/test_finding_disposition.py",
+      "change_from_active_baseline": "add",
+      "pre_remediation_sha256": "fb2629c9b89e52af2e9afaa62e2818c7955b67a7d1bee9a2d8e8f7f1c6329290",
+      "proposed_sha256": "e1a87db33497d753f3b1ceaf5b061068facae5b352ebf124cba4d8668790ede6"
+    }
+  ],
+  "file_review": [
+    {
+      "path": "src/intent_merge/finding_disposition.py",
+      "review": "Local source review against ADR and existing regression; included in the pinned scanner scope.",
+      "new_bandit_diagnostics": 0
+    },
+    {
+      "path": "tests/test_finding_disposition.py",
+      "review": "Local source review of the two remediation regressions, exact-byte verification, passing functional tests and scoped pinned Ruff.",
+      "bandit_scope": "OUTSIDE_DOCUMENTED_SCAN_SCOPE"
+    }
+  ],
+  "actual_scanner": {
+    "tool": "Bandit 1.8.6 / CPython 3.11.11",
+    "scope": [
+      "src",
+      "scripts"
+    ],
+    "raw_report": "results/rc2-increment-01b1-local-qualification/bandit.json",
+    "sha256": "44039343c934c8a089e759cc719df8141134c5a02af4bf335344ff60cd3fb74c",
+    "errors": 0,
+    "exit_code": 1,
+    "reviewed": 59,
+    "unresolved": 0,
+    "missing": 0,
+    "historical_report_sha256": "4640b6a26ad55c07f2ce54cafcdfd3f6b893fc39d02f589be36c2ace2c6a29f6"
+  },
+  "synthetic_reconciliation": {
+    "input": "Generated from active anchors",
+    "reviewed": 59,
+    "unresolved": 0,
+    "missing": 0
+  },
+  "existing_finding_records_changed": 0,
+  "new_finding_dispositions": [],
+  "automated_qualification": "REVIEW_REQUIRED",
+  "integration_authorized": false,
+  "publication_ready": false,
+  "production_ready": false,
+  "merge_authority": false
+}
