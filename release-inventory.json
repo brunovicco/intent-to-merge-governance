@@ -15,8 +15,8 @@
       "sha256": "e36d190c92964db93dcf42e37802eea3d204d369ac4eb2bba79f9cd28edf58a5"
     },
     ".github/workflows/security.yml": {
-      "bytes": 16203,
-      "sha256": "5062dd61a0845b64f66018a5c5483741057798c6859dd49afc236d23f386f065"
+      "bytes": 822,
+      "sha256": "cf064a21649ebf4f5e10cf11c7f9da061e150847cf6a8783324ded6b171b859c"
     },
     ".gitignore": {
       "bytes": 214,
@@ -224,7 +224,7 @@
     },
     "docs/rc2-increment-01-bandit-review.json": {
       "bytes": 51507,
-      "sha256": "3d58f34abc2e806be557f53e46bd05e4460d5b66331d43b66d6a159f17b1f35e"
+      "sha256": "434e3de48aae65e194d4e933d883de4294637bd349dea5092a9ab0e85c2fd04c"
     },
     "docs/rc2-increment-01-final-consolidation.md": {
       "bytes": 12012,
@@ -2999,8 +2999,8 @@
       "sha256": "f9f2adda072ab093cf8b1ae51913347d622d5ff73186ff2cb7dff778f01551b3"
     },
     "scripts/review_gitleaks.py": {
-      "bytes": 2127,
-      "sha256": "f308e0dbb578105a09a3250fcc6638646c642ad8bed5e11923bbdcd55a79ed96"
+      "bytes": 7247,
+      "sha256": "f8b06e8edd18819199d86df8b64a5eeed92194ec9f8a4470c5a7557bbc71eec8"
     },
     "scripts/secret_preflight.py": {
       "bytes": 1293,
@@ -3335,8 +3335,8 @@
       "sha256": "519eb239a9353e7d14c881b969bbc0e730e3e40f82acba5841ad7f652f6a7558"
     },
     "tests/test_security_remediation.py": {
-      "bytes": 3005,
-      "sha256": "1c08d1315121b7006a25d564d1eb13a5e5eddfde17644be7b7da40626c125db6"
+      "bytes": 10062,
+      "sha256": "c349f78da028db5b3b691c0ffc2df3cac805d19c5bda7f5746eaf23acdc82788"
     },
     "tests/test_trust_profiles.py": {
       "bytes": 8215,
