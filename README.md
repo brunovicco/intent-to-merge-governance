@@ -14,26 +14,7 @@ ITM is an independent research reference for evaluating whether an exact softwar
 
 ## How it works
 
-```mermaid
-flowchart TD
-    I["Trusted intent, scope and policy"] --> A["Agent proposes a change"]
-    A --> C["Exact Git candidate: base, head, tree"]
-    C --> O["Fixture worker and behavioral oracle"]
-    O --> V{"Evidence admissible?"}
-    V -->|No| B["Block or stop"]
-    V -->|Yes| P["Policy evaluation and scoped approvals"]
-    P --> D{"Policy satisfied?"}
-    D -->|No| B
-    D -->|Yes| R["Scoped decision or lab receipt"]
-    R -.-> G["Separate operational gate and external evidence"]
-    G --> N["Native GitHub enforcement"]
-    classDef stop fill:#a23b42,color:#fff,stroke:#a23b42;
-    classDef evidence fill:#176b70,color:#fff,stroke:#176b70;
-    classDef boundary fill:#354b70,color:#fff,stroke:#354b70;
-    class B stop;
-    class O,V,R evidence;
-    class G,N boundary;
-```
+![Conceptual ITM governance flow: trusted intent, exact Git candidate, behavioral evidence, policy decisions and separate operational enforcement. Negative decisions block execution; lab receipts grant no external authorization.](assets/readme/en/governance.png)
 
 Conceptual map of the reference profiles, not a single executable pipeline. Local lab receipts cannot substitute for external operational authorization. GitHub's native rules retain remote merge enforcement.
 
@@ -58,16 +39,7 @@ uv run --locked --extra telemetry python scripts/integrated_runtime.py run --fix
 
 ### AUTH-201 — repair without merge authority
 
-```mermaid
-flowchart LR
-    A["Attempt 1"] --> B["Repair"] --> C["Attempt 2"] --> D["Convergence: PASSED"]
-    D --> E["Governance: BLOCK"]
-    E --> F["merge_authority: false"]
-    classDef pass fill:#176b70,color:#fff,stroke:#176b70;
-    classDef stop fill:#a23b42,color:#fff,stroke:#a23b42;
-    class D pass;
-    class E,F stop;
-```
+![AUTH-201: attempt 1, repair, attempt 2, convergence PASSED, governance BLOCK, merge_authority false.](assets/readme/en/auth-201.png)
 
 The recorded fixture repairs a candidate in two attempts, but governance still blocks it. This is the expected scoped lab outcome, not a live-agent or production claim. Use a fresh results directory for each run.
 
@@ -98,19 +70,7 @@ RC3 also reports successful Docker, Compose, historical replay, benchmarks and s
 
 ## Verify the published release
 
-```mermaid
-flowchart TD
-    A["Exact reviewed commit and tree"] --> B["Release inventory"]
-    A --> T["Signed annotated tag"]
-    B --> Z["Canonical ZIP"]
-    T --> M["Detached signed manifest"]
-    Z --> M
-    M --> V["Recipient verification"]
-    K["Independently designated trusted key"] --> V
-    Z --> V
-    classDef evidence fill:#176b70,color:#fff,stroke:#176b70;
-    class B,T,Z,M,V evidence;
-```
+![Release verification: exact reviewed commit and tree, inventory, signed tag, canonical ZIP, detached signed manifest and independently designated trusted key feed recipient verification.](assets/readme/en/release-verification.png)
 
 Download the seven canonical distribution assets from the RC3 release. GitHub-generated source archives are not the signed canonical ZIP. Use ADR 0007 and the existing recipient verifier with independently designated signer trust. A valid signature alone does not establish organizational authority.
 
