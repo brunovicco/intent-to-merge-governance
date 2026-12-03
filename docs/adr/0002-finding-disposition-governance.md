@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted for RC2 Increment 01B.1 finding disposition capture and audit only. The focused independent review recommended **ACCEPT WITH REQUIRED CONDITIONS**. The maintainer explicitly accepted Alternative B and the documented experimental limitations. [Maintainer decision](../rc2-increment-01b1-local-qualification/MAINTAINER-DECISION.md) · [Residual limitations](../rc2-increment-01b1-local-qualification/residual-limitations.md)
+Accepted for RC2 Increment 01B.1 finding disposition capture and audit only. The focused independent review recommended **ACCEPT WITH REQUIRED CONDITIONS**. The maintainer explicitly accepted Alternative B and the documented experimental limitations. [Maintainer decision](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-increment-01b1-local-qualification/MAINTAINER-DECISION.md) · [Residual limitations](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-increment-01b1-local-qualification/residual-limitations.md)
 
 ## Date
 
@@ -10,9 +10,9 @@ Accepted for RC2 Increment 01B.1 finding disposition capture and audit only. The
 
 ## Context
 
-RC2 Increment 01 preserves a redacted Gitleaks observation, the classifier's `REVIEW_REQUIRED` result, an assessment identifying the observed value as a source integrity digest, and a later local decision record asserting maintainer acceptance of that exact false-positive assessment. The classifier recognizes four predefined public fixture-key observations. The individual decision has no supported automated consumer. Earlier qualification documents capture the assessment pending approval. The later checkpoint captures the human decision and the same automated result. Both records describe their respective checkpoints. [Local-only evidence — recorded Gitleaks disposition](../rc2-distribution/provenance.md#rc2-increment-01b1-final-review) (artifact `results/rc2-increment-01b1-final-review/historical/MAINTAINER-GITLEAKS-DECISION.md`) · [Gitleaks classifier](../../scripts/review_gitleaks.py)
+RC2 Increment 01 preserves a redacted Gitleaks observation, the classifier's `REVIEW_REQUIRED` result, an assessment identifying the observed value as a source integrity digest, and a later local decision record asserting maintainer acceptance of that exact false-positive assessment. The classifier recognizes four predefined public fixture-key observations. The individual decision has no supported automated consumer. Earlier qualification documents capture the assessment pending approval. The later checkpoint captures the human decision and the same automated result. Both records describe their respective checkpoints. [Local-only evidence — recorded Gitleaks disposition](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-distribution/provenance.md#rc2-increment-01b1-final-review) (artifact `results/rc2-increment-01b1-final-review/historical/MAINTAINER-GITLEAKS-DECISION.md`) · [Gitleaks classifier](../../scripts/review_gitleaks.py)
 
-The existing architecture already separates exact evidence, review, policy evaluation and authority. Its source-review renewal demonstrates scoped decisions with retained observations. Its historical replay and approval profiles demonstrate versioned interpretation and purpose-bound authority. Finding disposition belongs in **local qualification evidence governance**, where those responsibilities already exist. [Architecture](../architecture.md) · [Source qualification](../rc2-increment-01-qualification/source-qualification.md)
+The existing architecture already separates exact evidence, review, policy evaluation and authority. Its source-review renewal demonstrates scoped decisions with retained observations. Its historical replay and approval profiles demonstrate versioned interpretation and purpose-bound authority. Finding disposition belongs in **local qualification evidence governance**, where those responsibilities already exist. [Architecture](../architecture.md) · [Source qualification](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-increment-01-qualification/source-qualification.md)
 
 ## Decision
 
@@ -38,7 +38,7 @@ A is a viable interim workflow and the existing decision remains valid within it
 
 ## Consequences
 
-Each reviewer can trace the decision to the exact observation, reviewed artifact and rationale. Later evidence and lifecycle events can change current applicability while historical evaluations remain reproducible. Strict binding creates review work for reruns and source drift. The first increment can measure that workload without changing any gate. [Design and requirements](../rc2-increment-01b1-finding-disposition.md)
+Each reviewer can trace the decision to the exact observation, reviewed artifact and rationale. Later evidence and lifecycle events can change current applicability while historical evaluations remain reproducible. Strict binding creates review work for reruns and source drift. The first increment can measure that workload without changing any gate. [Design and requirements](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-increment-01b1-finding-disposition.md)
 
 ## Security and privacy impact
 
@@ -50,4 +50,4 @@ The local evidence reader is deterministic and adds no runtime dependencies. Pol
 
 ## Follow-up
 
-Any policy consumption needs a separate maintainer decision. Define trusted provenance, permitted roles, scoped applicability and lifecycle completeness before a future policy relies on a record. Increment 02 scope is proposed separately for consideration. [Increment 01B.1 design](../rc2-increment-01b1-finding-disposition.md)
+Any policy consumption needs a separate maintainer decision. Define trusted provenance, permitted roles, scoped applicability and lifecycle completeness before a future policy relies on a record. Increment 02 scope is proposed separately for consideration. [Increment 01B.1 design](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-increment-01b1-finding-disposition.md)

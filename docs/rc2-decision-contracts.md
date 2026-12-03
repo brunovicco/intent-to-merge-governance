@@ -1,4 +1,4 @@
-# RC2 current decisions and historical replay
+# Decision and observation contracts
 
 | Interface | Inputs and owner | Meaning of a positive result |
 | --- | --- | --- |
@@ -10,7 +10,7 @@
 | Signed-bundle counterfactual replay | `replay.replay` verifies the bundle under the selected profile. It holds historical observations and identities fixed and re-evaluates supported rule changes. | Hypothetical eligibility under the proposed policy. Rows retain `requires_fresh_authorization: true`. |
 | Integrated readiness and operational publication | The integrated journal owns receipt status and reconciliation. The operational worker owns check intent, freshness, confirmation and uncertainty. | Readiness describes local receipt state. A matched publication response records check correlation. GitHub's native rules govern remote merges. |
 
-Current Python signatures keep existing documented arguments. Passing the former private `_historical_semantics` keyword to a current decision or actor verification function raises `TypeError`. In `evaluate_policy`, a missing or invalid approval context produces `invalid_approval_context`. Malformed candidate bindings, including absent fields or a value other than a dictionary, produce `invalid_approval_binding`. Invalid spec or policy configuration retains the existing `INVALID_CONFIGURATION` result. Legacy envelopes cannot fill required roles during current evaluation. Valid v2 callers retain the same result fields and reason ordering. A caller needing single-use approval must use the challenge registry workflow. [Approval v2 envelope](approval-envelope-v2-draft.md) · [Challenge registry](approval-challenge-registry-draft.md)
+Current Python signatures keep existing documented arguments. Passing the former private `_historical_semantics` keyword to a current decision or actor verification function raises `TypeError`. In `evaluate_policy`, a missing or invalid approval context produces `invalid_approval_context`. Malformed candidate bindings, including absent fields or a value other than a dictionary, produce `invalid_approval_binding`. Invalid spec or policy configuration retains the existing `INVALID_CONFIGURATION` result. Legacy envelopes cannot fill required roles during current evaluation. Valid v2 callers retain the same result fields and reason ordering. A caller needing single-use approval must use the challenge registry workflow. [Approval v2 envelope](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/approval-envelope-v2-draft.md) · [Challenge registry](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/approval-challenge-registry-draft.md)
 
 | PAY evidence profile | Path and approval contract | Evidence gates |
 | --- | --- | --- |
@@ -18,9 +18,9 @@ Current Python signatures keep existing documented arguments. Passing the former
 | `historical-rc1` | Segment-v2 and recorded v2 approval context | Recorded challenge plus the RC1 behavioral verifier |
 | `historical-v1` | Fnmatch-v1 and legacy approvals | Local historical audit supports applicable legacy Ed25519 and HMAC. Signed bundle trust still requires public Ed25519 keys. |
 
-Select historical profiles explicitly through the audit or replay library keyword `profile=` or the matching CLI `--profile` option. Mixed evidence and incorrect profile selections fail validation. Integrated v1 receipts keep their separate explicit replay selector. [Evidence profiles](../src/intent_merge/evidence_profile.py) · [Integrated replay](rc5-runbook.md#evidence-and-lifecycle)
+Select historical profiles explicitly through the audit or replay library keyword `profile=` or the matching CLI `--profile` option. Mixed evidence and incorrect profile selections fail validation. Integrated v1 receipts keep their separate explicit replay selector. [Evidence profiles](../src/intent_merge/evidence_profile.py) · [Integrated replay](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc5-runbook.md#evidence-and-lifecycle)
 
-The decision and publication freshness contracts are described in their accepted ADRs. The Increment 04A qualification record gives the finding dispositions and exact tested scope at that checkpoint. [ADR 0003](adr/0003-decision-authority-boundary.md) · [ADR 0004](adr/0004-publication-observation-freshness.md) · [Increment 04A qualification record](rc2-increment-04a-final-qualification/qualification-status.json)
+The decision and publication freshness contracts are described in their accepted ADRs. The Increment 04A qualification record gives the finding dispositions and exact tested scope at that checkpoint. [ADR 0003](adr/0003-decision-authority-boundary.md) · [ADR 0004](adr/0004-publication-observation-freshness.md) · [Increment 04A qualification record](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-increment-04a-final-qualification/qualification-status.json)
 
 ## Opt-in PAY-104 approval handoff
 
@@ -35,3 +35,29 @@ Call `intent_merge.local_approval.evaluate_request` with the same public map, th
 - **Unexpected post-claim evaluation failure.** The exception propagates and the challenge stays `CONSUMED`. Use a fresh challenge after a successful claim, including after a policy denial or evaluation exception.
 
 The diagnostic includes `custody: synthetic_local`, the author, candidate binding, trust digest, claim receipt and policy decision. The caller can retain the policy and signed envelopes separately under the request nonce and binding. A positive `policy_decision.authorized` means the supplied fixture inputs satisfied the policy and grants no execution authority. The top-level `current_authorization` is always false. `organizational_authority_verified`, `merge_authority` and `production_ready` are also always false. The same operator can control the fixture signer and verifier. [ADR 0005](adr/0005-independent-approval-custody.md)
+
+## Application observation contract
+
+The verifier runs each repository-owned fixture in separate package-import and module-launch workers. The trusted `Application` fixture declares the module path, the launch argument tuple, the adapter, case inputs and expected observations. The default launch argument tuple is empty. Both contexts see the resolved module file as `sys.argv[0]` when executing the module body. Package import has no argument tail. Module launch sees exactly the declared argument tail, including any optional flags, with `__name__ == "__main__"`, package metadata and relative imports available. After normal completion or a successful `SystemExit`, the worker invokes the declared business functions in that module's namespace. This models fixture module execution in a controlled process. Interactive stdin and host-environment parity are outside the fixture contract.
+
+The private worker configuration carries the module selector, context, adapter, cases and declared launch arguments. The worker consumes it before resolving the application and presents EOF on application stdin. The configuration and worker identity are bound to the evidence. Application stdout and stderr share the bounded diagnostic channel. Console output is optional and does not satisfy or invalidate business expectations within that channel's budget. The worker writes the structured response through a separate observation channel. The cap on diagnostic output, cap on observations and process timeout still apply.
+
+Case observations capture the returned value or exception class name and required post-call state at the time of observation. The supported value domain is JSON null, booleans, integers, finite floats, Unicode strings, lists and string-keyed objects. Values that JSON would otherwise coerce, such as tuples, are unsupported. Exception matching covers the recorded class name. Exact class identity and arbitrary Python object serialization are outside the fixture contract.
+
+| Observation | Classification |
+| --- | --- |
+| All required cases and operations are present, valid, matching and consistent | ADMISSIBLE |
+| A valid return, recorded case exception or state disagrees with the oracle, the contexts contradict, or the worker confirms an application contract failure | INADMISSIBLE |
+| Required context, case or operation is absent in otherwise usable evidence | INCOMPLETE |
+| The execution layer reports `execution_failed` or `timeout`, collection exceeds a cap, or observations are malformed | INCONCLUSIVE |
+
+Malformed or failed collection takes precedence over an application failure when both occur. A required launch that fails argument validation is a negative functional outcome. An expected business-function exception remains a valid observation and can satisfy its oracle. Full qualification requires complete matching observations in both contexts. The weak benchmark comparison validates its declared import cases independently.
+
+| Adapter | Missing declared function | Valid application behavior |
+| --- | --- | --- |
+| Function | A resolved module that lacks a declared target produces `application_failed` and is `INADMISSIBLE` when collection otherwise succeeds. | A present function can return the expected value or raise the expected business exception, including `KeyError`. |
+| Payment | Missing `register` or `authorize` produces a per-operation `KeyError` observation that disagrees with the payment oracle and is `INADMISSIBLE`. | A present function must match the expected return or validation exception and preserve the required store state. |
+
+Process capture bounds pipe output and wait time. Local completion requires the worker to exit and its capture pipes to close. A descendant holding a pipe open can trigger a timeout after the worker exits. On unsuccessful local capture the executor terminates the worker process group it created. Docker capture follows the container command's exit and attached streams, with a container removal attempt after capture. The independent review observed a local timeout (`INCONCLUSIVE`) and Docker success (`ADMISSIBLE`) for a short-lived worker whose child held a pipe open. These are backend-specific lifecycle boundaries. Fixtures that depend on a child outliving the worker are outside the cross-backend qualification scope. General descendant cleanup and interpreter isolation remain outside this contract. Later release runs qualify only the Docker and Compose cases they exercised.
+
+[Original fixture contract and qualification scope](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-application-fixture-contract.md)

@@ -1,17 +1,16 @@
 # Product documentation
 
-| Topic | Start here |
-| --- | --- |
-| Architecture and trust boundaries | [Architecture](architecture.md) |
-| Application fixture and observations | [Fixture contract](rc2-application-fixture-contract.md) |
-| Current authority and historical replay | [Decision contracts](rc2-decision-contracts.md) |
-| Accepted design decisions | [Decision records](#architecture-decision-records) |
-| Qualification, Docker and archive verification | [Release runbook](public-release.md) |
-| Experimental design | [Benchmark methodology](benchmark-methodology.md) |
-| Recorded experimental outcomes | [Consolidated results](experimental-results.md) |
-| Threat model and residual risks | [Production limitations](production-limitations.md) · [Security policy](../SECURITY.md) |
+Start with the [project overview and quickstart](../README.md). The [Brazilian Portuguese README](../readme.pt-br.md) provides the same navigation.
 
-For earlier implementations and proposals, see [engineering history](../engineering/README.md). For the published releases, signer trust and original qualification records, see [evidence custody](../evidence/README.md). The [changelog](../CHANGELOG.md) distinguishes the RC3 candidate from the published RC2 experimental prerelease.
+| Area | Maintained documentation |
+| --- | --- |
+| System model | [Architecture and trust boundaries](architecture.md) |
+| Contracts | [Decision and observation contracts](rc2-decision-contracts.md) |
+| Operations and distribution | [Operations, qualification and authenticity](public-release.md) |
+| Evaluation | [Methodology and results](benchmark-methodology.md) |
+| Security | [Security model, limitations and reporting](../SECURITY.md) |
+
+Historical studies, runbooks and proposals are available through [engineering history](../engineering/README.md). Find exact release and checkpoint identities, retrieval and custody through the [evidence catalog](../evidence/README.md).
 
 ## Architecture decision records
 

@@ -1,7 +1,0 @@
-# Increment 02B maintainer decision
-
-The maintainer accepts ADR 0004 and its bounded implementation, the completed remediation, and the documented experimental limitations. The maintainer accepts the supplied review recommendation, **ACCEPT WITH REQUIRED CONDITIONS**, and the F-04 disposition **REMEDIATED_WITHIN_TESTED_SCOPE** subject to successful final local qualification. The maintainer authorizes the proposed exact-source review renewal after verification and authorizes a signed local qualification commit. [ADR 0004](../adr/0004-publication-observation-freshness.md) · [Supplied recommendation](../rc2-increment-02b-review-remediation/supplied-review.txt) · [Proposed amendment](../rc2-increment-02b-review-remediation/proposed-source-review.json)
-
-This decision records the maintainer's in-session authorization for the signed checkpoint `4115cb1bb014a9cd04ac8d0c575fe442dddb937d` and remediation baseline `72a4603fb0dabcba91939223a326c8304efa0dde`. Attribution follows the supplied record. Reviewer authorship and the exact identity of the candidate independently reviewed remain unverified. The standalone review package and original probes remain unavailable. [Review provenance](../rc2-increment-02b-review-remediation/REVIEW-PROVENANCE.md)
-
-Automated qualification remains `REVIEW_REQUIRED`. Integration, publication, production, and merge authority remain false. Push, pull request creation, merge, tagging, publication, remote configuration changes and Increment 03 remain outside this authorization.

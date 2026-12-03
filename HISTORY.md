@@ -14,9 +14,9 @@ Inspired by [Anthropic's code review](https://claude.dev/blog/solving-code-revie
 
 **Research/reference implementation — production promotion HOLD.** RC6 hardens the integrated AUTH-201 lab with bounded output capture, exact Git candidate checks, durable pre-registration revocation fences, and externally pinned journal checkpoints. Legacy signed bundle replay remains intact. No hostile-code isolation, actual independent approval or live authorization revocation is claimed.
 
-- [Threat model, risk register and ADR-006](docs/rc6-security-review.md)
-- [RC6 runbook](docs/rc6-runbook.md) · [Security policy](SECURITY.md)
-- [Consolidated experimental evidence and publication gates](docs/experimental-results.md)
+- [Threat model, risk register and ADR-006](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc6-security-review.md)
+- [RC6 runbook](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc6-runbook.md) · [Security policy](SECURITY.md)
+- [Consolidated experimental evidence and publication gates](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/experimental-results.md)
 
 ```sh
 uv run python -m unittest discover -s tests -p 'test_rc6.py' -v
@@ -27,13 +27,13 @@ uv run python scripts/release_inventory.py verify
 
 ## Release candidates 4–5 — distributed plane and integrated runtime
 
-**RC.5 — Integrated candidate runtime.** AUTH-201 bounded multi-attempt execution, exact Git candidate verification in a separate process, signed non-authorizing receipt, and authenticated local revocation/reconciliation. See [RC.5 runbook](docs/rc5-runbook.md). The six-control lab and live GitHub gate remain separate trust domains.
+**RC.5 — Integrated candidate runtime.** AUTH-201 bounded multi-attempt execution, exact Git candidate verification in a separate process, signed non-authorizing receipt, and authenticated local revocation/reconciliation. See [RC.5 runbook](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc5-runbook.md). The six-control lab and live GitHub gate remain separate trust domains.
 
 ```sh
 uv run python scripts/integrated_runtime.py run --fixture repair --out results/rc5-repair
 ```
 
-**RC.4 — Distributed synthetic control plane.** Six HTTP controls, separate Ed25519 lab keys, signed aggregation, offline replay, and local revocation lifecycle. See [RC.4 runbook](docs/rc4-runbook.md). Production promotion remains HOLD.
+**RC.4 — Distributed synthetic control plane.** Six HTTP controls, separate Ed25519 lab keys, signed aggregation, offline replay, and local revocation lifecycle. See [RC.4 runbook](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc4-runbook.md). Production promotion remains HOLD.
 
 ```bash
 uv run python scripts/control_plane.py demo --out results/rc4-local
@@ -92,7 +92,7 @@ Docker, live Claude Code/Codex execution, authenticated GitHub checks, actual me
 - Periodic check revalidation and optional revocation of journal-known obsolete GitHub successes. The sweep never creates success.
 - Exact-Git-object verification of the PAY-104 demonstration contract, with scope, intent and 37 behavioral cases plus mutation adequacy. Local execution requires explicit fixture opt-in.
 - Durable local multi-repository CAS recovery with signed SQLite state, explicit compensation and manual escalation on ambiguous ref drift.
-- See [hardening setup and trust boundaries](docs/hardening.md). The remote check/merge race, external service truth, live provider integration, and distributed atomicity remain explicit limitations. Docker is exercised in CI, not in the current environment.
+- See [hardening setup and trust boundaries](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/hardening.md). The remote check/merge race, external service truth, live provider integration, and distributed atomicity remain explicit limitations. Docker is exercised in CI, not in the current environment.
 
 ```bash
 uv sync --extra telemetry
@@ -122,7 +122,7 @@ uv run python scripts/operational_demo.py --out results/operational-study
 uv run python -m unittest discover -s tests -p test_operational.py -v
 ```
 
-[Operational study (HTML)](examples/operational-v1/report.html) · [Architecture and setup](docs/operational-integration.md).
+[Operational study (HTML)](examples/operational-v1/report.html) · [Architecture and setup](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/operational-integration.md).
 
 **Validation:** 22 new tests and 81 selected regression tests passed locally. Six fixture-only scenarios exercise the gate and journal; local runner tests use fake CLI executables. No authenticated GitHub or official agent CLI calls. A separate trusted verifier must supply actual live assertions; this release does not verify their underlying evidence, enforce atomic merge-time authorization, or recover the v0.8 multi-repository coordinator after a crash. A snapshot success can become stale. Keep native GitHub protections; do not use as a sole production merge control.
 
@@ -147,7 +147,7 @@ uv run python -m unittest discover -s tests -p test_operational.py -v
 uv run intent-merge changeset-demo --out results/changeset-study
 ```
 
-The study created three actual local bare Git repositories per scenario. Three execution receipts were signed and replayed offline; five preflight-blocked scenarios produced zero coordinator writes. See the [HTML report](examples/changeset-v1/report.html), [raw results](examples/changeset-v1/report.json) and [architecture and trust model](docs/multi-repository.md).
+The study created three actual local bare Git repositories per scenario. Three execution receipts were signed and replayed offline; five preflight-blocked scenarios produced zero coordinator writes. See the [HTML report](examples/changeset-v1/report.html), [raw results](examples/changeset-v1/report.json) and [architecture and trust model](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/multi-repository.md).
 
 This is a separate local synthetic reference coordinator, not a live GitHub integration, distributed transaction, crash-safe saga or production deployment rollback. Contract checks verify explicit version declarations, not executable API behavior. The previous AMGB and autonomy studies are unchanged.
 

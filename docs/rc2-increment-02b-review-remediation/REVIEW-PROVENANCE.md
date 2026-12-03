@@ -1,5 +1,0 @@
-# Supplied Increment 02B review material
-
-[Supplied review record](supplied-review.txt) reproduces two excerpts from sections 2 and 3 of the maintainer's in-session request titled “RC2 Increment 02B — Independent Review Remediation.” The excerpts retain the wording and are separated by a blank line. The record uses UTF-8 with LF line endings and a final newline. SHA-256 is `d591296b2d9c26bd54a72b2e974ef7583fc1c0a2d9e4da8c7fe3d140191fa3bd`.
-
-The maintainer supplied these recommendations and conditions as independent-review material. The digest identifies the captured bytes. Reviewer authorship, the full standalone review, and the precise candidate independently reviewed could not be verified from the supplied material. The original standalone review package, raw probes and any additional optional reviewer findings remain unavailable. Their reconstruction and original probe reproduction are `NOT_RUN`. The local validation record and ADR contain the project's existing historical account. [Historical local validation](../rc2-increment-02b-local-validation.md) · [ADR 0004](../adr/0004-publication-observation-freshness.md#original-finding-and-evidence)

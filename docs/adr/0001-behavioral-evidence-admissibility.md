@@ -2,7 +2,7 @@
 
 ## Status
 
-Implemented in RC2 Increment 01. Exact-source qualification is `REVIEW_REQUIRED`. See the [checkpoint](../rc2-increment-01.md).
+Implemented in RC2 Increment 01. Exact-source qualification is `REVIEW_REQUIRED`. See the [checkpoint](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-increment-01.md).
 
 ## Date
 
@@ -22,7 +22,7 @@ Retain each fixture oracle and validate raw observation shape, case identities a
 
 Preserve explicit replay paths for historical schemas. The audit currently recomputes the oracle, matches the verification and decision harvest, and includes the verifier source file hash in the harness digest. Verify frozen historical artifacts through `historical-v1` or `historical-rc1` using pinned harness identities and the original observation rules. Integrated v1 receipts have an explicit offline verification profile. Current verification requires the new profile and reconciles the candidate, configuration and observed results. A current result requires the new evidence profile and an exact report binding. Historical evidence remains readable only under an explicitly selected replay contract and does not satisfy the current behavioral requirement.
 
-Execution details and scope are specified in the [application fixture contract](../rc2-application-fixture-contract.md).
+Execution details and scope are specified in the [application fixture contract](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-application-fixture-contract.md).
 
 ## Alternatives considered
 
@@ -30,7 +30,7 @@ An AST-only restriction would still leave the application context untested. Upda
 
 ## Consequences
 
-The host decides admissibility before policy consumes verification. Evidence integrity concerns bytes and digest, authenticity concerns the signer, freshness concerns time and current head, behavioral validity concerns the oracle, relevance concerns the specification and execution context, admissibility concerns required evidence, and authorization remains a separate policy decision. The extra fresh process adds measurable latency. Local and Docker transport apply the same contexts without a backend fallback. The [fixture contract](../rc2-application-fixture-contract.md) records the observed lifecycle divergence and its qualification scope.
+The host decides admissibility before policy consumes verification. Evidence integrity concerns bytes and digest, authenticity concerns the signer, freshness concerns time and current head, behavioral validity concerns the oracle, relevance concerns the specification and execution context, admissibility concerns required evidence, and authorization remains a separate policy decision. The extra fresh process adds measurable latency. Local and Docker transport apply the same contexts without a backend fallback. The [fixture contract](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-application-fixture-contract.md) records the observed lifecycle divergence and its qualification scope.
 
 ## Security and privacy impact
 

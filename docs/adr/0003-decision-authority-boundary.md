@@ -10,7 +10,7 @@ Accepted by the maintainer on 2026-11-29 for Increment 02 and F-05 only. The acc
 
 ## Context
 
-The independent RC1 review identified two low-severity defects. F-05 concerns a library policy evaluation that can admit legacy approvals without a current request context. F-04 concerns the freshness of GitHub reviews and required checks before check publication. They share a principle of context-bound decisions, but involve different evidence, consumers and transition points. The RC2 baseline retains both code paths. The standalone original review package and raw probes were unavailable to the architecture assessment. [Assessment, source trace and plan](../rc2-increment-02-authority-boundary.md)
+The independent RC1 review identified two low-severity defects. F-05 concerns a library policy evaluation that can admit legacy approvals without a current request context. F-04 concerns the freshness of GitHub reviews and required checks before check publication. They share a principle of context-bound decisions, but involve different evidence, consumers and transition points. The RC2 baseline retains both code paths. The standalone original review package and raw probes were unavailable to the architecture assessment. [Assessment, source trace and plan](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-increment-02-authority-boundary.md)
 
 ADR 0001 governs admissibility of behavioral evidence. ADR 0002 governs finding disposition capture and audit with asserted attribution only. Neither supplies the current approval context, independent human authority or execution permission. [ADR 0001](0001-behavioral-evidence-admissibility.md) · [ADR 0002](0002-finding-disposition-governance.md)
 
@@ -43,4 +43,4 @@ Reuse existing modules and offline interfaces. Plan no dependency, persistent sc
 
 ## Follow-up
 
-Submit the Increment 02 candidate for focused independent review. Keep automated qualification at `REVIEW_REQUIRED` and integration, publication, production and merge authority flags false. F-04 and authenticated approval custody each require a separate decision. [Requirements and roadmap](../rc2-increment-02-authority-boundary.md) · [Decision and replay contracts](../rc2-decision-contracts.md)
+Submit the Increment 02 candidate for focused independent review. Keep automated qualification at `REVIEW_REQUIRED` and integration, publication, production and merge authority flags false. F-04 and authenticated approval custody each require a separate decision. [Requirements and roadmap](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-increment-02-authority-boundary.md) · [Decision and replay contracts](../rc2-decision-contracts.md)

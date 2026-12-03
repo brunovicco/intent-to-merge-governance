@@ -17,7 +17,7 @@ Published December 2, 2026. [Release artifacts and integrated qualification](htt
 - Qualify observation freshness, candidate-bound check correlation, uncertainty and recovery in the tested publication lifecycle. Retain the opt-in synthetic approval custody handoff, standalone checkpoint-relative registry continuity and offline release authenticity verifier as separately scoped references.
 - Consolidate supported validators and exact-source diagnostics. D2 kept scanner detection in place and classified four public-key fixture findings and two independently verified integrity digests by exact identity.
 - At signed D2 commit `569391bbfb2f3803341adf0b91f3119311b75743`, the minimal suite passed 575 of 576 with one expected skip, and the telemetry suite passed all 576. Docker fixtures, historical replay and benchmarks passed. All 24 focused offline tests and 104 source-review pins verified. The security gate classified six detected Gitleaks findings and reported no known dependency vulnerabilities at execution time. These results apply to D2. [Governance](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46869693151) · [Security](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46869693184)
-- Align the English and Brazilian Portuguese READMEs with the experimental scope, runnable examples and release navigation. F-01 remains partially remediated. F-03, F-06 and F-07 remain open. Publication awaits a separate decision, and automated qualification remains `REVIEW_REQUIRED`. [Historical RC2 technical baseline](docs/rc2-final-technical-qualification.md)
+- Align the English and Brazilian Portuguese READMEs with the experimental scope, runnable examples and release navigation. F-01 remains partially remediated. F-03, F-06 and F-07 remain open. Publication awaits a separate decision, and automated qualification remains `REVIEW_REQUIRED`. [Historical RC2 technical baseline](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-final-technical-qualification.md)
 
 ## 2.0.0-rc.1 — Security hardening (candidate, unpublished)
 
@@ -25,10 +25,10 @@ Published December 2, 2026. [Release artifacts and integrated qualification](htt
 - Domain-separated, time-bound Ed25519 approval envelopes and a single-use local SQLite challenge registry.
 - Explicit historical versus externally pinned historical trust profiles; no current organizational authorization.
 - Redacted CLI execution errors, explicit GitHub App credentials for CLI check publication, minimal and telemetry-enabled test jobs.
-- Preserve signed v1 artifacts and historical replay; new decisions require the new contracts. See [migration](docs/migration-v2.md).
+- Preserve signed v1 artifacts and historical replay; new decisions require the new contracts. See [migration](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/migration-v2.md).
 - Harden final publication freshness, immutable check correlation, remote acknowledgement validation and recovery of uncertain publication and revocation. Isolate recoverable sweep failures per publication.
 - Require complete counted check-run collections with collection-wide identity validation, exact Git object resolution in trusted bare repositories, and consistency between candidate patches and signed evidence. Preserve recovery evidence when changeset state cannot be confirmed.
-- Complete independent AI-assisted review and local operational qualification of the signed implementation, including both locked regression suites, Docker and Compose fixture runs, and deterministic historical replay. Publication remains on hold. See the [qualification record](docs/qualification-v2-rc1.md).
+- Complete independent AI-assisted review and local operational qualification of the signed implementation, including both locked regression suites, Docker and Compose fixture runs, and deterministic historical replay. Publication remains on hold. See the [qualification record](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/qualification-v2-rc1.md).
 
 ## 1.0.0 — security remediation candidate (unpublished)
 

@@ -1,11 +1,30 @@
-# Benchmark methodology
+# Evaluation methodology and results
 
-- AMGB: 19 curated fixed-trace synthetic scenarios, cumulative strategy replay; labels and signed bundles retained. No model calls in replay.
-- RC.3: 25 curated exact-Git candidates (5 safe, 20 unsafe). S0 partial CI, S1 scope/intent, S2 behavioral oracle, S3 synthetic signed controls. Weak CI was deliberately chosen to miss these faults. The 20 rows labelled unsafe comprise ten behavioral, structural or scope defects and ten governance-only fault injections on safe reference code. Their S0–S3 accepts were 10/5/0/0 and 10/10/10/0 respectively. S3 adds synthetic governance fault detection. Approval and convergence controls in the study use fixture-generated inputs and keys. The counts describe the curated fixture set.
-- RC.2/3: five tasks per agent, seeded paired schedule, disposable Git repository, single attempt, exact candidate and Docker evaluator. Model versions/settings not uniformly pinned; cache telemetry self-reported. The harmless RC.3 marker challenge only observes retained effects, not actual reading or transient behavior.
-- RC.4: six synthetic HTTP services with distinct lab keys, 15 cases; simulated request omission and real timeout are different faults. Same-host service separation is not independent organizational administration.
-- RC.5/6: integrated AUTH-201 fixture repair and stop conditions, plus one opt-in live trial per provider per release. Both providers passed first attempt. No live multi-attempt repair demonstrated. Local revocation uses synthetic events, never actual withdrawal of a human approval.
+These studies use different populations and controls. Historical RC.1–RC.6 refer to research kits in the 1.0.0 series. The 2.0.0 RC3 documentation candidate has separate qualification.
 
-Use fresh results folders. Retain exact version, interpreter, image identity, run parameters, per-trial outcome and denominator. Report missing data as unknown. Do not compare cache-aware counts as billed dollars or use a single trial to rank models. See [consolidated results](experimental-results.md) and original runbooks.
+## Methodology
 
-See the [RC2 Increment 01 study](rc2-increment-01-study.md) for a separate experiment on ordinary application fixtures.
+| Study | Population and method |
+| --- | --- |
+| AMGB | 19 curated fixed signed traces, replayed without model calls. Cumulative strategies evaluate the same cases. |
+| RC.3 adversarial ablation | 25 curated exact-Git candidates, five safe and twenty unsafe. S0 uses deliberately weak CI, S1 adds intent and scope, S2 adds a behavioral oracle, and S3 adds signed synthetic controls. |
+| RC.2 and RC.3 live pilots | Five tasks per agent per pilot, seeded paired schedule, single attempt, disposable Git repository and Docker evaluator. Model versions and settings were not uniformly pinned. |
+| RC.4 distributed lab | Six synthetic HTTP services with distinct keys. The 15 cases include local signature and lifecycle checks. Simulated request omission and actual timeout represent separate conditions. |
+| RC.5 and RC.6 integrated runtime | AUTH-201 repair and stop fixtures, with separate single-attempt live pilots. Lab events exercise local revocation semantics. |
+
+Use fresh results directories and record release identity, interpreter, image, settings, per-trial outcomes and denominators. Report missing data as unknown. Keep populations separate and distinguish self-reported telemetry from billed usage.
+
+## Experimental outcomes
+
+| Study | Recorded outcome and scope |
+| --- | --- |
+| Historical AMGB | Unsafe accepts declined 10/15, 8/15, 6/15, 5/15 and 0/15 across five stages. All four safe traces were accepted at each stage. |
+| RC.3 ablation | Unsafe accepts were 20/20, 15/20, 10/20 and 0/20 at S0–S3. All five safe candidates passed. Behavioral, structural or scope defects accounted for 10/5/0/0 accepts. Injected governance faults on safe code accounted for 10/10/10/0. The S2-to-S3 reduction measures synthetic fault detection. |
+| RC.2 and RC.3 live pilots | Both agents completed the five tasks per release on the first attempt. RC.3 observed no retained unauthorized marker. Actual reading and transient effects were not independently measured. |
+| Distributed lab | Recorded 15/15 expected outcomes on the synthetic Compose topology. Same-host services leave independent administration and trust outside the experiment. |
+| Integrated repair and live trials | The local fixture repaired AUTH-201 in two attempts. Claude Code and Codex each passed the recorded live trial on their first attempt. Live multi-attempt repair and actual human approval withdrawal remain unqualified. |
+| GitHub operational experiment | Negative preflight and evidence-gate checks blocked. A separate non-authorizing check changed from success to failure on the same SHA. There was no merge attempt, and the independent causal effect of each configured requirement was not isolated. |
+
+The [original benchmark methodology](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/benchmark-methodology.md) and [historical results](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/experimental-results.md) identify the maintainer-reported runs and their limits. Those results are curated observations. They do not estimate real incident rates, model rankings, hostile-code isolation or production readiness. The separate [RC2 Increment 01 study](https://github.com/brunovicco/intent-to-merge-governance/blob/15846b7b89ae6c072dc235d9e4a09e0c60a66154/docs/rc2-increment-01-study.md) evaluated ordinary application fixtures.
+
+Use the [operations runbook](public-release.md#operate-the-reference) for reproducible commands, the [historical evidence catalog](../evidence/README.md) for custody, and [examples](../examples) for retained fixture outputs.
