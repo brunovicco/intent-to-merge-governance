@@ -14,26 +14,7 @@ O ITM é uma referência de pesquisa independente para avaliar se uma alteraçã
 
 ## Como funciona
 
-```mermaid
-flowchart TD
-    I["Intenção, escopo e política confiáveis"] --> A["Agente propõe alteração"]
-    A --> C["Candidato Git exato: base, head, tree"]
-    C --> O["Worker de fixture e oráculo comportamental"]
-    O --> V{"Evidência admissível?"}
-    V -->|Não| B["Bloquear ou interromper"]
-    V -->|Sim| P["Avaliação de política e aprovações delimitadas"]
-    P --> D{"Política satisfeita?"}
-    D -->|Não| B
-    D -->|Sim| R["Decisão delimitada ou recibo de laboratório"]
-    R -.-> G["Gate operacional separado e evidências externas"]
-    G --> N["Regras nativas do GitHub"]
-    classDef stop fill:#a23b42,color:#fff,stroke:#a23b42;
-    classDef evidence fill:#176b70,color:#fff,stroke:#176b70;
-    classDef boundary fill:#354b70,color:#fff,stroke:#354b70;
-    class B stop;
-    class O,V,R evidence;
-    class G,N boundary;
-```
+![Fluxo conceitual do ITM: intenção confiável, candidato Git exato, evidência comportamental, decisões de política e aplicação operacional separada. Decisões negativas bloqueiam a execução; recibos locais não concedem autorização externa.](assets/readme/pt-br/governance.png)
 
 Mapa conceitual dos perfis de referência, não um único pipeline executável. Recibos locais de laboratório não substituem autorização operacional externa. As regras nativas do GitHub mantêm a aplicação das restrições de merge remoto.
 
@@ -58,16 +39,7 @@ uv run --locked --extra telemetry python scripts/integrated_runtime.py run --fix
 
 ### AUTH-201 — reparo sem autoridade de merge
 
-```mermaid
-flowchart LR
-    A["Tentativa 1"] --> B["Reparo"] --> C["Tentativa 2"] --> D["Convergence: PASSED"]
-    D --> E["Governance: BLOCK"]
-    E --> F["merge_authority: false"]
-    classDef pass fill:#176b70,color:#fff,stroke:#176b70;
-    classDef stop fill:#a23b42,color:#fff,stroke:#a23b42;
-    class D pass;
-    class E,F stop;
-```
+![AUTH-201: tentativa 1, reparo, tentativa 2, convergência PASSED, governança BLOCK, merge_authority false.](assets/readme/pt-br/auth-201.png)
 
 A fixture registrada repara um candidato em duas tentativas, mas a governança continua bloqueando. Esse é o resultado esperado no escopo do laboratório, não uma afirmação sobre agentes reais ou produção. Use um diretório de resultados novo a cada execução.
 
@@ -98,19 +70,7 @@ A RC3 também registra sucesso em Docker, Compose, replay histórico, benchmarks
 
 ## Verifique a release publicada
 
-```mermaid
-flowchart TD
-    A["Commit e árvore exatos revisados"] --> B["Inventário da release"]
-    A --> T["Tag anotada assinada"]
-    B --> Z["ZIP canônico"]
-    T --> M["Manifesto destacado assinado"]
-    Z --> M
-    M --> V["Verificação pelo destinatário"]
-    K["Chave confiável designada independentemente"] --> V
-    Z --> V
-    classDef evidence fill:#176b70,color:#fff,stroke:#176b70;
-    class B,T,Z,M,V evidence;
-```
+![Verificação da release: commit e árvore revisados, inventário, tag assinada, ZIP canônico, manifesto assinado destacado e chave confiável designada independentemente para verificação pelo destinatário.](assets/readme/pt-br/release-verification.png)
 
 Baixe os sete artefatos da distribuição canônica na release RC3. Os arquivos de código-fonte gerados pelo GitHub não são o ZIP canônico assinado. Use a ADR 0007 e o verificador do destinatário existente com confiança no signatário designada independentemente. Uma assinatura válida, por si só, não estabelece autoridade organizacional.
 

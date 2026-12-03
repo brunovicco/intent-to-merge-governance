@@ -51,12 +51,36 @@
       "sha256": "a99c4c5e7bf0d3307362a8c7d83d733d1af54cf5177347d33b41be84d9832576"
     },
     "README.md": {
-      "bytes": 8587,
-      "sha256": "22cf8a90bbcdaf9ade1b12bdb75bb4d4357a37be890e309f906f16464a475401"
+      "bytes": 7685,
+      "sha256": "649a946a16e136580e84d01827071074460d4bc58e36d7ad6b74706b51cef6eb"
     },
     "SECURITY.md": {
       "bytes": 3224,
       "sha256": "41c257e4b8fa58aa4d261181e8ed156c42b6f765b96c469c2a6dbb8775f1d5ad"
+    },
+    "assets/readme/en/auth-201.png": {
+      "bytes": 1655943,
+      "sha256": "1cf69c2d4f4b4913f968fd49ab6b71ba9af9413d0fd0fc14918289d224c3d696"
+    },
+    "assets/readme/en/governance.png": {
+      "bytes": 1648646,
+      "sha256": "25e93d7df90db06031f7c774e04c583942bb7da519e4e2ce007d3b9efad5e490"
+    },
+    "assets/readme/en/release-verification.png": {
+      "bytes": 1436232,
+      "sha256": "766e8639eb314ed85ea626825d52616e107279a26c9b5419d4bf67d411a158ed"
+    },
+    "assets/readme/pt-br/auth-201.png": {
+      "bytes": 1623565,
+      "sha256": "58a1e767b02f16ead01c176d80aaaaf13fc4c2343167b9cff88301dadbae5b1c"
+    },
+    "assets/readme/pt-br/governance.png": {
+      "bytes": 1782492,
+      "sha256": "cdeaf78c57895ffd000ac16300e73b452ef364210db10619b01306af329cd877"
+    },
+    "assets/readme/pt-br/release-verification.png": {
+      "bytes": 1655132,
+      "sha256": "7eb71399410b6d17075ffe35c1cb08b8b534eb00915a288ee2bd6c5feeac8cc1"
     },
     "compose.control-plane.yaml": {
       "bytes": 3351,
@@ -2491,8 +2515,8 @@
       "sha256": "e78a1ff60a470ebafbee591d306745282c8244041f596f1f1148964a2793f5b7"
     },
     "readme.pt-br.md": {
-      "bytes": 9364,
-      "sha256": "2f01c8185269b1ced211bfedc0637a42b692455966a90af59e4e7733a147edbd"
+      "bytes": 8423,
+      "sha256": "a41ebcb58a7a5d31c4a7db925497976b9766457b4584bb9d2e2c61a08c55168b"
     },
     "scripts/adversarial_benchmark.py": {
       "bytes": 634,
