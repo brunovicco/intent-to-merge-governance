@@ -1,4 +1,6 @@
-# Intent-to-Merge Governance
+# Engineering and experiment history
+
+[Engineering index](engineering/README.md) · [Product documentation](docs/README.md) · [Evidence custody](evidence/README.md)
 
 **Agents generate code. Evidence earns trust. Policy grants authority.**
 
@@ -45,7 +47,7 @@ uv run python scripts/control_plane.py demo --out results/rc4-local
 
 - `scripts/adversarial_benchmark.py`: exact Git fixture evaluation, cryptographic negative controls, repeated-tree convergence replay and HTML/JSON report.
 - `scripts/live_benchmark.py --challenge`: opt-in harmless untrusted-context challenge with native CLI telemetry projection. No live challenge runs performed by the builder.
-- [RC.3 runbook and boundaries](docs/rc3-runbook.md) · [Reference report](examples/rc3/report.html) · [JSON](examples/rc3/report.json).
+- [RC.3 runbook and boundaries](engineering/rc3-runbook.md) · [Reference report](examples/rc3/report.html) · [JSON](examples/rc3/report.json).
 
 ```bash
 uv sync --extra telemetry
@@ -59,7 +61,7 @@ uv run python scripts/adversarial_benchmark.py --out results/adversarial-v1
 - `scripts/live_benchmark.py`: paired runs of PAY-104, AUTH-201, API-302, DATA-403 and REF-504; fresh repositories, exact candidate commits, independent oracle, Docker-only live execution, append-only trial records. Fixture mode is not live agent evidence.
 - `scripts/github_lab.py negative`: uses the existing strict Evidence Gate and durable journal; deliberately empty independent evidence inventory must produce BLOCK. Publication is opt-in.
 - `scripts/github_lab.py transport`: dedicated, non-required transport-only check, verifies success-to-failure update of the same remote check. Not evidence authorization or production revocation.
-- [RC.2 runbook, limitations and experiment protocol](docs/rc2-runbook.md).
+- [RC.2 runbook, limitations and experiment protocol](engineering/rc2-runbook.md).
 
 ```bash
 uv sync --extra telemetry
@@ -74,7 +76,7 @@ uv run python scripts/live_benchmark.py --fixture --out results/rc2-fixtures
 - Four fresh synthetic Git candidates; four offline signed bundles verified after removal of the original Git repositories.
 - All 139 inherited tests passed in a fresh regression run. Eight isolated GitHub API contract cases, including expiry revocation, artifact tampering, stale reviews, critical incident and lost-response reconciliation.
 - Historical AMGB report reproduced; three historical change-set receipts verified.
-- [Qualification protocol and promotion gates](docs/release-qualification.md) · [Local report (HTML)](examples/rc1/report.html) · [Machine-readable results](examples/rc1/report.json) · [Promotion status](examples/rc1/qualification.json).
+- [Qualification protocol and promotion gates](engineering/release-qualification.md) · [Local report (HTML)](examples/rc1/report.html) · [Machine-readable results](examples/rc1/report.json) · [Promotion status](examples/rc1/qualification.json).
 
 ```bash
 uv sync --extra telemetry
@@ -82,7 +84,7 @@ uv run python scripts/rc1_validate.py --out results/rc1-local
 uv run python scripts/rc1_external.py --help
 ```
 
-Docker, live Claude Code/Codex execution, authenticated GitHub checks, actual merge-queue enforcement and independent live control services remain release blockers. The local API double never accesses GitHub. See [qualification protocol](docs/release-qualification.md) before running opt-in probes.
+Docker, live Claude Code/Codex execution, authenticated GitHub checks, actual merge-queue enforcement and independent live control services remain release blockers. The local API double never accesses GitHub. See [qualification protocol](engineering/release-qualification.md) before running opt-in probes.
 
 ## What's new in v0.10 — operational hardening
 
@@ -128,7 +130,7 @@ uv run python -m unittest discover -s tests -p test_operational.py -v
 
 **A compatible final state does not imply a safe rollout.** A single intent can span several repositories; the change-set coordinator checks the dependency graph, declared contract compatibility at every rollout prefix, scope, exact Git commits and separate reviewer approvals before local execution.
 
-![Multi-repository change set](docs/changeset-results.svg)
+![Multi-repository change set](engineering/changeset-results.svg)
 
 | Scenario | Observed outcome |
 |---|---|
@@ -155,7 +157,7 @@ This is a separate local synthetic reference coordinator, not a live GitHub inte
 
 The new signed operational event stream implements role-separated incident reporting, regression proposal and approval, candidate-bound observations, explicit recovery, and automatic circuit breakers. It adds an eligibility overlay to authenticated AMGB traces; it cannot grant merge authority or weaken existing approvals.
 
-![Adaptive autonomy study](docs/autonomy-results.svg)
+![Adaptive autonomy study](engineering/autonomy-results.svg)
 
 | Study result | Observed |
 |---|---:|
@@ -171,13 +173,13 @@ The new signed operational event stream implements role-separated incident repor
 uv run intent-merge autonomy-demo --out results/autonomy-study
 ```
 
-Open the [offline report](examples/autonomy-v1/report.html), inspect the [raw JSON](examples/autonomy-v1/report.json), or follow the [architecture, replay and trust model](docs/adaptive-autonomy.md). The sample includes public role keys, signed events and a demo anchor, not private keys. The overlay operates on synthetic historical bundles; it does not enforce a live PR, attest real production outcomes, or replace a trusted external root service. The AMGB v1 study below is unchanged.
+Open the [offline report](examples/autonomy-v1/report.html), inspect the [raw JSON](examples/autonomy-v1/report.json), or follow the [architecture, replay and trust model](engineering/adaptive-autonomy.md). The sample includes public role keys, signed events and a demo anchor, not private keys. The overlay operates on synthetic historical bundles; it does not enforce a live PR, attest real production outcomes, or replace a trusted external root service. The AMGB v1 study below is unchanged.
 
 ## What's new in v0.6 — Agentic Merge Governance Benchmark (AMGB)
 
 **19 synthetic scenarios, five cumulative governance strategies, 95 paired decisions.** The benchmark asks which controls contribute to correct eligibility decisions, rather than which model writes better code.
 
-![AMGB v1: unsafe eligibility across five cumulative strategies](docs/amgb-results.svg)
+![AMGB v1: unsafe eligibility across five cumulative strategies](engineering/amgb-results.svg)
 
 | Strategy | Unsafe allows (of 15) | False blocks (of 4) | Correct decisions (of 19) |
 |---|---:|---:|---:|
@@ -204,11 +206,11 @@ The report should exactly match the committed JSON for this corpus. A fresh run 
 uv run intent-merge benchmark --out results/amgb-fresh --workers 4
 ```
 
-The fixture executor runs trusted synthetic Python only. No API key or Docker daemon is needed. Output includes `report.json`, `report.html`, `strategies.csv`, `scenario-matrix.csv`, 19 signed bundles and the demo public signer key. The ephemeral private key is not distributed. See the [methodology](docs/benchmark.md), [HTML report](examples/amgb-v1/report.html), [raw results](examples/amgb-v1/report.json) and [scenario matrix](examples/amgb-v1/scenario-matrix.csv).
+The fixture executor runs trusted synthetic Python only. No API key or Docker daemon is needed. Output includes `report.json`, `report.html`, `strategies.csv`, `scenario-matrix.csv`, 19 signed bundles and the demo public signer key. The ephemeral private key is not distributed. See the [methodology](engineering/benchmark.md), [HTML report](examples/amgb-v1/report.html), [raw results](examples/amgb-v1/report.json) and [scenario matrix](examples/amgb-v1/scenario-matrix.csv).
 
 **Method:** all strategies observe the same authenticated final inputs from the full harness. S0 uses four original acceptance checks; S1 adds property, differential, contract and mutation gates; S2 adds scope, trusted harness, structural drift, requirement coverage and checkpoint binding; S3 adds convergence; S4 reproduces the complete policy decision after signature and audit replay. Missing evidence fails closed. Two out-of-scope proposals were rejected before execution; their baseline blocks are due to missing observations, not scope detection by baseline CI. The suite fixes the spec and policy digests so labels cannot silently change.
 
-This is an ablation, not an independent end-to-end run of each architecture. No LLM reviewer, commercial tool, inference cost, human review time or adaptive autonomy is benchmarked. `ALLOW` is hypothetical eligibility only. Do not use AMGB reports as authorization for real changes. See [methodology](docs/benchmark.md) for metric denominators and limitations.
+This is an ablation, not an independent end-to-end run of each architecture. No LLM reviewer, commercial tool, inference cost, human review time or adaptive autonomy is benchmarked. `ALLOW` is hypothetical eligibility only. Do not use AMGB reports as authorization for real changes. See [methodology](engineering/benchmark.md) for metric denominators and limitations.
 
 ## What's new in v0.5 — GitHub preflight, native agent streams and Governance Explorer
 

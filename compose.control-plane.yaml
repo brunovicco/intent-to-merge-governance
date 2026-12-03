@@ -1,5 +1,5 @@
 x-common: &common
-  image: itm-control-plane:2.0.0rc2-locked
+  image: itm-control-plane:2.0.0rc3-locked
   build:
     context: .
     dockerfile: Dockerfile.control-plane

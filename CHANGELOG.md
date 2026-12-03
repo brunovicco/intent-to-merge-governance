@@ -1,6 +1,14 @@
 # Changelog
 
-## 2.0.0-rc.2 — Experimental prerelease candidate
+## 2.0.0-rc.3 — Experimental prerelease candidate
+
+- Organize navigation around the product documentation, engineering history and evidence custody. Retain path-sensitive historical evidence and move eligible engineering material with its original bytes.
+- Clarify the scope of published RC2, the current RC3 candidate and prior checkpoint records. The release runbook covers current qualification and links to the original historical procedures.
+- Align Python and Compose metadata to `2.0.0rc3` and the planned Git designation to `v2.0.0-rc.3`. The reference runtime and locked dependency graph keep their existing behavior and dependencies.
+
+## 2.0.0-rc.2 — Published experimental prerelease
+
+Published December 2, 2026. [Release artifacts and integrated qualification](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2)
 
 - Align the Python package, lockfile and citation metadata to `2.0.0rc2`, and the Compose image to `itm-control-plane:2.0.0rc2-locked`. The Docker exporter requires the exact project version. The resolved dependency graph and exported hashed wheel requirements are preserved. The planned Git tag is `v2.0.0-rc.2`.
 - Bind behavioral evidence to the declared verification context. Both adapters classify a missing declared function as `INADMISSIBLE` when collection succeeds. Document the benchmark comparison population and the limitations of the curated fixtures.

@@ -19,17 +19,17 @@ ITM is a vendor-neutral **research and reference implementation** that explores 
 
 > Agents generate code. Evidence supports trust. Policy grants authority. Autonomy must remain revocable.
 
-**Status** — [v2.0.0-rc.2](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2) was published on December 2, 2026, as an immutable experimental prerelease. The Python package version is `2.0.0rc2`. RC1 remains a historical prerelease, and [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) remains the stable release. Publication was authorized by the maintainer; it does not grant automated integration, publication or merge authority.
+**Status** — The current experimental candidate targets tag `v2.0.0-rc.3` and Python version `2.0.0rc3`. [RC2](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2) was published on December 2, 2026. RC1 is a historical prerelease and [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) is the stable release.
 
 `automated_qualification: REVIEW_REQUIRED`, `integration_authorized: false`, `publication_ready: false`, `production_ready: false`, `merge_authority: false`.
 
-[Decision contracts](docs/rc2-decision-contracts.md) · [Release qualification](docs/public-release.md) · [Changelog](CHANGELOG.md) · [Historical RC2 technical baseline](docs/rc2-final-technical-qualification.md)
+[Product documentation](docs/README.md) · [Engineering history](engineering/README.md) · [Evidence custody](evidence/README.md)
 
 ITM governs changes against a previously established trusted specification and verification oracle. Current verification adapters are scenario-specific; vendor neutrality does not imply domain independence.
 
 **On this page**
 
-[What ITM explores](#what-itm-explores) · [Who should read this?](#who-should-read-this) · [How ITM relates to existing tools](#how-itm-relates-to-existing-tools) · [What’s new in RC2](#whats-new-in-rc2) · [Architecture](#architecture) · [Qualification](#qualification) · [Experimental results](#experimental-results) · [Quickstart — no agent credentials or paid calls](#quickstart--no-agent-credentials-or-paid-calls) · [Reproduce the studies](#reproduce-the-studies) · [Trust boundaries and limitations](#trust-boundaries-and-limitations) · [Documentation](#documentation) · [License and citation](#license-and-citation)
+[What ITM explores](#what-itm-explores) · [Who should read this?](#who-should-read-this) · [How ITM relates to existing tools](#how-itm-relates-to-existing-tools) · [RC3 candidate documentation](#rc3-candidate-documentation) · [Changes in published RC2](#changes-in-published-rc2) · [Architecture](#architecture) · [Qualification](#qualification) · [Experimental results](#experimental-results) · [Quickstart — no agent credentials or paid calls](#quickstart--no-agent-credentials-or-paid-calls) · [Reproduce the studies](#reproduce-the-studies) · [Trust boundaries and limitations](#trust-boundaries-and-limitations) · [Documentation](#documentation) · [License and citation](#license-and-citation)
 
 ## What ITM explores
 
@@ -60,7 +60,11 @@ ITM governs changes against a previously established trusted specification and v
 
 These layers are complementary. The comparison describes their focus, not an exhaustive feature matrix. ITM does not replace CI, human review, or native branch protections. No integration with Entire or Claude Ship, or comparative tool benchmark, has been qualified.
 
-## What's new in RC2
+## RC3 candidate documentation
+
+RC3 reorganizes product documentation and engineering history and makes evidence custody explicit. RC3 qualification requires its own execution and review. See the [qualification runbook](docs/public-release.md).
+
+## Changes in published RC2
 
 | Area | Implemented and qualified scope |
 | --- | --- |
@@ -141,6 +145,10 @@ The second diagram depicts the fixture repair path: verification success does no
 
 ## Qualification
 
+The historical results below apply to published RC2. See the [RC3 runbook](docs/public-release.md) for the current candidate requirements.
+
+### Published RC2 qualification
+
 Final qualification applies to the [integrated commit `15846b7`](https://github.com/brunovicco/intent-to-merge-governance/commit/15846b7b89ae6c072dc235d9e4a09e0c60a66154), whose tree exactly matches the signed candidate. See [post-merge governance](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46922887258), [post-merge security](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46922887254), [tag governance](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46926643986) and [tag security](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46926644051).
 
 | Check | Observed result |
@@ -203,7 +211,7 @@ Live Claude Code and Codex pilots also produced passing first-attempt candidates
 Requirements: Python 3.11+, Git and `uv` (0.12.10 was used for qualification). Use a reviewed compatible version of uv; do not resolve a new lock implicitly. Docker is needed for the optional Docker and live-agent studies, not the local fixture below.
 
 ```sh
-# Run from the reviewed RC2 checkout.
+# Run from the reviewed checkout.
 python3 scripts/release_inventory.py verify --require-lock
 uv sync --locked --extra telemetry
 uv run --locked python scripts/integrated_runtime.py run --fixture repair --out results/repair
@@ -239,7 +247,7 @@ The optional Docker fixture uses the installed Docker engine and the reviewed ch
 uv run --locked intent-merge demo --scenario happy --executor docker --out results/docker-happy
 ```
 
-The separate [synthetic Compose runbook](docs/rc4-runbook.md#compose-reproduction-not-validated-in-authoring-environment) covers lab key setup and the six-control topology. The RC2 Compose image label is `itm-control-plane:2.0.0rc2-locked`. For opt-in live agents and older examples, see the [versioned runbooks](HISTORY.md). Keep production credentials and sensitive repositories out of all demos.
+The separate [synthetic Compose runbook](docs/rc4-runbook.md#compose-reproduction-not-validated-in-authoring-environment) covers lab key setup and the six-control topology. The RC3 Compose image label is `itm-control-plane:2.0.0rc3-locked`. For opt-in live agents and older examples, see the [versioned runbooks](HISTORY.md). Keep production credentials and sensitive repositories out of all demos.
 
 ## Trust boundaries and limitations
 
@@ -252,6 +260,8 @@ The separate [synthetic Compose runbook](docs/rc4-runbook.md#compose-reproductio
 - The Python audit does not cover the OS, container base image or complete scanner/build toolchain. The reviewed process/PATH risks remain within the experimental scope.
 
 ## Documentation
+
+[Product documentation](docs/README.md) · [Engineering history](engineering/README.md) · [Evidence custody](evidence/README.md)
 
 | Topic | Reference |
 | --- | --- |

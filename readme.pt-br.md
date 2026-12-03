@@ -19,17 +19,17 @@ O ITM é uma **implementação de pesquisa e referência**, independente de forn
 
 > Agentes geram código. Evidências sustentam a confiança. Políticas concedem autoridade. A autonomia precisa ser revogável.
 
-**Status** — A [v2.0.0-rc.2](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2) foi publicada em 2 de dezembro de 2026 como pré-lançamento experimental imutável. A versão do pacote Python é `2.0.0rc2`. A RC1 permanece como pré-lançamento histórico e a [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) continua sendo a versão estável. A publicação foi autorizada pelo mantenedor; isso não concede autoridade automatizada de integração, publicação ou merge.
+**Status** — O candidato experimental atual tem como alvo a tag `v2.0.0-rc.3` e a versão Python `2.0.0rc3`. A [RC2](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v2.0.0-rc.2) foi publicada em 2 de dezembro de 2026. A RC1 é um pré-lançamento histórico e a [v1.0.0](https://github.com/brunovicco/intent-to-merge-governance/releases/tag/v1.0.0) é a versão estável.
 
 `automated_qualification: REVIEW_REQUIRED`, `integration_authorized: false`, `publication_ready: false`, `production_ready: false`, `merge_authority: false`.
 
-[Contratos de decisão](docs/rc2-decision-contracts.md) · [Qualificação da versão](docs/public-release.md) · [Changelog](CHANGELOG.md) · [Linha de base técnica histórica da RC2](docs/rc2-final-technical-qualification.md)
+[Documentação](docs/README.md) · [Histórico de engenharia](engineering/README.md) · [Custódia de evidências](evidence/README.md)
 
 O ITM governa alterações a partir de uma especificação e de um oráculo previamente definidos e confiáveis. Os verificadores atuais são específicos dos cenários experimentais; a neutralidade de fornecedor não implica generalidade de domínio.
 
 **Navegação**
 
-[O que o ITM explora](#o-que-o-itm-explora) · [Para quem é o ITM?](#para-quem-é-o-itm) · [Como o ITM se diferencia](#como-o-itm-se-diferencia) · [Novidades da RC2](#novidades-da-rc2) · [Arquitetura](#arquitetura) · [Qualificação](#qualificação) · [Resultados experimentais](#resultados-experimentais) · [Início rápido — sem credenciais de agentes ou chamadas pagas](#início-rápido--sem-credenciais-de-agentes-ou-chamadas-pagas) · [Reproduzir os estudos](#reproduzir-os-estudos) · [Fronteiras de confiança e limitações](#fronteiras-de-confiança-e-limitações) · [Documentação](#documentação) · [Licença e citação](#licença-e-citação)
+[O que o ITM explora](#o-que-o-itm-explora) · [Para quem é o ITM?](#para-quem-é-o-itm) · [Como o ITM se diferencia](#como-o-itm-se-diferencia) · [Documentação do candidato RC3](#documentação-do-candidato-rc3) · [Mudanças da RC2 publicada](#mudanças-da-rc2-publicada) · [Arquitetura](#arquitetura) · [Qualificação](#qualificação) · [Resultados experimentais](#resultados-experimentais) · [Início rápido — sem credenciais de agentes ou chamadas pagas](#início-rápido--sem-credenciais-de-agentes-ou-chamadas-pagas) · [Reproduzir os estudos](#reproduzir-os-estudos) · [Fronteiras de confiança e limitações](#fronteiras-de-confiança-e-limitações) · [Documentação](#documentação) · [Licença e citação](#licença-e-citação)
 
 ## O que o ITM explora
 
@@ -60,7 +60,11 @@ O ITM governa alterações a partir de uma especificação e de um oráculo prev
 
 As camadas são complementares. A comparação descreve seus focos, não uma matriz exaustiva de funcionalidades. O ITM não substitui CI, revisão humana ou controles nativos de proteção de branches. Não foram qualificadas integrações com Entire ou Claude Ship nem realizados benchmarks comparativos entre ferramentas.
 
-## Novidades da RC2
+## Documentação do candidato RC3
+
+A RC3 reorganiza a documentação do produto e o histórico de engenharia e torna explícita a custódia de evidências. A qualificação da RC3 depende de execução e revisão próprias. Consulte o [procedimento de qualificação](docs/public-release.md).
+
+## Mudanças da RC2 publicada
 
 | Área | Escopo implementado e qualificado |
 | --- | --- |
@@ -141,6 +145,10 @@ O segundo diagrama representa o caminho de reparo da fixture: passar na verifica
 
 ## Qualificação
 
+A qualificação histórica abaixo se aplica à RC2 publicada. Consulte o [runbook da RC3](docs/public-release.md) para os requisitos do candidato atual.
+
+### Qualificação da RC2 publicada
+
 A qualificação final corresponde ao [commit integrado `15846b7`](https://github.com/brunovicco/intent-to-merge-governance/commit/15846b7b89ae6c072dc235d9e4a09e0c60a66154), cuja árvore é idêntica à do candidato assinado. Consulte os resultados de [governança pós-merge](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46922887258), [segurança pós-merge](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46922887254), [governança da tag](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46926643986) e [segurança da tag](https://github.com/brunovicco/intent-to-merge-governance/actions/runs/46926644051).
 
 | Verificação | Resultado observado |
@@ -203,7 +211,7 @@ Os pilotos com Claude Code e Codex também produziram candidatos aprovados na pr
 Requisitos: Python 3.11+, Git e `uv` (a versão 0.12.10 foi usada na qualificação). Utilize uma versão compatível de uv previamente revisada; não resolva um novo lockfile implicitamente. Docker é necessário para os estudos opcionais com Docker e agentes reais, não para a fixture local abaixo.
 
 ```sh
-# Execute no checkout revisado da RC2.
+# Execute no checkout revisado.
 python3 scripts/release_inventory.py verify --require-lock
 uv sync --locked --extra telemetry
 uv run --locked python scripts/integrated_runtime.py run --fixture repair --out results/repair
@@ -239,7 +247,7 @@ A fixture opcional com Docker usa o Docker instalado e o checkout revisado.
 uv run --locked intent-merge demo --scenario happy --executor docker --out results/docker-happy
 ```
 
-O [runbook da simulação com Compose](docs/rc4-runbook.md#compose-reproduction-not-validated-in-authoring-environment) descreve separadamente a configuração das chaves de laboratório e a topologia com seis controles. O rótulo da imagem Compose da RC2 é `itm-control-plane:2.0.0rc2-locked`. Para experimentos opcionais com agentes reais e exemplos anteriores, consulte os [runbooks versionados](HISTORY.md). Mantenha credenciais de produção e repositórios sensíveis fora de todas as demonstrações.
+O [runbook da simulação com Compose](docs/rc4-runbook.md#compose-reproduction-not-validated-in-authoring-environment) descreve separadamente a configuração das chaves de laboratório e a topologia com seis controles. O rótulo da imagem Compose da RC3 é `itm-control-plane:2.0.0rc3-locked`. Para experimentos opcionais com agentes reais e exemplos anteriores, consulte os [runbooks versionados](HISTORY.md). Mantenha credenciais de produção e repositórios sensíveis fora de todas as demonstrações.
 
 ## Fronteiras de confiança e limitações
 
@@ -252,6 +260,8 @@ O [runbook da simulação com Compose](docs/rc4-runbook.md#compose-reproduction-
 - A auditoria Python não cobre o sistema operacional, a imagem base do contêiner ou toda a cadeia de ferramentas de análise e build. Os riscos revisados de execução de processos e PATH permanecem no escopo experimental.
 
 ## Documentação
+
+[Documentação](docs/README.md) · [Histórico de engenharia](engineering/README.md) · [Custódia de evidências](evidence/README.md)
 
 | Tema | Referência |
 | --- | --- |

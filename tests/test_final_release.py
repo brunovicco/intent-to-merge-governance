@@ -36,17 +36,17 @@ class FinalReleaseTests(unittest.TestCase):
         self.assertIn('cryptography==50.0.2 --hash=sha256:', text)
         self.assertEqual(text.count('=='), 7)
 
-    def test_locked_wheels_require_rc2_project_version(self):
+    def test_locked_wheels_require_rc3_project_version(self):
         mod = load('locked_docker_requirements')
         lock = (ROOT / 'uv.lock').read_text()
-        rc2 = 'version = "2.0.0rc2"'
-        self.assertEqual(lock.count(rc2), 1)
+        rc3 = 'version = "2.0.0rc3"'
+        self.assertEqual(lock.count(rc3), 1)
         self.assertEqual(len(mod.requirements(ROOT / 'uv.lock').splitlines()), 7)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'uv.lock'
-            for version in ('2.0.0rc1', '2.0.0', '2.0.0rc3'):
+            for version in ('2.0.0rc1', '2.0.0rc2', '2.0.0'):
                 with self.subTest(version=version):
-                    path.write_text(lock.replace(rc2, f'version = "{version}"'))
+                    path.write_text(lock.replace(rc3, f'version = "{version}"'))
                     with self.assertRaisesRegex(ValueError, '^unexpected project version$'):
                         mod.requirements(path)
 
