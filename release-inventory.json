@@ -2515,8 +2515,8 @@
       "sha256": "e78a1ff60a470ebafbee591d306745282c8244041f596f1f1148964a2793f5b7"
     },
     "readme.pt-br.md": {
-      "bytes": 8423,
-      "sha256": "a41ebcb58a7a5d31c4a7db925497976b9766457b4584bb9d2e2c61a08c55168b"
+      "bytes": 11058,
+      "sha256": "8ba4ced734626f64614a34913e2ceefa7fcfa6adf420e54f15b1167c4e91a544"
     },
     "scripts/adversarial_benchmark.py": {
       "bytes": 634,
